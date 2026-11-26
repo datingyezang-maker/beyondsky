@@ -1,6 +1,7 @@
 export const TERRAIN_STEP = 2;
 export const RIVER_Y = -.3;
 export const BRIDGES = [-16, 1, 13, 34];
+export const BRIDGE_RAIL_OFFSET = 2.59;
 export const riverX = z => -15 + 2.3 * Math.sin(z * .105) + .8 * Math.sin(z * .24);
 export const riverHalfWidth = z => 2.6 + .55 * Math.cos(z * .16);
 export const bridgeAt = z => BRIDGES.find(center => Math.abs(z - center) <= 2.6);

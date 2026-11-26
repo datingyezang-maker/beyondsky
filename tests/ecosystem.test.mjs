@@ -5,7 +5,7 @@ import * as THREE from '../public/vendor/three.module.js';
 import { createEcosystem } from '../public/ecosystem.js';
 import { residents, residentStateAt } from '../public/ecology-config.js';
 import { terrainHeight, mainGroundHeight, LANDMARKS, STREET_PROPS, WORLD } from '../public/world-layout.js';
-import { BRIDGES, isTrail, riverX } from '../public/mountain-terrain.js';
+import { BRIDGES, BRIDGE_RAIL_OFFSET, bridgeHeight, isTrail, riverX } from '../public/mountain-terrain.js';
 import { canMoveStraight, findPath, nearestWalkable, toNetwork, walkable } from '../public/navigation.js';
 import { seasonAt, seasonById } from '../public/seasons.js';
 import { buildLargeLandscape } from '../public/large-landscape.js';
@@ -36,8 +36,22 @@ test('terrain, pickable surfaces and navigation agree at the lake and stone brid
   assert.ok(westSeam, 'the rocky wall meets the original walking surface');
   assert.equal(walkable(riverX(-6), -6), false);
   assert.equal(walkable(-30, 23), false);
+  const rails = world.root.getObjectByName('bridge-stone-railings');
   for (const z of BRIDGES) {
     const x = riverX(z);
+    for (const side of [-1, 1]) {
+      const railZ = z + side * BRIDGE_RAIL_OFFSET;
+      assert.equal(walkable(x, railZ), false);
+      const summit = new THREE.Raycaster(new THREE.Vector3(x, 20, railZ), new THREE.Vector3(0, -1, 0));
+      const approach = new THREE.Raycaster(new THREE.Vector3(x + 6.6, 20, railZ), new THREE.Vector3(0, -1, 0));
+      for (const [px, ray] of [[x, summit], [x + 6.6, approach]]) {
+        const base = Math.max(bridgeHeight(px, z) ?? .22, terrainHeight(px, railZ));
+        const hit = ray.intersectObject(rails)[0].point.y;
+        assert.ok(Math.abs(hit - base - .8175) < .01, 'the rail cap maintains clearance above the bridge and bank');
+      }
+    }
+    const passage = new THREE.Raycaster(new THREE.Vector3(x, 20, z), new THREE.Vector3(0, -1, 0));
+    assert.equal(passage.intersectObject(rails).length, 0);
     const hit = new THREE.Raycaster(new THREE.Vector3(x, 30, z), new THREE.Vector3(0, -1, 0))
       .intersectObjects(world.ground)[0].point;
     assert.ok(Math.abs(hit.y - mainGroundHeight({ x, z })) < .025);

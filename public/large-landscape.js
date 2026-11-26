@@ -1,9 +1,10 @@
 import { addReadingGallery, addTeaHouse, firedTileTexture } from './song-gallery.js';
 import * as THREE from './vendor/three.module.js';
+import { buildBridgeRailings } from './bridge-railings.js';
 import { buildLanternPools } from './lantern-light.js';
 import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, STREET_PROPS, terrainHeight } from './world-layout.js';
 import { buildGround, buildFlowingWater, buildIslandSkirt, createRidgeGeometry } from './mountain-meshes.js';
-import { BRIDGES, riverX, riverBlocks, islandContains, isTrail } from './mountain-terrain.js';
+import { riverBlocks, islandContains, isTrail } from './mountain-terrain.js';
 import { seasonAt } from './seasons.js';
 import { pixelTexture } from './pixel-texture.js';
 import { addStreetShop, addStreetTree } from './street-scenery.js';
@@ -53,14 +54,7 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   const flow = buildFlowingWater();
   root.add(...flow.objects);
   root.add(buildIslandSkirt());
-  for (const z of BRIDGES) {
-    const x = riverX(z);
-    for (const side of [-1, 1]) for (let j = -5; j <= 5; j += 2) {
-      const arch = .22 + .96 * Math.cos(j / 6.6 * Math.PI / 2);
-      put('stone', x + j, arch + .24, z + side * 2.66, .55, .62, .5);
-      if (j < 5) put('stone', x + j + 1, arch + .45, z + side * 2.66, 1.64, .21, .32);
-    }
-  }
+  root.add(buildBridgeRailings());
   root.add(flow.rock);
   // Each named module has its own building, object and accessible entrance.
   function roof(x, y, z, w, d) {

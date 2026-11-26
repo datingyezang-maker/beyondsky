@@ -1,6 +1,6 @@
 import { BREAK_HALL } from './break-hall.js';
 import { WORLD_CALM_HALL } from './calm-trial.js';
-import { bridgeHeight, makeTerrain, riverBlocks } from './mountain-terrain.js';
+import { BRIDGES, BRIDGE_RAIL_OFFSET, bridgeHeight, makeTerrain, riverBlocks, riverX } from './mountain-terrain.js';
 
 export const WORLD = Object.freeze({ halfWidth: 48, halfDepth: 36, islandWidth: 58, islandDepth: 46, grid: 1 });
 export const LANDMARKS = Object.freeze([
@@ -17,9 +17,9 @@ export const LANDMARKS = Object.freeze([
 export const terrainHeight = makeTerrain(LANDMARKS);
 // The standing avatar's shoulders measure about 1.53 units at world scale.
 const radius = .82;
-function solidProp(x, z, width, depth) {
-  return { x1: x - width / 2 - radius, x2: x + width / 2 + radius,
-    z1: z - depth / 2 - radius, z2: z + depth / 2 + radius };
+function solidProp(x, z, width, depth, clearance = radius) {
+  return { x1: x - width / 2 - clearance, x2: x + width / 2 + clearance,
+    z1: z - depth / 2 - clearance, z2: z + depth / 2 + clearance };
 }
 export const BREAK_STEPS = { x: BREAK_HALL.x, z: BREAK_HALL.z + 1, width: 5.4, depth: 3.6, top: .14 };
 export const WAYSTONE = { x: 7.1, z: 10.8, angle: -.35 };
@@ -51,6 +51,9 @@ export const STREET_PROPS = [
   { kind: 'ginkgo', x: -38, z: -24, width: .65, depth: .65, height: 10.8 },
   { kind: 'ginkgo', x: -22, z: -30, width: .65, depth: .65, height: 13.7 }
 ];
+for (const center of BRIDGES) for (const side of [-1, 1]) {
+  OBSTACLES.push(solidProp(riverX(center), center + side * BRIDGE_RAIL_OFFSET, 13.83, .53, .14));
+}
 for (const prop of STREET_PROPS) OBSTACLES.push(solidProp(prop.x, prop.z, prop.width, prop.depth));
 const wish = LANDMARKS.find(place => place.type === 'wish');
 OBSTACLES.push(solidProp(wish.x, wish.z, .65, .65));

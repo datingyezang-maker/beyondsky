@@ -43,8 +43,8 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
   const instances = world.root.children.filter(n => n.isInstancedMesh);
   const visibleMeshes = [];
   world.root.traverseVisible(node => { if (node.isMesh) visibleMeshes.push(node); });
-  assert.ok(visibleMeshes.length <= 35, 'hillside tiles, river and summer scenery need a bounded number of batches');
-  assert.ok(visibleMeshes.filter(mesh => mesh.castShadow).length <= 11, 'the market canopies and awning fit the shadow budget');
+  assert.ok(visibleMeshes.length <= 36, 'hillside tiles, river and summer scenery need a bounded number of batches');
+  assert.ok(visibleMeshes.filter(mesh => mesh.castShadow).length <= 12, 'the market scenery and bridge rails fit the shadow budget');
   for (const cloud of world.clouds) {
     assert.ok(cloud.renderOrder < 0, 'clouds draw before the playable scenery');
     assert.equal(cloud.material.transparent, false, 'clouds belong to the opaque render queue');
@@ -52,7 +52,7 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
     assert.equal(cloud.material.depthWrite, false, 'clouds cannot mask scenery in the depth buffer');
   }
   const triangles = visibleMeshes.filter(mesh => !world.clouds.includes(mesh)).reduce((total, mesh) => total + mesh.geometry.index.count / 3 * (mesh.count ?? 1), 0);
-  assert.ok(triangles < 58_000, 'terrain, market trees and layered foothills fit the main-world triangle budget');
+  assert.ok(triangles < 61_000, 'terrain, market trees and layered foothills fit the main-world triangle budget');
   assert.ok(instances.reduce((n, m) => n + m.count, 0) > 750);
   const fullRidgeChunks = world.activeChunks();
   world.updateChunks({ intersectsBox: bounds => bounds.max.z < 0 });
