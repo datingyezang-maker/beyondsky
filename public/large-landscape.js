@@ -61,10 +61,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
       if (j < 5) put('stone', x + j + 1, arch + .45, z + side * 2.66, 1.64, .21, .32);
     }
   }
-  for (const side of [-1, 1]) for (let level = 0; level < 4; level++) {
-    put('darkstone', riverX(-42) + side * (2.5 + level * .4), level * 1.44 - .32, -43.3, 2.7, 2.7, 4.1, side * .2);
-  }
-  put('darkstone', riverX(-42), 3.23, -44, 4.4, 7.1, 3.2);
+  root.add(flow.rock);
   // Each named module has its own building, object and accessible entrance.
   function roof(x, y, z, w, d) {
     put('eaves', x, y, z, w, 2.25, d);

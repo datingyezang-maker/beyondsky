@@ -154,6 +154,74 @@ export function buildGround(grass, pathMap, stone) {
   return ground;
 }
 
+const waterfallX = riverX(-42);
+const waterfallZ = -44.45;
+const crestHeight = 6.32;
+
+function waterfallRock() {
+  const points = [], indices = [], colors = [];
+  const stone = new THREE.Color('#5b665e'), seam = new THREE.Color('#323e3a');
+  const tint = new THREE.Color();
+  const levels = [[-.6, 4.05, 2.9], [.25, 4.1, 2.65], [1.65, 3.75, 2.4],
+    [2.03, 3.65, 2.12], [3.3, 3.52, 2.08], [3.56, 3.33, 1.92],
+    [5.15, 3.15, 1.85], [5.48, 2.9, 1.87], [crestHeight, 2.65, 1.76]];
+  const sides = 22;
+  levels.forEach(([y, width, depth], row) => {
+    for (let i = 0; i < sides; i++) {
+      const angle = i * 2 * Math.PI / sides;
+      const ripple = 1 + .11 * Math.cos(angle * 5 + row * .35) + .06 * Math.sin(angle * 9 - row * .51);
+      const x = Math.sin(angle) * width * ripple;
+      const z = Math.cos(angle) * depth * ripple;
+      // Lower the channel at the lip, with raised stones outside the falling water.
+      const shoulder = row === levels.length - 1
+        ? .46 * THREE.MathUtils.smoothstep(Math.abs(x), 1.45, 2.65) : 0;
+      points.push(waterfallX + x, y + shoulder + .13 * Math.sin(angle * 6 + row * .7), waterfallZ + z);
+      tint.copy(stone).lerp(seam, row === 3 || row === 5 ? .56 : .08)
+        .multiplyScalar(.85 + .22 * ripple);
+      colors.push(tint.r, tint.g, tint.b);
+      if (row === 0) continue;
+      const a = (row - 1) * sides + i, b = (row - 1) * sides + (i + 1) % sides;
+      indices.push(a, b, a + sides, b, b + sides, a + sides);
+    }
+  });
+  const cap = points.length / 3, top = cap - sides;
+  points.push(waterfallX, crestHeight - .18, waterfallZ);
+  colors.push(stone.r, stone.g, stone.b);
+  for (let i = 0; i < sides; i++) indices.push(top + i, top + (i + 1) % sides, cap);
+  const shape = new THREE.BufferGeometry();
+  shape.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  shape.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  shape.setIndex(indices);
+  shape.computeVertexNormals();
+  const rock = new THREE.Mesh(shape, new THREE.MeshLambertMaterial({ vertexColors: true }));
+  rock.name = 'waterfall-rock';
+  rock.receiveShadow = true;
+  return rock;
+}
+
+function waterfallRibbon(material) {
+  const points = [], uv = [], indices = [];
+  const profile = [[0, 6.62, .48, 1.48], [.12, 6.54, 1.74, 1.49], [.23, 6.05, 2.21, 1.52],
+    [.37, 4.82, 2.32, 1.52], [.53, 3.55, 2.46, 1.58], [.69, 2.24, 2.63, 1.67],
+    [.83, .98, 2.97, 1.79], [.93, .14, 3.28, 1.95], [1, RIVER_Y + .025, 3.76, 2.16]];
+  const columns = 12;
+  profile.forEach(([v, y, z, width], row) => {
+    for (let column = 0; column <= columns; column++) {
+      const u = column / columns, across = u * 2 - 1;
+      const ripple = Math.cos(u * Math.PI * 9) * .075;
+      points.push(waterfallX + across * width + Math.sin(v * 4) * .10,
+        y + ripple * (1 - v), waterfallZ + z + ripple - Math.abs(across) * .12);
+      uv.push(u, v);
+      if (row === 0 || column === columns) continue;
+      const a = (row - 1) * (columns + 1) + column, c = a + columns + 1;
+      indices.push(a, c, a + 1, a + 1, c, c + 1);
+    }
+  });
+  const fall = surface(points, uv, indices, material, 'mountain-waterfall');
+  fall.receiveShadow = true;
+  return fall;
+}
+
 export function buildFlowingWater() {
   const time = { value: 0 }, sky = { value: new THREE.Color('#b9d8d6') }, detail = { value: 1 };
   const material = new THREE.MeshLambertMaterial({ color: '#68aeb1', side: THREE.DoubleSide, emissive: '#3b6c75', emissiveIntensity: .27 });
@@ -191,12 +259,30 @@ export function buildFlowingWater() {
     }
   }
   const river = surface(points, uv, indices, material, 'mountain-river');
-  const fall = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 6.7), material);
-  fall.name = 'mountain-waterfall';
-  fall.rotation.z = Math.PI;
-  fall.position.set(riverX(-42), 3.02, -42);
+  const fallMaterial = new THREE.MeshLambertMaterial({
+    color: '#9ec5c1', emissive: '#476b67', emissiveIntensity: .23, side: THREE.DoubleSide,
+    transparent: true, depthWrite: false,
+  });
+  fallMaterial.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, { flowTime: time, reflectedSky: sky });
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 fallUv;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nfallUv = uv;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nvarying vec2 fallUv; uniform float flowTime; uniform vec3 reflectedSky;')
+      .replace('#include <opaque_fragment>', `
+        float ribbons = sin(fallUv.x * 96.0 + sin(fallUv.y * 9.0 - flowTime * .8) * .9);
+        float streaming = sin(fallUv.y * 48.0 - flowTime * 7.0 + fallUv.x * 26.0);
+        float whiteWater = smoothstep(.2, 1.22, ribbons + streaming * .43) * .47;
+        whiteWater += smoothstep(.86, 1.0, fallUv.y) * .22;
+        diffuseColor.a *= 1.0 - smoothstep(.92, 1.0, fallUv.y);
+        outgoingLight = mix(outgoingLight, mix(reflectedSky, vec3(.78, .86, .80), .56), whiteWater);
+        #include <opaque_fragment>
+      `);
+  };
+  const fall = waterfallRibbon(fallMaterial);
   return {
     objects: [river, fall],
+    rock: waterfallRock(),
     reflect(surfaceMaterial) { surfaceMaterial.onBeforeCompile = animateSurface; },
     setSeason(season) { material.color.set(season.water); },
     update(t, color, quality) {

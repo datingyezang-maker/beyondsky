@@ -43,7 +43,7 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
   const instances = world.root.children.filter(n => n.isInstancedMesh);
   const visibleMeshes = [];
   world.root.traverseVisible(node => { if (node.isMesh) visibleMeshes.push(node); });
-  assert.ok(visibleMeshes.length <= 34, 'hillside tiles, river and summer scenery need a bounded number of batches');
+  assert.ok(visibleMeshes.length <= 35, 'hillside tiles, river and summer scenery need a bounded number of batches');
   assert.ok(visibleMeshes.filter(mesh => mesh.castShadow).length <= 11, 'the market canopies and awning fit the shadow budget');
   for (const cloud of world.clouds) {
     assert.ok(cloud.renderOrder < 0, 'clouds draw before the playable scenery');
@@ -57,7 +57,12 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
   assert.equal(world.ground.length, 5);
   assert.ok(world.ground.slice(0, 4).every(mesh => mesh.material === world.materials.grassSurface));
   assert.ok(world.root.getObjectByName('mountain-river'));
-  assert.ok(world.root.getObjectByName('mountain-waterfall'));
+  const fall = world.root.getObjectByName('mountain-waterfall');
+  fall.geometry.computeBoundingBox();
+  const { min, max } = fall.geometry.boundingBox;
+  assert.ok(max.z - min.z > 3, 'the falling water curves out into the pool');
+  assert.ok(Math.abs(min.y + .3) < .04, 'the falling water reaches river level');
+  assert.ok(world.root.getObjectByName('waterfall-rock'));
   assert.deepEqual(world.landmarks.map(l => l.type).sort(), ['break','calm','home','letter','library','listen','mood','release','wish']);
   for (const m of instances) {
     if (m.material.map) assert.equal(m.material.map.magFilter, THREE.LinearFilter);

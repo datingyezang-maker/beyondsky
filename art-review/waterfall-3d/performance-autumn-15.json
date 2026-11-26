@@ -1,0 +1,29 @@
+{
+  "samples": 120,
+  "firstFrameMs": 2575.800000000745,
+  "averageFps": 41.432172081621374,
+  "firstMeasuredFrame": {
+    "dt": 17.40000000000009,
+    "cpu": 5.5,
+    "calls": 33,
+    "triangles": 47300,
+    "models": 57,
+    "textures": 21,
+    "geometries": 26,
+    "heap": 11812706,
+    "gpu": 2.516992
+  },
+  "p95FrameMs": 18.100000000000364,
+  "meanCpuMs": 3.4149999999441207,
+  "lastFrame": {
+    "dt": 18,
+    "cpu": 2.699999999254942,
+    "calls": 33,
+    "triangles": 47300,
+    "models": 61,
+    "textures": 21,
+    "geometries": 30,
+    "heap": 12946603,
+    "gpu": 0.310272
+  }
+}
