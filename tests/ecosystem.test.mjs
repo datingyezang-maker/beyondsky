@@ -195,6 +195,29 @@ test('break hall host stays seated while turning toward a greeting and waving', 
   assert.notEqual(model.userData.head.rotation.y, 0);
 });
 
+test('birds render mirrored wing geometry and update their flight transforms', () => {
+  const system = createEcosystem('world');
+  const camera = new THREE.OrthographicCamera(-22, 22, 16, -16, .1, 100);
+  camera.position.set(-18, 22, 42);
+  camera.lookAt(-30, 8, 23);
+  camera.updateMatrixWorld(true);
+  const time = Date.parse('2026-11-26T04:00:00Z');
+  const environment = { ...seasonAt(time), rain: false, snow: false, solar: { night: false } };
+  const step = t => system.update(t, .064, time + t * 1000, environment, camera, null, 'high', false, true);
+  step(.1);
+  const left = system.root.getObjectByName('bird-left-wings');
+  const right = system.root.getObjectByName('bird-right-wings');
+  assert.ok(left.count > 0);
+  assert.equal(left.count, right.count);
+  assert.equal(system.root.getObjectByName('bird-bodies').count, left.count * 6);
+  left.geometry.computeBoundingBox();
+  right.geometry.computeBoundingBox();
+  assert.equal(left.geometry.boundingBox.min.x, -right.geometry.boundingBox.max.x);
+  const initial = left.instanceMatrix.array.slice(0, left.count * 16);
+  step(.21);
+  assert.notDeepEqual(left.instanceMatrix.array.slice(0, left.count * 16), initial);
+});
+
 test('pond wildlife batches rounded models and updates their swimming transforms', () => {
   const system = createEcosystem('world');
   const camera = new THREE.OrthographicCamera(-15, 15, 12, -12, .1, 100);

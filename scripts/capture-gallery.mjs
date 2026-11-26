@@ -35,6 +35,7 @@ if(q.has('street')) world.sync([{id:'preview-player',...toNetwork(-28,-13),actio
 if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
 else if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6.8,-3,.98);}
 else if(view==='ridge-overview') world.overview();
+else if(view==='bird-flight') world.frameAt(-30,6,23,.83);
 else if(view==='waterfall') world.frameAt(riverX(-42),3,-42,.69);
 else if(view==='break-hall') world.frameAt(0,2,-12,.93);
 else if(view==='calm-trial') world.frameAt(0,2,-26,1);
