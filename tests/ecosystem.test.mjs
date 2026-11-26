@@ -195,6 +195,27 @@ test('break hall host stays seated while turning toward a greeting and waving', 
   assert.notEqual(model.userData.head.rotation.y, 0);
 });
 
+test('land animals render articulated models and follow nearby players', () => {
+  const system = createEcosystem('world');
+  const camera = new THREE.OrthographicCamera(-8, 8, 6, -6, .1, 60);
+  camera.position.set(-21, 10, -5);
+  camera.lookAt(-28, 1, -15);
+  camera.updateMatrixWorld(true);
+  const time = Date.parse('2026-11-26T04:00:00Z');
+  const debug = { disabled: new Set() };
+  const environment = seasonAt(time);
+  const step = t => system.update(t, .064, time + t * 1000, environment, camera,
+    { x: -26.65, z: -12.35 }, 'high', false, true, debug);
+  assert.ok(step(.1).typeCounts.cat > 0);
+  const models = system.root.getObjectByName('land-animals');
+  assert.equal(models.geometry.type, 'SphereGeometry');
+  assert.ok(models.count >= 12);
+  const first = models.instanceMatrix.array.slice(0, models.count * 16);
+  step(.21);
+  const after = models.instanceMatrix.array;
+  assert.ok(Math.hypot(after[12] - first[12], after[14] - first[14]) > .02);
+});
+
 test('birds render mirrored wing geometry and update their flight transforms', () => {
   const system = createEcosystem('world');
   const camera = new THREE.OrthographicCamera(-22, 22, 16, -16, .1, 100);

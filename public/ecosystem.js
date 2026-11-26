@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { createBirdWing } from './bird-geometry.js';
+import { drawLandAnimal } from './land-animal.js';
 import { habitat, residents, residentPath, residentStateAt } from './ecology-config.js';
 import { createChibiCharacter, createChibiGeometry, poseCharacter } from './chibi-character.js';
 import { mainGroundHeight } from './world-layout.js';
@@ -54,13 +55,15 @@ export function createEcosystem(sceneKey) {
     new THREE.MeshLambertMaterial({ flatShading: true }), Math.max(1, entities.length * 7), 'ground-wildlife');
   const swimmers = entities.filter(entity => species[entity.type][0] === 'fish').length;
   const birds = entities.filter(entity => species[entity.type][0] === 'bird').length;
-  const roundedMaterial = swimmers || birds ? new THREE.MeshLambertMaterial() : null;
-  const roundedBody = swimmers || birds ? new THREE.SphereGeometry(.5, 8, 5) : null;
+  const landAnimals = entities.filter(entity => species[entity.type][0] === 'land').length;
+  const roundedMaterial = swimmers || birds || landAnimals ? new THREE.MeshLambertMaterial() : null;
+  const roundedBody = roundedMaterial ? new THREE.SphereGeometry(.5, 8, 5) : null;
   const pondBatch = swimmers ? wildlifeBatch(roundedBody, roundedMaterial, swimmers * 12, 'pond-wildlife') : null;
   const birdBody = birds ? wildlifeBatch(roundedBody, roundedMaterial, birds * 7, 'bird-bodies') : null;
   const wings = birds ? [-1, 1].map(side => wildlifeBatch(createBirdWing(side), roundedMaterial, birds,
     side < 0 ? 'bird-left-wings' : 'bird-right-wings')) : [];
-  const wildlifeBatches = [batch, pondBatch, birdBody, ...wings].filter(Boolean);
+  const landBatch = landAnimals ? wildlifeBatch(roundedBody, roundedMaterial, landAnimals * 22, 'land-animals') : null;
+  const wildlifeBatches = [batch, pondBatch, birdBody, landBatch, ...wings].filter(Boolean);
   const animated = new THREE.Object3D();
   const color = new THREE.Color();
   const projected = new THREE.Matrix4();
@@ -99,11 +102,11 @@ export function createEcosystem(sceneKey) {
   }
   const canCross = (a, b) => sceneKey === 'world' ? canMoveStraight(a, b)
     : sceneKey === 'wish' ? wishWalkable(b.x, b.z) && wishLineClear(a, b) : true;
-  function part(entity, tint, x, y, z, sx, sy, sz, wing = 0, tailYaw = 0, mesh = batch) {
+  function part(entity, tint, x, y, z, sx, sy, sz, wing = 0, tailYaw = 0, mesh = batch, pitch = 0) {
     const a = entity.yaw, k = entity.scale;
     animated.position.set(entity.x + (x * Math.cos(a) + z * Math.sin(a)) * k,
       entity.y + y * k, entity.z + (z * Math.cos(a) - x * Math.sin(a)) * k);
-    animated.rotation.set(0, a + tailYaw, wing);
+    animated.rotation.set(pitch, a + tailYaw, wing, 'YXZ');
     animated.scale.set(sx * k, sy * k, sz * k);
     animated.updateMatrix();
     mesh.setMatrixAt(mesh.count, animated.matrix);
@@ -127,11 +130,14 @@ export function createEcosystem(sceneKey) {
     const distance = Math.hypot(dx, dz);
     if (distance > .07 && ['wander', 'follow', 'escape'].includes(entity.state)) {
       const travel = Math.min(distance, dt * (entity.state === 'escape' ? 4 : 1.8));
+      entity.stride = (entity.stride ?? 0) + travel;
       entity.x += dx / distance * travel;
       entity.z += dz / distance * travel;
       entity.yaw = turnTo(entity.yaw, Math.atan2(dx, dz), dt * 6);
+    } else {
+      entity.stride = 0;
     }
-    entity.y = floor(entity.x, entity.z) + (entity.type === 'rabbit' || entity.type === 'frog' ? Math.abs(Math.sin(t * 4.3 + entity.seed)) * .16 : 0);
+    entity.y = floor(entity.x, entity.z) + (entity.stride && (entity.type === 'rabbit' || entity.type === 'frog') ? Math.abs(Math.sin(t * 4.3 + entity.seed)) * .16 : 0);
   }
   function update(t, dt, now, environment, camera, player, quality, showNpc, showAnimals, debug) {
     const step = quality === 'low' ? 1 / 24 : 1 / 42;
@@ -300,18 +306,8 @@ export function createEcosystem(sceneKey) {
           ripples.setMatrixAt(rippleCount++, animated.matrix);
         }
       } else {
-        const large = entity.type === 'deer' ? 1.45 : entity.type === 'dog' ? 1 : .69;
-        const resting = entity.state === 'sleep', headY = (resting ? .31 : .73) * large;
-        part(entity, base, 0, (resting ? .24 : .47) * large, 0, .65 * large, .48 * large, .93 * large);
-        const nod = entity.state === 'eat' ? -.22 + Math.sin(t * 13) * .07
-          : entity.state === 'interact' ? Math.sin(t * 12) * .16 : 0;
-        part(entity, accent, 0, headY + nod, .5 * large, .46 * large, .37 * large, .41 * large);
-        for (const side of [-1, 1]) {
-          part(entity, base, side * .15 * large, headY + .25 * large, .5 * large, .12 * large, (entity.type === 'rabbit' ? .43 : .22) * large, .12 * large);
-          part(entity, base, side * .22 * large, .17 * large, Math.sin(t * 9 + side) * (resting ? 0 : .2), .15 * large, .35 * large, .17 * large);
-        }
-        if (entity.type !== 'frog') part(entity, base, Math.sin(t * 4.5) * .08, (resting ? .27 : .55) * large,
-          -.57 * large, .13 * large, .16 * large, (entity.type === 'squirrel' ? .66 : .39) * large, .3);
+        drawLandAnimal(entity, base, accent, t, (tint, x, y, z, w, h, d, roll, yaw, pitch) =>
+          part(entity, tint, x, y, z, w, h, d, roll, yaw, landBatch, pitch));
         if (near < 4) nearby.push({ entity, type: 'animal', name: names[entity.type], x: entity.x, y: entity.y + .5, z: entity.z });
       }
     }
