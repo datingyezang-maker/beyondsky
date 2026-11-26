@@ -30,11 +30,12 @@ const monitor=q.has('profile') ? {
   }
 } : undefined;
 const view=q.get('view');
-const world=await initWorld({container:document.querySelector('main'),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove',calmTrial:view==='calm-trial',initialQuality:'high'});
+const world=await initWorld({container:document.querySelector('main'),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove'||view==='insect-flight',calmTrial:view==='calm-trial',initialQuality:'high'});
 if(q.has('street')) world.sync([{id:'preview-player',...toNetwork(-28,-13),action:'idle',avatar:{style:'short',outfit:'#527a85'}}],'preview-player');
 if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
 else if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6.8,-3,.98);}
 else if(view==='ridge-overview') world.overview();
+else if(view==='insect-flight') world.frameAt(4,1,-6,.45);
 else if(view==='land-wildlife') world.frameAt(-28,.8,-15,.37);
 else if(view==='bird-flight') world.frameAt(-30,6,23,.83);
 else if(view==='waterfall') world.frameAt(riverX(-42),3,-42,.69);
@@ -118,7 +119,11 @@ try {
   const selectedView = process.argv.find(arg => arg.startsWith('--view='))?.slice(7);
   const seasons = matrix || process.argv.includes('--seasons') ? ['spring','summer','autumn','winter'] : ['autumn'];
   const views=selectedView ? [selectedView] : venues?['listen','library','home','letter','calm','mood','release','wish','break','wish-grove','calm-trial','break-hall']:[''];
-  for(const view of live ? [] : views) for(const season of seasons) for(const hour of matrix ? ['06','09','12','15','18','21','02'] : venues || selectedView ? ['15'] : ['14','21']) {
+  const requestedHours = process.argv.find(arg => arg.startsWith('--hours='))?.slice(8).split(',');
+  if (requestedHours?.some(hour => !/^(?:[01]\d|2[0-3])$/.test(hour))) throw Error('Invalid capture hours');
+  const hours = requestedHours ?? (matrix ? ['06','09','12','15','18','21','02']
+    : venues || selectedView ? ['15'] : ['14','21']);
+  for(const view of live ? [] : views) for(const season of seasons) for(const hour of hours) {
     const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'');
     await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+query});
     let ready=false;

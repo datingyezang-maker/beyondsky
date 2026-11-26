@@ -216,6 +216,27 @@ test('land animals render articulated models and follow nearby players', () => {
   assert.ok(Math.hypot(after[12] - first[12], after[14] - first[14]) > .02);
 });
 
+test('butterflies animate their wing instances and fireflies glow only at night', () => {
+  const system = createEcosystem('wish');
+  const camera = new THREE.OrthographicCamera(-16, 16, 12, -12, .1, 80);
+  camera.position.set(11, 13, 12);
+  camera.lookAt(4, 1, -5);
+  camera.updateMatrixWorld(true);
+  const time = Date.parse('2026-11-26T04:00:00Z');
+  const debug = { density: 3, disabled: new Set() };
+  const step = (t, night) => system.update(t, .064, time + t * 1000,
+    { ...seasonAt(time), rain: false, snow: false, solar: { night } }, camera, null, 'high', false, true, debug);
+  const models = system.root.getObjectByName('insect-models');
+  const glimmers = system.root.getObjectByName('firefly-lights');
+  assert.ok(step(.1, false).typeCounts.butterfly > 0);
+  assert.equal(glimmers.count, 0);
+  const first = models.instanceMatrix.array.slice(0, models.count * 16);
+  step(.2, false);
+  assert.notDeepEqual(models.instanceMatrix.array.slice(0, models.count * 16), first);
+  assert.ok(step(.4, true).typeCounts.firefly > 0);
+  assert.ok(glimmers.count > 0 && glimmers.material.emissiveIntensity > 0);
+});
+
 test('birds render mirrored wing geometry and update their flight transforms', () => {
   const system = createEcosystem('world');
   const camera = new THREE.OrthographicCamera(-22, 22, 16, -16, .1, 100);

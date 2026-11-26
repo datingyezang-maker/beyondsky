@@ -51,19 +51,22 @@ export function createEcosystem(sceneKey) {
     root.add(mesh);
     return mesh;
   }
-  const batch = wildlifeBatch(new THREE.BoxGeometry(),
-    new THREE.MeshLambertMaterial({ flatShading: true }), Math.max(1, entities.length * 7), 'ground-wildlife');
   const swimmers = entities.filter(entity => species[entity.type][0] === 'fish').length;
   const birds = entities.filter(entity => species[entity.type][0] === 'bird').length;
   const landAnimals = entities.filter(entity => species[entity.type][0] === 'land').length;
-  const roundedMaterial = swimmers || birds || landAnimals ? new THREE.MeshLambertMaterial() : null;
+  const insects = entities.filter(entity => species[entity.type][0] === 'insect').length;
+  const fireflies = entities.filter(entity => entity.type === 'firefly').length;
+  const roundedMaterial = swimmers || birds || landAnimals || insects ? new THREE.MeshLambertMaterial() : null;
   const roundedBody = roundedMaterial ? new THREE.SphereGeometry(.5, 8, 5) : null;
   const pondBatch = swimmers ? wildlifeBatch(roundedBody, roundedMaterial, swimmers * 12, 'pond-wildlife') : null;
   const birdBody = birds ? wildlifeBatch(roundedBody, roundedMaterial, birds * 7, 'bird-bodies') : null;
   const wings = birds ? [-1, 1].map(side => wildlifeBatch(createBirdWing(side), roundedMaterial, birds,
     side < 0 ? 'bird-left-wings' : 'bird-right-wings')) : [];
   const landBatch = landAnimals ? wildlifeBatch(roundedBody, roundedMaterial, landAnimals * 22, 'land-animals') : null;
-  const wildlifeBatches = [batch, pondBatch, birdBody, landBatch, ...wings].filter(Boolean);
+  const insectBatch = insects ? wildlifeBatch(roundedBody, roundedMaterial, insects * 8, 'insect-models') : null;
+  const glimmers = fireflies ? wildlifeBatch(roundedBody,
+    new THREE.MeshLambertMaterial({ emissive: '#cdb544', emissiveIntensity: .8 }), fireflies, 'firefly-lights') : null;
+  const wildlifeBatches = [pondBatch, birdBody, landBatch, insectBatch, glimmers, ...wings].filter(Boolean);
   const animated = new THREE.Object3D();
   const color = new THREE.Color();
   const projected = new THREE.Matrix4();
@@ -102,7 +105,7 @@ export function createEcosystem(sceneKey) {
   }
   const canCross = (a, b) => sceneKey === 'world' ? canMoveStraight(a, b)
     : sceneKey === 'wish' ? wishWalkable(b.x, b.z) && wishLineClear(a, b) : true;
-  function part(entity, tint, x, y, z, sx, sy, sz, wing = 0, tailYaw = 0, mesh = batch, pitch = 0) {
+  function part(entity, tint, x, y, z, sx, sy, sz, wing = 0, tailYaw = 0, mesh, pitch = 0) {
     const a = entity.yaw, k = entity.scale;
     animated.position.set(entity.x + (x * Math.cos(a) + z * Math.sin(a)) * k,
       entity.y + y * k, entity.z + (z * Math.cos(a) - x * Math.sin(a)) * k);
@@ -261,11 +264,33 @@ export function createEcosystem(sceneKey) {
             wings[(side + 1) / 2]);
         }
       } else if (group === 'insect') {
-        const size = .24;
-        const flap = Math.sin(t * 30 + entity.seed) * .62;
-        part(entity, base, 0, 0, 0, size * .47, size * .4, size * .75);
-        for (const side of [-1, 1]) part(entity, accent, side * size * .55, Math.abs(flap) * size * .17,
-          -.08, size * .88, .045, size * .38, side * flap);
+        const butterfly = entity.type === 'butterfly', dragonfly = entity.type === 'dragonfly';
+        const firefly = entity.type === 'firefly';
+        const flap = Math.sin(t * (butterfly ? 19 : dragonfly ? 36 : 28) + entity.seed)
+          * (butterfly ? .95 : .34);
+        const insectPart = (tint, x, y, z, w, h, d, roll = 0, yaw = 0) =>
+          part(entity, tint, x, y, z, w, h, d, roll, yaw, insectBatch);
+        insectPart(butterfly ? accent : base, 0, 0, 0,
+          butterfly || dragonfly ? .062 : .11, .08, dragonfly ? .36 : .19);
+        if (firefly) {
+          const glow = .07 + .041 * (.5 + .5 * Math.sin(t * 3.1 + entity.seed)) ** 2;
+          part(entity, accent, 0, 0, -.10, glow, glow, glow * 1.3, 0, 0, glimmers);
+        } else {
+          insectPart(accent, 0, .015, dragonfly ? .16 : .082, .082, .067, .09);
+          for (const side of [-1, 1]) {
+            const span = butterfly ? .145 : dragonfly ? .19 : .108;
+            const roll = side * flap;
+            const wingX = side * span * Math.cos(flap);
+            const wingY = span * Math.sin(flap);
+            insectPart(butterfly ? base : '#c7ddd4', wingX, wingY, .05,
+              span * 2.03, .018, butterfly ? .205 : .064, roll, side * .20);
+            if (butterfly || dragonfly) {
+              insectPart(butterfly ? accent : '#9ebfc0', wingX * .82, wingY * .82, -.079,
+                span * 1.62, .017, butterfly ? .16 : .049, roll, side * -.27);
+            }
+          }
+          if (entity.type === 'bee') insectPart(accent, 0, .010, -.035, .119, .084, .038);
+        }
       } else if (group === 'fish') {
         const swimPart = (tint, x, y, z, w, h, d, roll = 0, yaw = 0) =>
           part(entity, tint, x, y, z, w, h, d, roll, yaw, pondBatch);
