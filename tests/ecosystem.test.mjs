@@ -15,6 +15,12 @@ test('terrain, pickable surfaces and navigation agree at the lake and stone brid
   const world = buildLargeLandscape();
   world.root.updateMatrixWorld(true);
   assert.ok(terrainHeight(47, -35) > 6);
+  const pond = world.root.getObjectByName('release-pond-water');
+  const poolRay = (x, z) => new THREE.Raycaster(new THREE.Vector3(x, 20, z), new THREE.Vector3(0, -1, 0))
+    .intersectObject(pond)[0]?.point;
+  assert.ok(Math.abs(poolRay(-30, 23).y + .14) < 1e-5);
+  assert.equal(poolRay(-39, 31), undefined, 'the pool no longer fills the rectangular corners');
+  assert.ok(terrainHeight(-30, 32.2) > poolRay(-30, 32.2).y, 'the visible shore is cut by raised terrain');
   const deck = world.root.getObjectByName('arched-stone-bridges');
   const materialShader = { uniforms: {}, fragmentShader: '#include <common>\n#include <map_fragment>' };
   world.materials.grassSurface.onBeforeCompile(materialShader);

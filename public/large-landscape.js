@@ -3,7 +3,7 @@ import * as THREE from './vendor/three.module.js';
 import { buildBridgeRailings } from './bridge-railings.js';
 import { buildLanternPools } from './lantern-light.js';
 import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, STREET_PROPS, terrainHeight } from './world-layout.js';
-import { buildGround, buildFlowingWater, buildIslandSkirt, createRidgeGeometry } from './mountain-meshes.js';
+import { buildGround, buildFlowingWater, buildIslandSkirt, buildPondSurface, createRidgeGeometry } from './mountain-meshes.js';
 import { riverBlocks, islandContains, isTrail } from './mountain-terrain.js';
 import { seasonAt } from './seasons.js';
 import { pixelTexture } from './pixel-texture.js';
@@ -117,18 +117,25 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   }
   const wm = new THREE.MeshLambertMaterial({color:initialSeason.water,transparent:true,opacity:.82});
   flow.reflect(wm);
-  water.push(batch(wm, [{ x:-30, y:-.18, z:23, w:16, h:.08, d:14 }]));
+  const release = LANDMARKS.find(place => place.type === 'release');
+  const pondLevel = -.14;
+  const pond = buildPondSurface(wm, release.x, release.z, pondLevel);
+  root.add(pond);
+  water.push(pond);
   const lilyMat=new THREE.MeshLambertMaterial({color:'#6d9d6a'}),flowerMat=new THREE.MeshLambertMaterial({color:'#f1b6c0'});
   const lilyPads = [], lotusFlowers = [];
   for (let i = 0; i < 22; i++) {
     const x = -37 + (i * 2.7) % 14, z = 17 + (i * 3.3) % 12;
+    if (terrainHeight(x, z) > pondLevel - .06) continue;
     lilyPads.push({ x, y: -.08, z, w: .7, h: .04, d: .7 });
     lotusFlowers.push({ x, y: .01, z, w: .32, h: .12, d: .32 });
     for (const [dx, dz] of [[.16, 0], [-.16, 0], [0, .16], [0, -.16]]) {
       lotusFlowers.push({ x: x + dx, y: .04, z: z + dz, w: .17, h: .12, d: .17 });
     }
   }
-  summerPlants.push(batch(lilyMat, lilyPads), batch(flowerMat.clone(), lotusFlowers));
+  const leaf = new THREE.CircleGeometry(.5, 12, .19, Math.PI * 2 - .44).rotateX(-Math.PI / 2);
+  const petal = new THREE.SphereGeometry(.5, 5, 3);
+  summerPlants.push(batch(lilyMat, lilyPads, false, leaf), batch(flowerMat.clone(), lotusFlowers, false, petal));
   // Post office: a line of mailboxes; home: a small fenced garden.
   for (const { x, z } of MAILBOXES) {
     put('wood', x, .8, z, .13, 1.6, .13);
@@ -143,6 +150,7 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   }
   const glow=new THREE.MeshLambertMaterial({color:'#ffe6ad',emissive:'#d6a14d',emissiveIntensity:.4});
   for (const { x, z } of COURTYARD_LAMPS) {
+    if (terrainHeight(x, z) < pondLevel) continue;
     put('wood', x, 1, z, .16, 2, .16);
     put('glow', x, 2.2, z, .55, .7, .55);
     put('roof', x, 2.65, z, .8, .12, .8);
@@ -233,7 +241,7 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
           gl_FragColor.rgb = mix(haze, gl_FragColor.rgb, smoothstep(0.025, 0.52, ridgeElevation));`);
     };
     materials[kind] = material;
-    const shape = ({ leaf: canopy, maple: canopy, pink: canopy, snow: canopy, eaves, trunk, ridge }[kind] ?? geometry);
+    const shape = ({ darkstone: canopy, leaf: canopy, maple: canopy, pink: canopy, snow: canopy, eaves, trunk, ridge }[kind] ?? geometry);
     const inst = batch(material, list, ['wood', 'trunk', 'eaves', 'wall', 'leaf', 'pink', 'snow'].includes(kind), shape);
     if (kind === 'ridge') {
       ridgeMesh = inst;

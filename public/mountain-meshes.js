@@ -255,6 +255,21 @@ function waterfallRibbon(material) {
   return fall;
 }
 
+export function buildPondSurface(material, x, z, elevation) {
+  const points = [x, elevation, z], uv = [.5, .5], indices = [];
+  const segments = 64, width = 10.1, depth = 9.4;
+  for (let i = 0; i < segments; i++) {
+    const angle = i * 2 * Math.PI / segments;
+    const xOffset = Math.cos(angle) * width, zOffset = Math.sin(angle) * depth;
+    points.push(x + xOffset, elevation, z + zOffset);
+    uv.push(.5 + xOffset / (2 * width), .5 + zOffset / (2 * depth));
+    indices.push(0, 1 + (i + 1) % segments, i + 1);
+  }
+  const pond = surface(points, uv, indices, material, 'release-pond-water');
+  pond.receiveShadow = true;
+  return pond;
+}
+
 export function buildFlowingWater() {
   const time = { value: 0 }, sky = { value: new THREE.Color('#b9d8d6') }, detail = { value: 1 };
   const material = new THREE.MeshLambertMaterial({ color: '#68aeb1', side: THREE.DoubleSide, emissive: '#3b6c75', emissiveIntensity: .27 });

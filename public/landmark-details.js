@@ -76,13 +76,9 @@ export function addLandmarkDetails(put) {
       }
     }
     if (kind === 'pond') {
-      for (const edge of [-1, 1]) {
-        local(type, 'slate', 0, .08, edge * 7, 16.6, .26, .48);
-        local(type, 'slate', edge * 8.1, .08, 0, .48, .26, 14);
-      }
-      for (let i = 0; i < 12; i++) {
-        const dx = -7 + i * 1.25;
-        local(type, 'darkstone', dx, .17, 7.3, .45, .36, .55);
+      for (const [dx, dz, width, height] of [[-5.9, 5.2, 1.3, .7], [-4.8, 5.7, .7, .46],
+        [5.8, 5.3, 1.1, .52], [6.5, 4.9, .75, .38], [-7.4, -.5, .9, .42], [7.5, -1, 1.2, .6]]) {
+        local(type, 'darkstone', dx, height * .2, dz, width, height, width * .67);
       }
       local(type, 'wood', 0, .15, -8.2, 5, .3, 1.9);
     }

@@ -252,7 +252,8 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     sky: new THREE.Color(), fog: new THREE.Color(), sun: new THREE.Color(),
     position: new THREE.Vector3(), fill: 1, intensity: 1, near: 48, far: 155
   };
-  let lightSettles = 0;
+  let lightSettles = 0, fogNear = 48, fogFar = 155;
+  const defaultCameraDistance = cameraOffset.length();
   function blendDaylight(blend) {
     scene.background.lerp(targetLight.sky, blend);
     landscape.updateHorizon?.(scene.background);
@@ -261,8 +262,8 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     sun.position.lerp(targetLight.position, blend);
     ambient.intensity = THREE.MathUtils.lerp(ambient.intensity, targetLight.fill, blend);
     sun.intensity = THREE.MathUtils.lerp(sun.intensity, targetLight.intensity, blend);
-    scene.fog.near = THREE.MathUtils.lerp(scene.fog.near, targetLight.near, blend);
-    scene.fog.far = THREE.MathUtils.lerp(scene.fog.far, targetLight.far, blend);
+    fogNear = THREE.MathUtils.lerp(fogNear, targetLight.near, blend);
+    fogFar = THREE.MathUtils.lerp(fogFar, targetLight.far, blend);
   }
   function changeWorldTime(next, initializing = false) {
     const seasonChanged = currentSeason.id !== next.id;
@@ -580,10 +581,6 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
         camera.position.copy(controls.target).addScaledVector(depthOffset, scale);
         camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(lens));
         camera.far += dollyDistance;
-        if (scene.fog) {
-          scene.fog.near += dollyDistance;
-          scene.fog.far += dollyDistance;
-        }
         camera.updateProjectionMatrix();
       }
     }
@@ -617,6 +614,14 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
         else cutawayFocus.copy(controls.target);
         updateSceneryCutaway(camera.position, cutawayFocus);
       }
+    }
+    if (scene.fog) {
+      // Orthographic pullback changes view-space depth without making the island farther from the focus.
+      const fogOffset = camera.isOrthographicCamera
+        ? Math.max(0, camera.position.distanceTo(controls.target) - defaultCameraDistance)
+        : dollyDistance;
+      scene.fog.near = fogNear + fogOffset;
+      scene.fog.far = fogFar + fogOffset;
     }
     camera.updateMatrixWorld();
     landscape.updateDetail?.(camera.position, detail());
@@ -759,10 +764,6 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       camera.position.copy(baseCameraPosition);
       camera.fov = baseFov;
       camera.far = baseFar;
-      if (scene.fog) {
-        scene.fog.near -= dollyDistance;
-        scene.fog.far -= dollyDistance;
-      }
       camera.updateProjectionMatrix();
       camera.updateMatrixWorld();
     }
