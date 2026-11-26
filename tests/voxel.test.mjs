@@ -44,7 +44,7 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
   const visibleMeshes = [];
   world.root.traverseVisible(node => { if (node.isMesh) visibleMeshes.push(node); });
   assert.ok(visibleMeshes.length <= 34, 'hillside tiles, river and summer scenery need a bounded number of batches');
-  assert.ok(visibleMeshes.filter(mesh => mesh.castShadow).length <= 10, 'the two market canopies fit the shadow budget');
+  assert.ok(visibleMeshes.filter(mesh => mesh.castShadow).length <= 11, 'the market canopies and awning fit the shadow budget');
   for (const cloud of world.clouds) {
     assert.ok(cloud.renderOrder < 0, 'clouds draw before the playable scenery');
     assert.equal(cloud.material.transparent, false, 'clouds belong to the opaque render queue');

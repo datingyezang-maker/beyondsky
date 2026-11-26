@@ -1,29 +1,29 @@
 {
   "samples": 120,
-  "firstFrameMs": 946.1000000014901,
-  "averageFps": 59.9970001499925,
+  "firstFrameMs": 1069.2999999970198,
+  "averageFps": 60,
   "firstMeasuredFrame": {
-    "dt": 16.5,
-    "cpu": 3.900000002235174,
-    "calls": 74,
-    "triangles": 87378,
-    "models": 83,
+    "dt": 16.700000000000045,
+    "cpu": 9.600000001490116,
+    "calls": 75,
+    "triangles": 87574,
+    "models": 84,
     "textures": 24,
-    "geometries": 35,
-    "heap": 20137397,
-    "gpu": 10.913792
+    "geometries": 36,
+    "heap": 21200929,
+    "gpu": 13.520896
   },
-  "p95FrameMs": 16.90000000000009,
-  "meanCpuMs": 3.0349999998075265,
+  "p95FrameMs": 16.799999999999727,
+  "meanCpuMs": 3.509166666554908,
   "lastFrame": {
-    "dt": 17,
-    "cpu": 2.099999997764826,
-    "calls": 74,
-    "triangles": 87378,
-    "models": 87,
+    "dt": 16.699999999999818,
+    "cpu": 8.900000002235174,
+    "calls": 75,
+    "triangles": 87574,
+    "models": 88,
     "textures": 24,
-    "geometries": 35,
-    "heap": 23658553,
-    "gpu": 1.95584
+    "geometries": 36,
+    "heap": 24375101,
+    "gpu": 13.872128
   }
 }

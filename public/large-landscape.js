@@ -166,7 +166,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   for (const prop of STREET_PROPS) {
     const y = terrainHeight(prop.x, prop.z);
     if (prop.kind === 'ginkgo') streetTrees.push(addStreetTree(root, prop, y));
-    else addStreetShop(put, prop, y);
+    else addStreetShop(root, put, prop, y);
   }
   for (const { x, z, height, pink } of COURTYARD_TREES) tree(x, z, height, pink);
   // Fields in the four outer corners make the seasons visible at a glance.

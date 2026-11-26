@@ -43,6 +43,11 @@ test('market models occupy the existing street obstacles and change tree detail'
     const ray = new THREE.Raycaster(new THREE.Vector3(prop.x, 30, prop.z), new THREE.Vector3(0, -1, 0));
     assert.ok(ray.intersectObject(world.root, true).some(({ point }) => point.y > terrainHeight(prop.x, prop.z) + 1));
   }
+  const cloth = world.root.getObjectByName('market-stall-awning');
+  cloth.geometry.computeBoundingBox();
+  const { min, max } = cloth.geometry.boundingBox;
+  assert.ok(max.y - min.y > .5, 'the fabric has a pitched ridge and hanging valance');
+  assert.ok(cloth.castShadow);
   const leaves = world.root.getObjectByName('ginkgo-leaves');
   const count = leaves.count;
   world.updateDetail(new THREE.Vector3(100, 30, 100), 'high');

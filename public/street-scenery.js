@@ -70,22 +70,64 @@ export function addStreetTree(root, { x, z, height }, groundY) {
   return { setSeason, updateDetail };
 }
 
-export function addStreetShop(put, prop, groundY) {
+function stallAwning(width, depth) {
+  const positions = [], indices = [], colors = [];
+  const cream = new THREE.Color('#c7ad7e'), teal = new THREE.Color('#678881');
+  const color = new THREE.Color();
+  const strips = 10, rows = 10;
+  for (let strip = 0; strip < strips; strip++) {
+    const first = positions.length / 3;
+    for (let row = 0; row <= rows + 1; row++) {
+      const along = Math.min(row / rows, 1);
+      const hanging = row > rows;
+      for (const edge of [0, 1]) {
+        const u = (strip + edge) / strips;
+        const y = .28 * (1 - along) - .18 * Math.sin(Math.PI * along)
+          + .023 * Math.cos(u * Math.PI * 12);
+        positions.push((u - .5) * width, y - (hanging ? .27 + .034 * Math.cos(u * 43) : 0),
+          (along - .5) * depth + (hanging ? .045 : 0));
+        color.copy(strip % 2 === 0 ? cream : teal).multiplyScalar(.93 + .07 * Math.sin(along * Math.PI));
+        colors.push(color.r, color.g, color.b);
+      }
+      if (row > 0) {
+        const i = first + (row - 1) * 2;
+        indices.push(i, i + 2, i + 1, i + 1, i + 2, i + 3);
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const cloth = new THREE.Mesh(geometry,
+    new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  cloth.name = 'market-stall-awning';
+  cloth.castShadow = cloth.receiveShadow = true;
+  return cloth;
+}
+
+export function addStreetShop(root, put, prop, groundY) {
   const { x, z, width: w, depth: d, kind } = prop;
   const piece = (material, dx, y, dz, width, height, depth) =>
     put(material, x + dx, groundY + y, z + dz, width, height, depth);
   const stall = kind === 'market-stall';
   const eave = stall ? 2.35 : 3.15;
   piece('stone', 0, .095, 0, w, .19, d);
-  for (const side of [-1, 1]) for (const front of [-1, 1]) {
-    piece('trunk', side * (w / 2 - .16), eave / 2, front * (d / 2 - .15), .15, eave, .15);
+  const supportHeights = stall ? [eave + .13, eave - .085] : [eave, eave];
+  for (const front of [-1, 1]) {
+    const postHeight = supportHeights[(front + 1) / 2];
+    for (const side of [-1, 1]) {
+      piece('trunk', side * (w / 2 - .16), postHeight / 2, front * (d / 2 - .15), .15, postHeight, .15);
+    }
+    piece('trunk', 0, postHeight - .1, front * d * .43, w, .17, .17);
   }
-  for (const front of [-1, 1]) piece('trunk', 0, eave - .1, front * d * .43, w, .17, .17);
   piece('wood', 0, .58, d * .23, w * .83, .93, d * .30);
   piece('trunk', 0, 1.09, d * .23, w * .88, .13, d * .36);
   if (stall) {
-    piece('sand', 0, eave + .06, 0, w + .42, .11, d + .48);
-    piece('sand', 0, eave - .13, d / 2 + .2, w + .42, .29, .09);
+    const cloth = stallAwning(w + .42, d + .48);
+    cloth.position.set(x, groundY + eave, z);
+    root.add(cloth);
     for (let i = -1; i <= 1; i++) {
       piece('sand', i * w * .24, 1.2, d * .23, .59, .13, .45);
       for (let j = -1; j <= 1; j++) {
