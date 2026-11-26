@@ -253,6 +253,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
   let lightSettles = 0;
   function blendDaylight(blend) {
     scene.background.lerp(targetLight.sky, blend);
+    landscape.updateHorizon?.(scene.background);
     scene.fog.color.lerp(targetLight.fog, blend);
     sun.color.lerp(targetLight.sun, blend);
     sun.position.lerp(targetLight.position, blend);

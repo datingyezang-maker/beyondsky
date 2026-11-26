@@ -52,8 +52,13 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
     assert.equal(cloud.material.depthWrite, false, 'clouds cannot mask scenery in the depth buffer');
   }
   const triangles = visibleMeshes.filter(mesh => !world.clouds.includes(mesh)).reduce((total, mesh) => total + mesh.geometry.index.count / 3 * (mesh.count ?? 1), 0);
-  assert.ok(triangles < 52_000, 'terrain and market trees fit the main-world triangle budget');
+  assert.ok(triangles < 58_000, 'terrain, market trees and layered foothills fit the main-world triangle budget');
   assert.ok(instances.reduce((n, m) => n + m.count, 0) > 750);
+  const fullRidgeChunks = world.activeChunks();
+  world.updateChunks({ intersectsBox: bounds => bounds.max.z < 0 });
+  assert.ok(world.activeChunks() > 0 && world.activeChunks() < fullRidgeChunks);
+  world.updateChunks({ intersectsBox: () => true });
+  assert.equal(world.activeChunks(), fullRidgeChunks);
   assert.equal(world.ground.length, 5);
   assert.ok(world.ground.slice(0, 4).every(mesh => mesh.material === world.materials.grassSurface));
   assert.ok(world.root.getObjectByName('mountain-river'));

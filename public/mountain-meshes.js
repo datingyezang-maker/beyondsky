@@ -60,6 +60,37 @@ function groundBlend(grass, pathMap) {
   });
 }
 
+// Low, irregular foothills with a shared saddle between three summits.
+export function createRidgeGeometry() {
+  const points = [], uv = [], indices = [], colors = [];
+  const columns = 12, rows = 6;
+  const shadow = new THREE.Color('#8b9690'), summit = new THREE.Color('#d5ded5');
+  const tint = new THREE.Color();
+  for (let row = 0; row <= rows; row++) {
+    const v = row / rows;
+    for (let col = 0; col <= columns; col++) {
+      const u = col / columns;
+      const shoulders = Math.sin(Math.PI * v) ** .83;
+      const outline = .64 * Math.exp(-((u - .28) ** 2) / .011)
+        + .84 * Math.exp(-((u - .59) ** 2) / .017)
+        + .50 * Math.exp(-((u - .83) ** 2) / .012);
+      const base = Math.sin(Math.PI * u) ** .72;
+      const crest = (outline * .85 + base * .18) * shoulders;
+      const strata = .078 * Math.sin((u * 7 + v * 2) * Math.PI) * base * shoulders;
+      points.push(u - .5, crest + strata - .5, (v - .5) * (.85 + .14 * Math.sin(u * 7)));
+      uv.push(u, v);
+      tint.copy(shadow).lerp(summit, THREE.MathUtils.smoothstep(crest, .04, .85));
+      colors.push(tint.r, tint.g, tint.b);
+      if (col === columns || row === rows) continue;
+      const a = row * (columns + 1) + col, b = a + columns + 1;
+      indices.push(a, b, a + 1, a + 1, b, b + 1);
+    }
+  }
+  const ridge = surface(points, uv, indices, null, 'ridge-profile').geometry;
+  ridge.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  return ridge;
+}
+
 export function buildIslandSkirt() {
   const positions = [], indices = [], colors = [];
   const earth = new THREE.Color('#847456');

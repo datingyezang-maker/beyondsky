@@ -2,7 +2,7 @@ import { addReadingGallery, addTeaHouse, firedTileTexture } from './song-gallery
 import * as THREE from './vendor/three.module.js';
 import { buildLanternPools } from './lantern-light.js';
 import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, STREET_PROPS, terrainHeight } from './world-layout.js';
-import { buildGround, buildFlowingWater, buildIslandSkirt } from './mountain-meshes.js';
+import { buildGround, buildFlowingWater, buildIslandSkirt, createRidgeGeometry } from './mountain-meshes.js';
 import { BRIDGES, riverX, riverBlocks, islandContains, isTrail } from './mountain-terrain.js';
 import { seasonAt } from './seasons.js';
 import { pixelTexture } from './pixel-texture.js';
@@ -23,7 +23,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   fixed.lacquer = ['#ab6556', '#bd7865', '#92594f', '#cd8c72'];
   fixed.maple = ['#ae4640','#ca6250','#9e3944','#dc8863'];
   fixed.bamboo = ['#527b50','#80a965','#3b674a','#a1b873'];
-  fixed.ridge = ['#729084', '#8d9b87', '#576f67', '#a0aa89'];
+  fixed.ridge = ['#71867e', '#83938b', '#718479', '#94a29a'];
   const geometry = new THREE.BoxGeometry();
 
   const matrix = new THREE.Matrix4();
@@ -200,22 +200,23 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   for (let i = 0; i < 24; i++) {
     const angle = i / 24 * Math.PI * 2;
     const x = Math.sin(angle) * 99, z = Math.cos(angle) * 91;
-    put('ridge', x, -6 + i % 4 * 2, z, 35 + i % 4 * 4, 20 + i % 5 * 5, 22, angle);
-    put('ridge', x * 1.36, -3 + i % 3 * 2, z * 1.3, 44, 29 + i % 4 * 8, 28, angle + .4);
+    put('ridge', x * 1.08, -4 + i % 4 * 2, z * 1.08, 51 + i % 4 * 3, 16 + i % 5 * 3, 30, angle);
+    put('ridge', x * 1.43, 1 + i % 3 * 3, z * 1.38, 68, 25 + i % 4 * 4, 42, angle + .3);
   }
   addLandmarkDetails(put);
   const occluders = [];
   const canopy = createCanopyGeometry();
   const eaves = createEaveGeometry();
   const trunk = new THREE.CylinderGeometry(.31, .5, 1, 7);
-  const ridge = new THREE.ConeGeometry(.5, 1, 6);
+  const ridge = createRidgeGeometry();
   const breeze = { value: 0 };
   const ridgeChunks = [];
+  const ridgeHaze = { value: new THREE.Color(initialSeason.sky) };
   let ridgeMesh, activeRidgeMask = -1, visibleRidgeChunks = 0;
   for (const [kind, list] of batches) {
     const textureKind = ({ pink: 'blossom', eaves: 'roof' }[kind] ?? kind);
     const colors = kind === 'snow' ? ['#f4f6ef'] : fixed[textureKind] || initialSeason[textureKind];
-    const material = kind === 'glow' ? glow : new THREE.MeshLambertMaterial({ map: kind === 'eaves' ? firedTileTexture(initialSeason.snow) : texture(kind, colors), flatShading: kind !== 'eaves' });
+    const material = kind === 'glow' ? glow : new THREE.MeshLambertMaterial({ map: kind === 'eaves' ? firedTileTexture(initialSeason.snow) : texture(kind, colors), flatShading: kind !== 'eaves' && kind !== 'ridge', vertexColors: kind === 'ridge' });
     if (['bamboo', 'leaf', 'maple'].includes(kind)) material.onBeforeCompile = shader => {
       shader.uniforms.breeze = breeze;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform float breeze;')
@@ -225,6 +226,17 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
               * max(0.0, position.y + .4) * .11;
           #endif
         `);
+    };
+    if (kind === 'ridge') material.onBeforeCompile = shader => {
+      shader.uniforms.ridgeHaze = ridgeHaze;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nvarying float ridgeElevation;')
+        .replace('#include <begin_vertex>', '#include <begin_vertex>\nridgeElevation = position.y + .5;');
+      shader.fragmentShader = shader.fragmentShader
+        .replace('#include <common>', '#include <common>\nvarying float ridgeElevation; uniform vec3 ridgeHaze;')
+        .replace('#include <fog_fragment>', `#include <fog_fragment>
+          vec3 haze = linearToOutputTexel(vec4(ridgeHaze, 1.0)).rgb;
+          gl_FragColor.rgb = mix(haze, gl_FragColor.rgb, smoothstep(0.025, 0.52, ridgeElevation));`);
     };
     materials[kind] = material;
     const shape = ({ leaf: canopy, maple: canopy, pink: canopy, snow: canopy, eaves, trunk, ridge }[kind] ?? geometry);
@@ -303,7 +315,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   }
   updateSeasonDetails(initialSeason);
   water.push(...flow.objects);
-  return{root,ground,updateWater: flow.update,updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateDetail(camera, quality) {
+  return{root,ground,updateWater: flow.update,updateHorizon: sky => { ridgeHaze.value.copy(sky); },updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateDetail(camera, quality) {
     for (const tree of streetTrees) tree.updateDetail(camera, quality);
   },updateChunks,activeChunks: () => visibleRidgeChunks};
 }
