@@ -47,6 +47,16 @@ export function createEcosystem(sceneKey) {
   batch.count = 0;
   batch.frustumCulled = false;
   root.add(batch);
+  const swimmers = entities.filter(entity => species[entity.type][0] === 'fish').length;
+  const pondBatch = swimmers ? new THREE.InstancedMesh(new THREE.SphereGeometry(.5, 8, 5),
+    new THREE.MeshLambertMaterial(), swimmers * 12) : null;
+  if (pondBatch) {
+    pondBatch.name = 'pond-wildlife';
+    pondBatch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    pondBatch.count = 0;
+    pondBatch.frustumCulled = false;
+    root.add(pondBatch);
+  }
   const animated = new THREE.Object3D();
   const color = new THREE.Color();
   const projected = new THREE.Matrix4();
@@ -59,7 +69,7 @@ export function createEcosystem(sceneKey) {
   ripples.frustumCulled = false;
   ripples.count = 0;
   root.add(ripples);
-  let count = 0, nearby = [], feed = null, nextDraw = 0, last, overlays;
+  let nearby = [], feed = null, nextDraw = 0, last, overlays;
   const floor = (x, z) => sceneKey === 'world' ? mainGroundHeight({ x, z }) : 0;
   function showRanges(debug) {
     if (debug?.ranges && !overlays) {
@@ -85,15 +95,16 @@ export function createEcosystem(sceneKey) {
   }
   const canCross = (a, b) => sceneKey === 'world' ? canMoveStraight(a, b)
     : sceneKey === 'wish' ? wishWalkable(b.x, b.z) && wishLineClear(a, b) : true;
-  function part(entity, tint, x, y, z, sx, sy, sz, wing = 0) {
+  function part(entity, tint, x, y, z, sx, sy, sz, wing = 0, tailYaw = 0) {
     const a = entity.yaw, k = entity.scale;
     animated.position.set(entity.x + (x * Math.cos(a) + z * Math.sin(a)) * k,
       entity.y + y * k, entity.z + (z * Math.cos(a) - x * Math.sin(a)) * k);
-    animated.rotation.set(0, a, wing);
+    animated.rotation.set(0, a + tailYaw, wing);
     animated.scale.set(sx * k, sy * k, sz * k);
     animated.updateMatrix();
-    batch.setMatrixAt(count, animated.matrix);
-    batch.setColorAt(count++, color.set(tint));
+    const mesh = species[entity.type][0] === 'fish' ? pondBatch : batch;
+    mesh.setMatrixAt(mesh.count, animated.matrix);
+    mesh.setColorAt(mesh.count++, color.set(tint));
   }
   function land(entity, t, dt, near, environment, player) {
     if (t >= entity.next) {
@@ -132,7 +143,8 @@ export function createEcosystem(sceneKey) {
     const limit = (quality === 'low' ? .45 : quality === 'medium' ? .72 : 1) * (debug?.density ?? 1);
     const typeCounts = debug ? {} : null;
     const states = debug ? [] : null;
-    count = 0;
+    batch.count = 0;
+    if (pondBatch) pondBatch.count = 0;
     nearby = [];
     let visible = 0, npc = 0, rippleCount = 0;
     for (const person of people) {
@@ -187,10 +199,14 @@ export function createEcosystem(sceneKey) {
         const dz = Math.sin(phi) * entity.radius * (feeding ? .23 : .85);
         const radius = Math.hypot((centerX + dx + 30) / 6.8, (centerZ + dz - 23) / 5.5);
         const weight = Math.max(1, radius);
-        entity.x += (-30 + (centerX + dx + 30) / weight - entity.x) * elapsed * 2.8;
-        entity.z += (23 + (centerZ + dz - 23) / weight - entity.z) * elapsed * 2.8;
-        entity.y = entity.type === 'duck' ? .04 : -.26 + Math.sin(phi * 2) * .045;
-        entity.yaw = -phi + Math.PI;
+        const stepX = (-30 + (centerX + dx + 30) / weight - entity.x) * elapsed * 2.8;
+        const stepZ = (23 + (centerZ + dz - 23) / weight - entity.z) * elapsed * 2.8;
+        entity.x += stepX;
+        entity.z += stepZ;
+        entity.y = entity.type === 'duck' ? -.04 + Math.sin(phi * 3) * .027 : -.26 + Math.sin(phi * 2) * .045;
+        if (Math.abs(stepX) + Math.abs(stepZ) > .0001) {
+          entity.yaw = turnTo(entity.yaw, Math.atan2(stepX, stepZ), Math.min(1, elapsed * 5));
+        }
       } else {
         const resting = group === 'bird' && near > 4 && (night || environment.rain || Math.sin(t * .076 + entity.seed) > .78);
         const height = group === 'bird' ? 10.2 : .76;
@@ -223,10 +239,34 @@ export function createEcosystem(sceneKey) {
         part(entity, base, 0, 0, 0, size * .47, size * .4, size * .75);
         for (const side of [-1, 1]) part(entity, accent, side * size * .55, Math.abs(flap) * size * .17, -.08, size * .88, .045, size * .38, side * flap);
       } else if (group === 'fish') {
-        const size = entity.type === 'duck' ? .8 : entity.type === 'minnow' ? .27 : .48;
-        part(entity, base, 0, 0, 0, size * .8, size * .38, size * 1.35);
-        part(entity, accent, 0, size * .19, size * .36, size * .44, size * .46, size * .48);
-        part(entity, accent, Math.sin(phi * 8) * .07, 0, -size * .69, size * .72, .06, size * .45);
+        if (entity.type === 'duck') {
+          part(entity, base, 0, .03, -.09, .60, .38, .96);
+          part(entity, '#6c5843', 0, .16, -.25, .59, .17, .68);
+          part(entity, '#6c5843', 0, .12, -.48, .34, .18, .34);
+          part(entity, '#e2d4b3', 0, .25, .29, .24, .39, .25);
+          part(entity, accent, 0, .46, .38, .34, .30, .38);
+          part(entity, '#bd8b41', 0, .42, .60, .23, .088, .26);
+          for (const side of [-1, 1]) {
+            part(entity, '#5e6672', side * .26, .13, -.18, .16, .21, .64, side * .2);
+            part(entity, '#242327', side * .148, .49, .46, .045, .045, .049);
+          }
+        } else {
+          const size = entity.type === 'minnow' ? .28 : .51;
+          const sway = Math.sin(t * 7 + entity.seed) * .42;
+          const koi = entity.type === 'koi';
+          part(entity, koi ? accent : base, 0, 0, 0, size * .60, size * .42, size * 1.53);
+          part(entity, accent, 0, .005, size * .48, size * .46, size * .34, size * .48);
+          if (koi) {
+            part(entity, base, -.07, .075, size * .27, .20, .10, .24, .22);
+            part(entity, '#a65747', .035, .076, -size * .27, .20, .12, .25, -.18);
+          }
+          for (const side of [-1, 1]) {
+            part(entity, accent, side * size * .20 + sway * size * .23, -.005, -size * .80,
+              size * .37, size * .063, size * .52, 0, sway - side * .42);
+            part(entity, base, side * size * .27, -.035, size * .08,
+              size * .30, size * .06, size * .43, .30 * side, side * .4);
+          }
+        }
         if ((entity.type === 'duck' || entity.index % 3 === 0) && rippleCount < 10) {
           const wave = .22 + ((phi * .29 + entity.index) % 1 + 1) % 1 * .75;
           animated.position.set(entity.x, -.116, entity.z - .3);
@@ -259,11 +299,10 @@ export function createEcosystem(sceneKey) {
       animated.updateMatrix();
       ripples.setMatrixAt(rippleCount++, animated.matrix);
     }
-    batch.count = count;
     ripples.count = rippleCount;
-    if (count) {
-      batch.instanceMatrix.needsUpdate = true;
-      batch.instanceColor.needsUpdate = true;
+    for (const mesh of [batch, pondBatch]) if (mesh?.count) {
+      mesh.instanceMatrix.needsUpdate = true;
+      mesh.instanceColor.needsUpdate = true;
     }
     if (rippleCount) ripples.instanceMatrix.needsUpdate = true;
     return { visible, npc, typeCounts, states, sleeping: entities.length - visible };

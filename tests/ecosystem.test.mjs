@@ -195,6 +195,27 @@ test('break hall host stays seated while turning toward a greeting and waving', 
   assert.notEqual(model.userData.head.rotation.y, 0);
 });
 
+test('pond wildlife batches rounded models and updates their swimming transforms', () => {
+  const system = createEcosystem('world');
+  const camera = new THREE.OrthographicCamera(-15, 15, 12, -12, .1, 100);
+  camera.position.set(-21, 18, 40);
+  camera.lookAt(-30, 0, 23);
+  camera.updateMatrixWorld(true);
+  const time = Date.parse('2026-11-26T04:00:00Z');
+  const season = seasonAt(time);
+  const debug = { disabled: new Set() };
+  const step = t => system.update(t, .064, time + t * 1000, season, camera, null, 'high', false, true, debug);
+  const frame = step(.1);
+  assert.ok(frame.typeCounts.duck > 0 && frame.typeCounts.koi > 0);
+  const batch = system.root.getObjectByName('pond-wildlife');
+  assert.equal(batch.geometry.type, 'SphereGeometry');
+  assert.ok(batch.count > frame.typeCounts.duck + frame.typeCounts.koi);
+  const before = batch.instanceMatrix.array.slice(0, batch.count * 16);
+  system.feed(-28, 23, .14);
+  step(.21);
+  assert.notDeepEqual(batch.instanceMatrix.array.slice(0, batch.count * 16), before);
+});
+
 test('a pond feed is validated at the shore and delivered to other players', async () => {
   const server = createApp({ allowGuests: true });
   server.listen(0, '127.0.0.1');
