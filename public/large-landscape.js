@@ -44,9 +44,10 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     return mesh;
   }
   materials.grassSurface = new THREE.MeshLambertMaterial({ map: texture('grass', initialSeason.grass) });
-  materials.pathSurface = new THREE.MeshLambertMaterial({ map: texture('pathSurface', fixed.stone) });
+  const pathMap = texture('pathSurface', fixed.stone);
+  materials.grassSurface.map.wrapS = materials.grassSurface.map.wrapT = THREE.RepeatWrapping;
   const bridgeStone = new THREE.MeshLambertMaterial({color:'#c8c0a1'});
-  const ground = buildGround(materials.grassSurface, materials.pathSurface, bridgeStone);
+  const ground = buildGround(materials.grassSurface, pathMap, bridgeStone);
   root.add(...ground);
   const flow = buildFlowingWater();
   root.add(...flow.objects);
@@ -281,6 +282,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
       if (!material) continue;
       material.map.dispose();
       material.map = kind === 'eaves' ? firedTileTexture(season.snow) : texture(kind === 'grassSurface' ? 'grass' : kind, season[key]);
+      if (kind === 'grassSurface') material.map.wrapS = material.map.wrapT = THREE.RepeatWrapping;
     }
     updateSeasonDetails(season);
   }

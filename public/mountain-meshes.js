@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { WORLD, terrainHeight } from './world-layout.js';
-import { BRIDGES, bridgeHeight, islandContains, isTrail, RIVER_Y, riverHalfWidth, riverX } from './mountain-terrain.js';
+import { BRIDGES, bridgeHeight, islandContains, RIVER_Y, riverHalfWidth, riverX, trailDistance } from './mountain-terrain.js';
 
 function surface(points, uv, indices, material, name) {
   const shape = new THREE.BufferGeometry();
@@ -14,13 +14,60 @@ function surface(points, uv, indices, material, name) {
   return mesh;
 }
 
-export function buildGround(grass, path, stone) {
+function groundBlend(grass, pathMap) {
+  const width = 384, height = 320;
+  const pixels = new Uint8Array(width * height * 4);
+  const bankTint = new THREE.Color('#756750');
+  const smooth = THREE.MathUtils.smoothstep;
+  for (let row = 0; row < height; row++) {
+    const z = WORLD.islandDepth * (2 * (row + .5) / height - 1);
+    const riverCenter = riverX(z), riverWidth = riverHalfWidth(z);
+    for (let column = 0; column < width; column++) {
+      const x = WORLD.islandWidth * (2 * (column + .5) / width - 1);
+      const variation = .23 * Math.sin(x * 4.6 + z * 5.3) + .10 * Math.cos(x * 10 - z * 9);
+      const distance = trailDistance(x, z) + variation;
+      const bank = Math.abs(x - riverCenter) - riverWidth;
+      const offset = (row * width + column) * 4;
+      pixels[offset] = Math.round(255 * (1 - smooth(distance, -.7, .55)));
+      pixels[offset + 1] = Math.round(255 * (1 - smooth(bank + variation, -.3, 2.1)));
+    }
+  }
+  const mask = new THREE.DataTexture(pixels, width, height);
+  mask.magFilter = mask.minFilter = THREE.LinearFilter;
+  mask.needsUpdate = true;
+  pathMap.wrapS = pathMap.wrapT = THREE.RepeatWrapping;
+  grass.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, {
+      groundMask: { value: mask }, roadMap: { value: pathMap }, bankTint: { value: bankTint },
+    });
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>
+        uniform sampler2D groundMask;
+        uniform sampler2D roadMap;
+        uniform vec3 bankTint;`)
+      .replace('#include <map_fragment>', `
+        vec2 groundWeights = texture2D(groundMask, vMapUv).rg;
+        vec2 groundMetres = vMapUv * vec2(${WORLD.islandWidth * 2}.0, ${WORLD.islandDepth * 2}.0);
+        vec3 meadow = texture2D(map, groundMetres * .33).rgb;
+        vec3 paving = texture2D(roadMap, groundMetres * .36).rgb;
+        vec3 riverbank = mix(meadow * .74, bankTint, .55);
+        diffuseColor.rgb *= mix(mix(meadow, riverbank, groundWeights.g), paving,
+          groundWeights.r * (1.0 - groundWeights.g * .85));`);
+  };
+  grass.addEventListener('dispose', () => {
+    pathMap.dispose();
+    mask.dispose();
+  });
+}
+
+export function buildGround(grass, pathMap, stone) {
   const ground = [];
-  for (let sector = 0; sector < 4; sector++) for (const trail of [false, true]) {
+  groundBlend(grass, pathMap);
+  for (let sector = 0; sector < 4; sector++) {
     const points = [], uv = [], indices = [], normals = [];
     for (let x = -WORLD.islandWidth; x < WORLD.islandWidth; x += 2) for (let z = -WORLD.islandDepth; z < WORLD.islandDepth; z += 2) {
       if (2 * Number(x >= 0) + Number(z >= 0) !== sector) continue;
-      if (!islandContains(x + 1, z + 1) || isTrail(x + 1, z + 1) !== trail) continue;
+      if (!islandContains(x + 1, z + 1)) continue;
       const first = points.length / 3;
       for (const [dx, dz] of [[0, 0], [2, 0], [0, 2], [2, 2]]) {
         const px = x + dx, pz = z + dz;
@@ -30,11 +77,11 @@ export function buildGround(grass, path, stone) {
         const nz = terrainHeight(px, pz - .5) - terrainHeight(px, pz + .5);
         const length = Math.hypot(nx, 1, nz);
         normals.push(nx / length, 1 / length, nz / length);
-        uv.push(dx / 2, dz / 2);
+        uv.push(px / (2 * WORLD.islandWidth) + .5, pz / (2 * WORLD.islandDepth) + .5);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }
-    const mesh = surface(points, uv, indices, trail ? path : grass, `terrain-${sector}-${trail ? 'path' : 'meadow'}`);
+    const mesh = surface(points, uv, indices, grass, `terrain-${sector}`);
     mesh.geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
     ground.push(mesh);
   }
@@ -65,11 +112,15 @@ export function buildFlowingWater() {
     shader.fragmentShader = shader.fragmentShader.replace('#include <common>',
       '#include <common>\nvarying vec2 flowUv; uniform float flowTime, rippleDetail; uniform vec3 reflectedSky;')
       .replace('#include <opaque_fragment>', `
-        float wave = sin(flowUv.y * 132.0 - flowTime * 2.9 + sin(flowUv.x * 14.0) * 1.4);
-        float rip = smoothstep(.64, 1.0, wave) * rippleDetail;
-        float foam = smoothstep(.9, 1.0, abs(flowUv.x * 2.0 - 1.0));
-        float shine = pow(1.0 - abs(sin(flowUv.y * 3.14159)), 2.0);
-        outgoingLight = mix(outgoingLight, reflectedSky, clamp(.16 + rip * .38 + shine * .25 + foam * .12, 0.0, .8));
+        float crossCurrent = flowUv.x * 9.4;
+        float downstream = flowUv.y * 92.0;
+        float wave = sin(downstream * 5.6 - flowTime * 1.8 + crossCurrent * 1.7);
+        wave += .49 * sin(downstream * 3.1 - flowTime * 1.22 - crossCurrent * 2.4);
+        float glint = smoothstep(.95, 1.46, wave) * rippleDetail;
+        float margin = smoothstep(.42, .88, abs(flowUv.x * 2.0 - 1.0));
+        vec3 waterTone = mix(outgoingLight * .71, outgoingLight * 1.05, margin);
+        float reflection = .13 + glint * (.18 - margin * .06);
+        outgoingLight = mix(waterTone, reflectedSky, reflection);
         #include <opaque_fragment>
       `);
   };
@@ -78,7 +129,8 @@ export function buildFlowingWater() {
   for (let row = 0; row <= 46; row++) {
     const z = -46 + row * 2;
     for (const side of [-1, 1]) {
-      points.push(riverX(z) + side * (riverHalfWidth(z) + .45), RIVER_Y, z);
+      // Continue underneath the sloped terrain so the visible shoreline follows its profile.
+      points.push(riverX(z) + side * (riverHalfWidth(z) + 2.1), RIVER_Y, z);
       uv.push((side + 1) / 2, row / 46);
     }
     if (row < 46) {

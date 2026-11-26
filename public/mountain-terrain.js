@@ -59,10 +59,25 @@ export function bridgeHeight(x, z) {
   return distance < 6.6 ? .22 + .96 * Math.cos(distance / 6.6 * Math.PI / 2) : null;
 }
 
+const crossings = [
+  [-16, 3.1, .105, 1.95], [1, 2.9, .16, 2.15],
+  [13, 3.2, .13, 1.85], [34, 1.6, .12, 1.5],
+].map(([z, amplitude, frequency, width]) => ({ z, x: riverX(z), amplitude, frequency, width }));
+
+export function trailDistance(x, z) {
+  let distance = Math.min(
+    Math.abs(x - 3.5 * Math.sin(z * .13)) - 2.05,
+    Math.abs(Math.abs(x) - 31 - 2.2 * Math.sin(z * .16)) - 1.7,
+  );
+  for (const crossing of crossings) {
+    const offset = x - crossing.x;
+    const approach = Math.sign(offset) * Math.max(0, Math.abs(offset) - 6.6);
+    const center = crossing.z + crossing.amplitude * Math.sin(approach * crossing.frequency);
+    distance = Math.min(distance, Math.abs(z - center) - crossing.width);
+  }
+  return distance;
+}
+
 export function isTrail(x, z) {
-  return Math.abs(x - 3.5 * Math.sin(z * .13)) < 2.05
-    || Math.abs(z - (1 + 2.9 * Math.sin((x + 15) * .16))) < 2.15
-    || Math.abs(z - (-16 + 3.1 * Math.sin((x + 15) * .105))) < 1.95
-    || Math.abs(z - (13 + 3.2 * Math.sin((x + 15) * .13))) < 1.85
-    || Math.abs(Math.abs(x) - 31 - 2.2 * Math.sin(z * .16)) < 1.7;
+  return trailDistance(x, z) < 0;
 }

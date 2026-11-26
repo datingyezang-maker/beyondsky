@@ -54,7 +54,8 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
   const triangles = visibleMeshes.filter(mesh => !world.clouds.includes(mesh)).reduce((total, mesh) => total + mesh.geometry.index.count / 3 * (mesh.count ?? 1), 0);
   assert.ok(triangles < 45_000, 'terrain and added scenery fit the existing triangle budget');
   assert.ok(instances.reduce((n, m) => n + m.count, 0) > 750);
-  assert.equal(world.ground.length, 9);
+  assert.equal(world.ground.length, 5);
+  assert.ok(world.ground.slice(0, 4).every(mesh => mesh.material === world.materials.grassSurface));
   assert.ok(world.root.getObjectByName('mountain-river'));
   assert.ok(world.root.getObjectByName('mountain-waterfall'));
   assert.deepEqual(world.landmarks.map(l => l.type).sort(), ['break','calm','home','letter','library','listen','mood','release','wish']);

@@ -5,7 +5,7 @@ import * as THREE from '../public/vendor/three.module.js';
 import { createEcosystem } from '../public/ecosystem.js';
 import { residents, residentStateAt } from '../public/ecology-config.js';
 import { terrainHeight, mainGroundHeight, LANDMARKS } from '../public/world-layout.js';
-import { BRIDGES, riverX } from '../public/mountain-terrain.js';
+import { BRIDGES, isTrail, riverX } from '../public/mountain-terrain.js';
 import { canMoveStraight, findPath, nearestWalkable, toNetwork, walkable } from '../public/navigation.js';
 import { seasonAt } from '../public/seasons.js';
 import { buildLargeLandscape } from '../public/large-landscape.js';
@@ -23,6 +23,7 @@ test('terrain, pickable surfaces and navigation agree at the lake and stone brid
       .intersectObjects(world.ground)[0].point;
     assert.ok(Math.abs(hit.y - mainGroundHeight({ x, z })) < .025);
     assert.equal(walkable(x, z), true);
+    for (const side of [-1, 1]) assert.ok(isTrail(x + side * 6.8, z), "road meets each bridge approach");
   }
   const origin = nearestWalkable({ x: -22, z: -6 });
   const goal = nearestWalkable({ x: -7, z: -6 });
