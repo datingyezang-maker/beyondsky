@@ -87,6 +87,11 @@ test('the wish tree changes season on the same 3D canopy and keeps the ornaments
   const grove = buildWishLandscape({ id: 'spring' });
   const canopy = grove.root.getObjectByName('wish-canopy');
   const initialColors = canopy.instanceColor.array.slice();
+  const fullCount = canopy.count;
+  grove.updateDetail(canopy.position.clone().set(0, 50, 50), 'high');
+  assert.equal(canopy.count, fullCount / 2);
+  grove.updateDetail(canopy.position.clone(), 'high');
+  assert.equal(canopy.count, fullCount);
   grove.setWishCount(3);
   grove.setSeason({ id: 'summer' });
   assert.notDeepEqual(canopy.instanceColor.array, initialColors);

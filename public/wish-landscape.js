@@ -1,6 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { WISH_GROVE } from './wish-grove.js';
-import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
+import { createEaveGeometry } from './garden-forms.js';
+import { buildTreeWood, createLeafSpray } from './tree-geometry.js';
 
 export function buildWishLandscape(initialSeason) {
   const root = new THREE.Group();
@@ -18,16 +19,15 @@ export function buildWishLandscape(initialSeason) {
   };
   const tags = ['#ad3448', '#e25a69', '#ca5f83', '#f6bd64', '#fff0d0'];
   const fraction = value => value - Math.floor(value);
-  const timber = new THREE.MeshLambertMaterial({ color: '#77505a' });
-  const wood = new THREE.CylinderGeometry(1, 1, 1, 7);
-  const up = new THREE.Vector3(0, 1, 0);
-  function branch(from, to, width) {
-    const direction = new THREE.Vector3().subVectors(to, from);
-    const bough = new THREE.Mesh(wood, timber);
-    bough.position.copy(from).lerp(to, .5);
-    bough.quaternion.setFromUnitVectors(up, direction.clone().normalize());
-    bough.scale.set(width, direction.length() + .24, width);
-    root.add(bough);
+  const woodPaths = [];
+  function branch(from, to, radius, endRadius, bend = .3) {
+    const knee = from.clone().lerp(to, .43);
+    knee.y -= bend;
+    const shoulder = from.clone().lerp(to, .76);
+    shoulder.y += bend * .35;
+    const curve = new THREE.CatmullRomCurve3([from, knee, shoulder, to]);
+    woodPaths.push({ curve, radius, endRadius });
+    return curve;
   }
   block('#84936f', 0, -.31, -2.5, 36, .60, 41);
   block('#5d6862', 0, -1.46, -2.5, 36, 1.7, 41);
@@ -54,8 +54,16 @@ export function buildWishLandscape(initialSeason) {
     if (Math.abs(x) < 2.4 || Math.hypot(x, z - tree.z) < 4.9) continue;
     block(i % 3 ? '#cd9aab' : '#95a17b', x, .10, z, .2 + i % 4 * .09, .17, .32);
   }
-  branch(new THREE.Vector3(0, 0, tree.z), new THREE.Vector3(-.5, 7.6, tree.z), 1.34);
-  branch(new THREE.Vector3(-.5, 6.8, tree.z), new THREE.Vector3(.65, 12.5, tree.z - .6), .94);
+  woodPaths.push({
+    curve: new THREE.CatmullRomCurve3([[0, -.3, 0], [-.28, 2.5, .25], [-.5, 6, 0], [.13, 8.6, -.24], [.65, 12.5, -.6]]
+      .map(([x, y, z]) => new THREE.Vector3(x + tree.x, y, z + tree.z))),
+    radius: 1.34, endRadius: .09,
+  });
+  for (let i = 0; i < 7; i++) {
+    const angle = i * 2.4;
+    branch(new THREE.Vector3(tree.x, 1.2, tree.z),
+      new THREE.Vector3(tree.x + Math.cos(angle) * 2.6, -.06, tree.z + Math.sin(angle) * 2.6), .59, .04, -.12);
+  }
   const boughs = [];
   for (let i = 0; i < 11; i++) {
     const angle = i * Math.PI * 2 / 11;
@@ -64,8 +72,13 @@ export function buildWishLandscape(initialSeason) {
     const y = 5.6 + i % 4 * .94;
     const from = new THREE.Vector3(-.3, y, tree.z);
     const tip = new THREE.Vector3(dx * length, y + 2.5, tree.z + dz * length);
-    branch(from, tip, .36 + (i % 3) * .05);
-    boughs.push({ from, tip });
+    const curve = branch(from, tip, .5 + (i % 3) * .06, .065, .68);
+    for (const side of [-1, 1]) {
+      const join = curve.getPointAt(.65);
+      const twig = tip.clone().add(new THREE.Vector3(-dz * side * 1.65, .85, dx * side * 1.65));
+      branch(join, twig, .16, .025);
+    }
+    boughs.push(curve);
     for (let j = 0; j < 12; j++) {
       const u = fraction(j * .618 + i * .13) - .5;
       const v = fraction(j * .754 + i * .26) - .5;
@@ -85,18 +98,36 @@ export function buildWishLandscape(initialSeason) {
     scenery.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
     scenery.setColorAt(index, color.set(tint));
   });
-  const canopy = new THREE.InstancedMesh(createCanopyGeometry(), blockMaterial, blossoms.length);
+  const spraysPerCluster = 16;
+  const foliage = new THREE.MeshLambertMaterial({ color: '#ffffff', side: THREE.DoubleSide });
+  const canopy = new THREE.InstancedMesh(createLeafSpray(), foliage, blossoms.length * spraysPerCluster);
   canopy.name = 'wish-canopy';
-  blossoms.forEach(({ x, y, z, w, h, d }, index) => {
-    canopy.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
+  const spray = new THREE.Object3D();
+  blossoms.forEach(({ x, y, z, w, h, d }, cluster) => {
+    for (let i = 0; i < spraysPerCluster; i++) {
+      const angle = i * 2.4 + cluster;
+      const distance = Math.sqrt(fraction(i * .618 + cluster * .37));
+      spray.position.set(x + Math.cos(angle) * distance * w * .54,
+        y + (fraction(i * .754 + cluster * .13) - .5) * h,
+        z + Math.sin(angle) * distance * d * .54);
+      spray.rotation.set(Math.cos(angle) * .47, angle, Math.sin(angle) * .58);
+      spray.scale.setScalar(.68 + .52 * fraction(i * .42 + cluster * .32));
+      spray.updateMatrix();
+      canopy.setMatrixAt(i * blossoms.length + cluster, spray.matrix);
+    }
   });
-  root.add(scenery, canopy);
+  canopy.computeBoundingSphere();
+  root.add(scenery, buildTreeWood(woodPaths), canopy);
 
   function setSeason(season) {
     const palette = canopyColors[season.id];
     canopy.visible = Boolean(palette);
     if (!palette) return;
-    blossoms.forEach(({ shade }, index) => canopy.setColorAt(index, color.set(palette[shade % palette.length])));
+    blossoms.forEach(({ shade }, cluster) => {
+      for (let i = 0; i < spraysPerCluster; i++) {
+        canopy.setColorAt(i * blossoms.length + cluster, color.set(palette[(shade + i) % palette.length]));
+      }
+    });
     canopy.instanceColor.needsUpdate = true;
   }
   setSeason(initialSeason ?? { id: 'spring' });
@@ -104,7 +135,7 @@ export function buildWishLandscape(initialSeason) {
   let ornaments, distantTags, capacity = 0, previousCount = 0, distant = false;
   const anchor = new THREE.Vector3();
   const ornamentBounds = new THREE.Box3();
-  for (const { from, tip } of boughs) ornamentBounds.expandByPoint(from).expandByPoint(tip);
+  for (const curve of boughs) for (const point of curve.points) ornamentBounds.expandByPoint(point);
   ornamentBounds.min.add(new THREE.Vector3(-.2, -2.7, -.1));
   ornamentBounds.max.add(new THREE.Vector3(.2, 0, .1));
   const ornamentSphere = ornamentBounds.getBoundingSphere(new THREE.Sphere());
@@ -133,7 +164,7 @@ export function buildWishLandscape(initialSeason) {
     for (let i = previousCount; i < count; i++) {
       const bough = boughs[i % boughs.length];
       const along = .42 + .52 * fraction(Math.floor(i / boughs.length) * .618 + i * .137);
-      anchor.copy(bough.from).lerp(bough.tip, along);
+      bough.getPointAt(along, anchor);
       const length = .48 + fraction(i * .381) * 1.5;
       const cordEnd = anchor.y - length;
       ornaments.setMatrixAt(i * 3, matrix.makeScale(.035, length, .035).setPosition(anchor.x, anchor.y - length / 2, anchor.z));
@@ -163,6 +194,8 @@ export function buildWishLandscape(initialSeason) {
     const switchDistance = quality === 'low' ? 23 : quality === 'medium' ? 33 : 48;
     const limit = switchDistance + (distant ? -3 : 3);
     distant = camera.distanceToSquared(treeCenter) > limit * limit;
+    const layers = distant || quality === 'low' ? 8 : quality === 'medium' ? 12 : spraysPerCluster;
+    canopy.count = layers * blossoms.length;
     if (!ornaments) return;
     ornaments.visible = !distant;
     distantTags.visible = distant;
