@@ -8,3 +8,13 @@ node_modules/
 public/vendor/
 data/
 .test-data/
+
+# Raw Blender sources and working archives
+*.blend
+*.blend[0-9]*
+art-source/overgrown/
+art-source/source-textures/
+runtime/
+*.zip
+*.rar
+*.7z

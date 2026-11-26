@@ -1,0 +1,9415 @@
+{
+  "file": "blender-5.3-splash.blend",
+  "blender": "5.3.0",
+  "scenes": [
+    "010_0020-lighting"
+  ],
+  "object_types": {
+    "EMPTY": 7,
+    "CURVE": 12,
+    "CAMERA": 1,
+    "MESH": 318,
+    "GREASEPENCIL": 6,
+    "CURVES": 3,
+    "LIGHT": 11,
+    "LATTICE": 3,
+    "ARMATURE": 2
+  },
+  "collections": [
+    {
+      "name": "010_0020-anim-output",
+      "objects": 293
+    },
+    {
+      "name": "010_0020-lighting",
+      "objects": 27
+    },
+    {
+      "name": "Building_corner",
+      "objects": 13
+    },
+    {
+      "name": "CA-camera_rig",
+      "objects": 8
+    },
+    {
+      "name": "camera_rig.widgets",
+      "objects": 6
+    },
+    {
+      "name": "canal-atmosphere",
+      "objects": 1
+    },
+    {
+      "name": "canal-bridge",
+      "objects": 24
+    },
+    {
+      "name": "canal-bridge-railings",
+      "objects": 8
+    },
+    {
+      "name": "canal-bridge-structure",
+      "objects": 12
+    },
+    {
+      "name": "canal-bridge_rocks",
+      "objects": 2
+    },
+    {
+      "name": "canal-bridge_structure",
+      "objects": 22
+    },
+    {
+      "name": "canal-buildings",
+      "objects": 1
+    },
+    {
+      "name": "canal-flower-instances",
+      "objects": 57
+    },
+    {
+      "name": "canal-grass",
+      "objects": 2
+    },
+    {
+      "name": "canal-greenery",
+      "objects": 66
+    },
+    {
+      "name": "canal-greenery_blocking",
+      "objects": 9
+    },
+    {
+      "name": "canal-lines",
+      "objects": 6
+    },
+    {
+      "name": "canal-moss",
+      "objects": 3
+    },
+    {
+      "name": "canal-skeletons",
+      "objects": 107
+    },
+    {
+      "name": "canal-tree_big",
+      "objects": 4
+    },
+    {
+      "name": "canal-tree_smaller",
+      "objects": 1
+    },
+    {
+      "name": "canal-trees",
+      "objects": 5
+    },
+    {
+      "name": "CH-hedgehog",
+      "objects": 26
+    },
+    {
+      "name": "CH-raccoon",
+      "objects": 37
+    },
+    {
+      "name": "flower_01",
+      "objects": 3
+    },
+    {
+      "name": "flower_02",
+      "objects": 2
+    },
+    {
+      "name": "flower_03",
+      "objects": 6
+    },
+    {
+      "name": "flower_04",
+      "objects": 3
+    },
+    {
+      "name": "flower_05",
+      "objects": 3
+    },
+    {
+      "name": "flower_06",
+      "objects": 6
+    },
+    {
+      "name": "flower_07",
+      "objects": 3
+    },
+    {
+      "name": "flower_08",
+      "objects": 3
+    },
+    {
+      "name": "fog",
+      "objects": 4
+    },
+    {
+      "name": "hedgehog-hat",
+      "objects": 3
+    },
+    {
+      "name": "hedgehog-modeling",
+      "objects": 18
+    },
+    {
+      "name": "hedgehog-rigging",
+      "objects": 0
+    },
+    {
+      "name": "hedgehog-shading",
+      "objects": 12
+    },
+    {
+      "name": "hedgehog-shading-helpers",
+      "objects": 4
+    },
+    {
+      "name": "hedgehog-shading-spikes_mesh",
+      "objects": 4
+    },
+    {
+      "name": "local_accents",
+      "objects": 3
+    },
+    {
+      "name": "local_bounce",
+      "objects": 3
+    },
+    {
+      "name": "meshcage.005",
+      "objects": 1
+    },
+    {
+      "name": "PR-fedora_floor",
+      "objects": 1
+    },
+    {
+      "name": "PR-skeleton-local.005",
+      "objects": 97
+    },
+    {
+      "name": "PR-spear",
+      "objects": 6
+    },
+    {
+      "name": "raccoon-fur",
+      "objects": 5
+    },
+    {
+      "name": "raccoon-lid",
+      "objects": 4
+    },
+    {
+      "name": "raccoon-modeling",
+      "objects": 22
+    },
+    {
+      "name": "raccoon-modeling-satchel",
+      "objects": 9
+    },
+    {
+      "name": "raccoon-modeling-tufts",
+      "objects": 4
+    },
+    {
+      "name": "raccoon-rigging",
+      "objects": 10
+    },
+    {
+      "name": "raccoon-rigging-helpers",
+      "objects": 4
+    },
+    {
+      "name": "raccoon-rigging-lines",
+      "objects": 6
+    },
+    {
+      "name": "raccoon-shading",
+      "objects": 0
+    },
+    {
+      "name": "raccoon-strap",
+      "objects": 3
+    },
+    {
+      "name": "Railing_post",
+      "objects": 1
+    },
+    {
+      "name": "RIG-skeleton.005",
+      "objects": 83
+    },
+    {
+      "name": "SE-canal",
+      "objects": 216
+    },
+    {
+      "name": "shadow_casters",
+      "objects": 12
+    },
+    {
+      "name": "shadow_outline_objects",
+      "objects": 3
+    },
+    {
+      "name": "skeleton-mesh.005",
+      "objects": 13
+    },
+    {
+      "name": "skeleton_clothes",
+      "objects": 4
+    },
+    {
+      "name": "skeleton_props",
+      "objects": 6
+    },
+    {
+      "name": "spear-modeling",
+      "objects": 6
+    },
+    {
+      "name": "Widgets.005",
+      "objects": 82
+    }
+  ],
+  "objects": [
+    {
+      "name": "Building_corner.003",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "BézierCurve.003",
+      "type": "CURVE",
+      "data": "BézierCurve.011",
+      "dimensions": [
+        3.3222286701202393,
+        3.1384358406066895,
+        1.7165800333023071
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "CAM-Camera",
+      "type": "CAMERA",
+      "data": "CAM-Camera",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "camera_dummy",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Cube.003",
+      "type": "MESH",
+      "data": "Cube.002",
+      "dimensions": [
+        0.009360628202557564,
+        0.012796512804925442,
+        0.009092513471841812
+      ],
+      "modifiers": [],
+      "active_action": "Cube.001Action.001"
+    },
+    {
+      "name": "Cube.004",
+      "type": "MESH",
+      "data": "Cube.001",
+      "dimensions": [
+        0.054414305835962296,
+        0.010368332266807556,
+        0.2209484577178955
+      ],
+      "modifiers": [],
+      "active_action": "Cube.001Action"
+    },
+    {
+      "name": "Cube.005",
+      "type": "MESH",
+      "data": "Cube",
+      "dimensions": [
+        0.008958477526903152,
+        0.011896416544914246,
+        0.014476562850177288
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Cylinder.003",
+      "type": "MESH",
+      "data": "Cylinder.002",
+      "dimensions": [
+        0.021092025563120842,
+        0.03826554864645004,
+        0.06828422099351883
+      ],
+      "modifiers": [],
+      "active_action": "Cylinder.001Action"
+    },
+    {
+      "name": "Cylinder.004",
+      "type": "MESH",
+      "data": "Cylinder.001",
+      "dimensions": [
+        0.021821221336722374,
+        0.02262011356651783,
+        0.8650858998298645
+      ],
+      "modifiers": [],
+      "active_action": "Cylinder.002Action"
+    },
+    {
+      "name": "ENV-fog",
+      "type": "MESH",
+      "data": "Cube.068",
+      "dimensions": [
+        12.360673904418945,
+        12.360672950744629,
+        12.360673904418945
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "ENV-fog.001",
+      "type": "MESH",
+      "data": "Cube.068",
+      "dimensions": [
+        18.557523727416992,
+        18.55752182006836,
+        18.557527542114258
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "ENV-fog.002",
+      "type": "MESH",
+      "data": "Cube.068",
+      "dimensions": [
+        18.557523727416992,
+        18.55752182006836,
+        18.557527542114258
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "ENV-fog.003",
+      "type": "MESH",
+      "data": "Cube.115",
+      "dimensions": [
+        21.262248992919922,
+        3.568519115447998,
+        3.5685205459594727
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "flower_01.009",
+      "type": "MESH",
+      "data": "Plane.092",
+      "dimensions": [
+        0.10790175199508667,
+        0.06961572170257568,
+        0.3636605143547058
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_01.010",
+      "type": "MESH",
+      "data": "Plane.080",
+      "dimensions": [
+        0.08593728393316269,
+        0.05544475466012955,
+        0.2896338701248169
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_01.012",
+      "type": "MESH",
+      "data": "Plane.049",
+      "dimensions": [
+        0.08593728393316269,
+        0.05544475466012955,
+        0.2896338701248169
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_01.013",
+      "type": "MESH",
+      "data": "Plane.079",
+      "dimensions": [
+        0.08593729138374329,
+        0.05544475466012955,
+        0.2896338701248169
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.018",
+      "type": "MESH",
+      "data": "Plane.109",
+      "dimensions": [
+        0.044847842305898666,
+        0.03861398994922638,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.020",
+      "type": "MESH",
+      "data": "Plane.099",
+      "dimensions": [
+        0.044847846031188965,
+        0.03861398622393608,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.021",
+      "type": "MESH",
+      "data": "Plane.098",
+      "dimensions": [
+        0.056310370564460754,
+        0.048483218997716904,
+        0.3140754699707031
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.022",
+      "type": "MESH",
+      "data": "Plane.093",
+      "dimensions": [
+        0.056310370564460754,
+        0.0484832264482975,
+        0.31407544016838074
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.023",
+      "type": "MESH",
+      "data": "Plane.091",
+      "dimensions": [
+        0.044847846031188965,
+        0.03861398994922638,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.024",
+      "type": "MESH",
+      "data": "Plane.089",
+      "dimensions": [
+        0.044847846031188965,
+        0.03861398994922638,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.025",
+      "type": "MESH",
+      "data": "Plane.081",
+      "dimensions": [
+        0.044847846031188965,
+        0.03861398622393608,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.026",
+      "type": "MESH",
+      "data": "Plane.071",
+      "dimensions": [
+        0.044847846031188965,
+        0.03861398622393608,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.027",
+      "type": "MESH",
+      "data": "Plane.069",
+      "dimensions": [
+        0.03464047983288765,
+        0.029825452715158463,
+        0.1932099610567093
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.028",
+      "type": "MESH",
+      "data": "Plane.061",
+      "dimensions": [
+        0.044847842305898666,
+        0.03861398994922638,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.030",
+      "type": "MESH",
+      "data": "Plane.048",
+      "dimensions": [
+        0.044847842305898666,
+        0.03861398994922638,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_02.031",
+      "type": "MESH",
+      "data": "Plane.039",
+      "dimensions": [
+        0.044847846031188965,
+        0.03861398622393608,
+        0.25014233589172363
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.008",
+      "type": "MESH",
+      "data": "Plane.110",
+      "dimensions": [
+        0.07848559319972992,
+        0.06721873581409454,
+        0.341439813375473
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.009",
+      "type": "MESH",
+      "data": "Plane.101",
+      "dimensions": [
+        0.07848559319972992,
+        0.06721873581409454,
+        0.34143978357315063
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.010",
+      "type": "MESH",
+      "data": "Plane.094",
+      "dimensions": [
+        0.09854549914598465,
+        0.08439896255731583,
+        0.4287073314189911
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.011",
+      "type": "MESH",
+      "data": "Plane.082",
+      "dimensions": [
+        0.07848560065031052,
+        0.06721873581409454,
+        0.341439813375473
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.012",
+      "type": "MESH",
+      "data": "Plane.072",
+      "dimensions": [
+        0.07848559319972992,
+        0.06721873581409454,
+        0.341439813375473
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.013",
+      "type": "MESH",
+      "data": "Plane.062",
+      "dimensions": [
+        0.07848560065031052,
+        0.06721873581409454,
+        0.341439813375473
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.014",
+      "type": "MESH",
+      "data": "Plane.051",
+      "dimensions": [
+        0.05848380923271179,
+        0.05008826032280922,
+        0.2544249892234802
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_03.015",
+      "type": "MESH",
+      "data": "Plane.040",
+      "dimensions": [
+        0.07848559319972992,
+        0.06721873581409454,
+        0.341439813375473
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_04.014",
+      "type": "MESH",
+      "data": "Plane.095",
+      "dimensions": [
+        0.061574261635541916,
+        0.0582590214908123,
+        0.22760365903377533
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_04.015",
+      "type": "MESH",
+      "data": "Plane.090",
+      "dimensions": [
+        0.04904022067785263,
+        0.04639982059597969,
+        0.1812727153301239
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_04.016",
+      "type": "MESH",
+      "data": "Plane.083",
+      "dimensions": [
+        0.04904022067785263,
+        0.04639981687068939,
+        0.1812727153301239
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_04.017",
+      "type": "MESH",
+      "data": "Plane.063",
+      "dimensions": [
+        0.05161169916391373,
+        0.04883284866809845,
+        0.19077792763710022
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_04.019",
+      "type": "MESH",
+      "data": "Plane.041",
+      "dimensions": [
+        0.04904021695256233,
+        0.04639981687068939,
+        0.1812727153301239
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_05.006",
+      "type": "MESH",
+      "data": "Plane.104",
+      "dimensions": [
+        0.07623180001974106,
+        0.08647012710571289,
+        0.31563451886177063
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_05.007",
+      "type": "MESH",
+      "data": "Plane.084",
+      "dimensions": [
+        0.07623179256916046,
+        0.08647012710571289,
+        0.31563451886177063
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_05.008",
+      "type": "MESH",
+      "data": "Plane.074",
+      "dimensions": [
+        0.07623180001974106,
+        0.08647012710571289,
+        0.31563451886177063
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_05.009",
+      "type": "MESH",
+      "data": "Plane.064",
+      "dimensions": [
+        0.06613455712795258,
+        0.07501675933599472,
+        0.2738272547721863
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_05.011",
+      "type": "MESH",
+      "data": "Plane.042",
+      "dimensions": [
+        0.07623180001974106,
+        0.08647012710571289,
+        0.31563451886177063
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_06.009",
+      "type": "MESH",
+      "data": "Plane.096",
+      "dimensions": [
+        0.09070020169019699,
+        0.06768027693033218,
+        0.33894971013069153
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_06.010",
+      "type": "MESH",
+      "data": "Plane.085",
+      "dimensions": [
+        0.0722372904419899,
+        0.053903304040431976,
+        0.2699532210826874
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_06.012",
+      "type": "MESH",
+      "data": "Plane.054",
+      "dimensions": [
+        0.0722372829914093,
+        0.05390330031514168,
+        0.2699532210826874
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_06.013",
+      "type": "MESH",
+      "data": "Plane.044",
+      "dimensions": [
+        0.0722372904419899,
+        0.053903304040431976,
+        0.2699532210826874
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.015",
+      "type": "MESH",
+      "data": "Plane.111",
+      "dimensions": [
+        0.07150021195411682,
+        0.05258723348379135,
+        0.31780585646629333
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.016",
+      "type": "MESH",
+      "data": "Plane.107",
+      "dimensions": [
+        0.06492260098457336,
+        0.047749508172273636,
+        0.28856953978538513
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.017",
+      "type": "MESH",
+      "data": "Plane.105",
+      "dimensions": [
+        0.07150021195411682,
+        0.05258723348379135,
+        0.31780582666397095
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.018",
+      "type": "MESH",
+      "data": "Plane.097",
+      "dimensions": [
+        0.0897747352719307,
+        0.06602784991264343,
+        0.3990328907966614
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.019",
+      "type": "MESH",
+      "data": "Plane.088",
+      "dimensions": [
+        0.06492260098457336,
+        0.047749508172273636,
+        0.2885695695877075
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.020",
+      "type": "MESH",
+      "data": "Plane.086",
+      "dimensions": [
+        0.07150021195411682,
+        0.05258723348379135,
+        0.31780585646629333
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.021",
+      "type": "MESH",
+      "data": "Plane.078",
+      "dimensions": [
+        0.06492260098457336,
+        0.047749511897563934,
+        0.28856953978538513
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.022",
+      "type": "MESH",
+      "data": "Plane.076",
+      "dimensions": [
+        0.07150021195411682,
+        0.05258723348379135,
+        0.31780585646629333
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.023",
+      "type": "MESH",
+      "data": "Plane.068",
+      "dimensions": [
+        0.06492260098457336,
+        0.047749508172273636,
+        0.2885695695877075
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.024",
+      "type": "MESH",
+      "data": "Plane.066",
+      "dimensions": [
+        0.07150021195411682,
+        0.05258723348379135,
+        0.31780582666397095
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.026",
+      "type": "MESH",
+      "data": "Plane.056",
+      "dimensions": [
+        0.053278613835573196,
+        0.0391855463385582,
+        0.23681406676769257
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.027",
+      "type": "MESH",
+      "data": "Plane.047",
+      "dimensions": [
+        0.06492260098457336,
+        0.047749508172273636,
+        0.28856953978538513
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.028",
+      "type": "MESH",
+      "data": "Plane.045",
+      "dimensions": [
+        0.07150021195411682,
+        0.05258723348379135,
+        0.31780585646629333
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_07.029",
+      "type": "MESH",
+      "data": "Plane.145",
+      "dimensions": [
+        0.06353646516799927,
+        0.046730026602745056,
+        0.28240838646888733
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_08.006",
+      "type": "MESH",
+      "data": "Plane.106",
+      "dimensions": [
+        0.06340907514095306,
+        0.06189261004328728,
+        0.16903404891490936
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_08.007",
+      "type": "MESH",
+      "data": "Plane.087",
+      "dimensions": [
+        0.06340907514095306,
+        0.061892613768577576,
+        0.16903404891490936
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_08.008",
+      "type": "MESH",
+      "data": "Plane.077",
+      "dimensions": [
+        0.06340906769037247,
+        0.06189261004328728,
+        0.16903404891490936
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_08.009",
+      "type": "MESH",
+      "data": "Plane.067",
+      "dimensions": [
+        0.06340907514095306,
+        0.061892613768577576,
+        0.16903404891490936
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "flower_08.011",
+      "type": "MESH",
+      "data": "Plane.046",
+      "dimensions": [
+        0.06340907514095306,
+        0.06189261004328728,
+        0.16903404891490936
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "FX-dust_particles",
+      "type": "MESH",
+      "data": "Plane.060",
+      "dimensions": [
+        2.0,
+        2.0,
+        0.0
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-background_houses_corner-lines",
+      "type": "GREASEPENCIL",
+      "data": "GPencil.021",
+      "dimensions": [
+        21.770971298217773,
+        16.699390411376953,
+        11.682746887207031
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-beer.002",
+      "type": "MESH",
+      "data": "beer_330ml.001",
+      "dimensions": [
+        0.06599999964237213,
+        0.06599999964237213,
+        0.15797869861125946
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-beer.003",
+      "type": "MESH",
+      "data": "beer_330ml",
+      "dimensions": [
+        0.06599999219179153,
+        0.06599999219179153,
+        0.11499985307455063
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-big_stones-back.004",
+      "type": "MESH",
+      "data": "Cube.300",
+      "dimensions": [
+        6.083509922027588,
+        1.2607660293579102,
+        0.5274752974510193
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-big_stones-back.005",
+      "type": "MESH",
+      "data": "Cube.151",
+      "dimensions": [
+        6.083509922027588,
+        1.2607660293579102,
+        0.5274752974510193
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-big_stones-front",
+      "type": "MESH",
+      "data": "Cube.152",
+      "dimensions": [
+        2.5550007820129395,
+        5.372785568237305,
+        1.5130679607391357
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-big_stones-left",
+      "type": "MESH",
+      "data": "Cube.329",
+      "dimensions": [
+        6.021090030670166,
+        4.977930068969727,
+        3.750115156173706
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-cap_stones",
+      "type": "MESH",
+      "data": "Cube.315",
+      "dimensions": [
+        5.369973182678223,
+        0.3579368591308594,
+        0.6362882852554321
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-cap_stones.002",
+      "type": "MESH",
+      "data": "Cube.256",
+      "dimensions": [
+        3.0790839195251465,
+        0.9322202801704407,
+        0.5503268241882324
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge-fill_sides-left",
+      "type": "MESH",
+      "data": "Cube.200",
+      "dimensions": [
+        6.7064948081970215,
+        19.23881721496582,
+        6.635111331939697
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "active_action": "bridgeAction.006"
+    },
+    {
+      "name": "GEO-bridge-fill_sides-right",
+      "type": "MESH",
+      "data": "Cube.201",
+      "dimensions": [
+        3.8545894622802734,
+        8.888984680175781,
+        3.552318572998047
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": "bridgeAction.007"
+    },
+    {
+      "name": "GEO-bridge-pavement_soil",
+      "type": "MESH",
+      "data": "Cube.029",
+      "dimensions": [
+        3.7134928703308105,
+        1.6217623949050903,
+        1.2917296886444092
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "active_action": "bridgeAction.002"
+    },
+    {
+      "name": "GEO-bridge-stairs",
+      "type": "MESH",
+      "data": "Cube.146",
+      "dimensions": [
+        1.7719618082046509,
+        2.9940147399902344,
+        1.6300846338272095
+      ],
+      "modifiers": [
+        "BEVEL",
+        "WEIGHTED_NORMAL"
+      ],
+      "active_action": "bridgeAction.001"
+    },
+    {
+      "name": "GEO-bridge_grass.002",
+      "type": "CURVES",
+      "data": "Curves.033",
+      "dimensions": [
+        2.9635984897613525,
+        2.749453067779541,
+        1.25104558467865
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge_grass.003",
+      "type": "CURVES",
+      "data": "Curves.035",
+      "dimensions": [
+        4.059945583343506,
+        3.959360361099243,
+        2.3976049423217773
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-bridge_top-lines",
+      "type": "GREASEPENCIL",
+      "data": "GPencil.023",
+      "dimensions": [
+        2.2969837188720703,
+        1.8172203302383423,
+        0.45856642723083496
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_by_church-lines",
+      "type": "GREASEPENCIL",
+      "data": "GPencil.020",
+      "dimensions": [
+        3.0401411056518555,
+        4.311110496520996,
+        3.8256869316101074
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_corner-lines",
+      "type": "GREASEPENCIL",
+      "data": "GPencil.019",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_corner_main",
+      "type": "MESH",
+      "data": "Cube.082",
+      "dimensions": [
+        6.331389427185059,
+        16.07638168334961,
+        11.057238578796387
+      ],
+      "modifiers": [
+        "BEVEL"
+      ],
+      "active_action": "GEO-building_corner_mainAction"
+    },
+    {
+      "name": "GEO-building_drainpipe",
+      "type": "MESH",
+      "data": "Circle.008",
+      "dimensions": [
+        0.34943658113479614,
+        0.7231294512748718,
+        9.14961051940918
+      ],
+      "modifiers": [
+        "SUBSURF"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window",
+      "type": "MESH",
+      "data": "window_generic.004",
+      "dimensions": [
+        1.5877388715744019,
+        0.6551448106765747,
+        2.6419568061828613
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window-glass",
+      "type": "MESH",
+      "data": "window_generic.003",
+      "dimensions": [
+        1.028659701347351,
+        0.01719808578491211,
+        1.9069411754608154
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window-glass.001",
+      "type": "MESH",
+      "data": "window_generic.005",
+      "dimensions": [
+        1.028659701347351,
+        0.01719813048839569,
+        1.906941294670105
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window-large",
+      "type": "MESH",
+      "data": "window_generic.001",
+      "dimensions": [
+        1.75527024269104,
+        0.43946605920791626,
+        2.1162097454071045
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window-large.001",
+      "type": "MESH",
+      "data": "window_generic.002",
+      "dimensions": [
+        0.9457762837409973,
+        0.42112797498703003,
+        2.0279042720794678
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window-large.002",
+      "type": "MESH",
+      "data": "window_generic.006",
+      "dimensions": [
+        1.261948585510254,
+        0.014387708157300949,
+        1.601940393447876
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window-large.003",
+      "type": "MESH",
+      "data": "window_generic.007",
+      "dimensions": [
+        0.6595732569694519,
+        0.011536339297890663,
+        1.5348628759384155
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-building_window.001",
+      "type": "MESH",
+      "data": "window_generic",
+      "dimensions": [
+        1.5877388715744019,
+        0.627808690071106,
+        2.6419568061828613
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-canal_bottom",
+      "type": "MESH",
+      "data": "Plane.122",
+      "dimensions": [
+        24.655811309814453,
+        24.655811309814453,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-canal_edge",
+      "type": "MESH",
+      "data": "Cube.345",
+      "dimensions": [
+        20.13592529296875,
+        19.312124252319336,
+        2.670100212097168
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": "GEO-canal_edgeAction"
+    },
+    {
+      "name": "GEO-church_background-lines",
+      "type": "GREASEPENCIL",
+      "data": "GPencil.018",
+      "dimensions": [
+        8.086393356323242,
+        7.298502445220947,
+        11.134661674499512
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-crown",
+      "type": "MESH",
+      "data": "hat_crown",
+      "dimensions": [
+        0.22924353182315826,
+        0.2629604637622833,
+        0.1241181492805481
+      ],
+      "modifiers": [
+        "SOLIDIFY",
+        "BEVEL"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-fedora_floor",
+      "type": "MESH",
+      "data": "hat_fedora",
+      "dimensions": [
+        0.28770822286605835,
+        0.3279261887073517,
+        0.14851441979408264
+      ],
+      "modifiers": [
+        "SOLIDIFY",
+        "NODES"
+      ],
+      "active_action": "fedora.002Action"
+    },
+    {
+      "name": "GEO-flower_petal",
+      "type": "MESH",
+      "data": "Icosphere",
+      "dimensions": [
+        0.046114057302474976,
+        0.04838493838906288,
+        0.0522427000105381
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.001",
+      "type": "MESH",
+      "data": "Icosphere.008",
+      "dimensions": [
+        0.040695469826459885,
+        0.03440282121300697,
+        0.049428705126047134
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.002",
+      "type": "MESH",
+      "data": "Icosphere.001",
+      "dimensions": [
+        0.03649883717298508,
+        0.03693027421832085,
+        0.03992278128862381
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.003",
+      "type": "MESH",
+      "data": "Icosphere.002",
+      "dimensions": [
+        0.03876109793782234,
+        0.038225773721933365,
+        0.04261519014835358
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.004",
+      "type": "MESH",
+      "data": "Icosphere.009",
+      "dimensions": [
+        0.03890924155712128,
+        0.0341714583337307,
+        0.03780340030789375
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.005",
+      "type": "MESH",
+      "data": "Icosphere.011",
+      "dimensions": [
+        0.04852364584803581,
+        0.044663384556770325,
+        0.05434954911470413
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.006",
+      "type": "MESH",
+      "data": "Icosphere.002",
+      "dimensions": [
+        0.03876109793782234,
+        0.038225773721933365,
+        0.04261519014835358
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.007",
+      "type": "MESH",
+      "data": "Icosphere.009",
+      "dimensions": [
+        0.03890924155712128,
+        0.034171462059020996,
+        0.03780340030789375
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.008",
+      "type": "MESH",
+      "data": "Icosphere.003",
+      "dimensions": [
+        0.036588605493307114,
+        0.03702355548739433,
+        0.04028382524847984
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.009",
+      "type": "MESH",
+      "data": "Icosphere.010",
+      "dimensions": [
+        0.029199153184890747,
+        0.02958693914115429,
+        0.03200124576687813
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.010",
+      "type": "MESH",
+      "data": "Icosphere.004",
+      "dimensions": [
+        0.039391957223415375,
+        0.038974493741989136,
+        0.04788082093000412
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.011",
+      "type": "MESH",
+      "data": "Icosphere.013",
+      "dimensions": [
+        0.03860379010438919,
+        0.04212987422943115,
+        0.05162234231829643
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.012",
+      "type": "MESH",
+      "data": "Icosphere.005",
+      "dimensions": [
+        0.03308163955807686,
+        0.03737263381481171,
+        0.03671874478459358
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.013",
+      "type": "MESH",
+      "data": "Icosphere.012",
+      "dimensions": [
+        0.03044285625219345,
+        0.030120227485895157,
+        0.03700320050120354
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.014",
+      "type": "MESH",
+      "data": "Icosphere.015",
+      "dimensions": [
+        0.04852364584803581,
+        0.04466338828206062,
+        0.054349545389413834
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.015",
+      "type": "MESH",
+      "data": "Icosphere.012",
+      "dimensions": [
+        0.02363908477127552,
+        0.023388562723994255,
+        0.028733234852552414
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.016",
+      "type": "MESH",
+      "data": "Icosphere.012",
+      "dimensions": [
+        0.0304428543895483,
+        0.030120225623250008,
+        0.03700319677591324
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.017",
+      "type": "MESH",
+      "data": "Icosphere.006",
+      "dimensions": [
+        0.04325374215841293,
+        0.041992828249931335,
+        0.04682789370417595
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.018",
+      "type": "MESH",
+      "data": "Icosphere.014",
+      "dimensions": [
+        0.03510918840765953,
+        0.03398173302412033,
+        0.03818589448928833
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.019",
+      "type": "MESH",
+      "data": "Icosphere.007",
+      "dimensions": [
+        0.043389201164245605,
+        0.04191996529698372,
+        0.04114522039890289
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_petal.020",
+      "type": "MESH",
+      "data": "Icosphere.016",
+      "dimensions": [
+        0.043389201164245605,
+        0.04191996529698372,
+        0.04114522039890289
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_01",
+      "type": "CURVE",
+      "data": "BézierCurve.044",
+      "dimensions": [
+        0.04780036211013794,
+        0.03074653632938862,
+        0.2101009637117386
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_02",
+      "type": "CURVE",
+      "data": "BézierCurve.043",
+      "dimensions": [
+        0.03531778231263161,
+        0.020901821553707123,
+        0.1774338334798813
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_03",
+      "type": "CURVE",
+      "data": "BézierCurve.042",
+      "dimensions": [
+        0.024019751697778702,
+        0.025352023541927338,
+        0.2562626004219055
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_04",
+      "type": "CURVE",
+      "data": "BézierCurve.025",
+      "dimensions": [
+        0.022212430834770203,
+        0.020184597000479698,
+        0.11019019782543182
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_05",
+      "type": "CURVE",
+      "data": "BézierCurve.016",
+      "dimensions": [
+        0.04510881006717682,
+        0.029552284628152847,
+        0.2552085518836975
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_06",
+      "type": "CURVE",
+      "data": "BézierCurve.009",
+      "dimensions": [
+        0.03531778231263161,
+        0.020901821553707123,
+        0.1774338334798813
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_07",
+      "type": "CURVE",
+      "data": "BézierCurve.006",
+      "dimensions": [
+        0.024019751697778702,
+        0.025352023541927338,
+        0.2562626004219055
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-flower_stem_08",
+      "type": "CURVE",
+      "data": "BézierCurve.007",
+      "dimensions": [
+        0.021109564229846,
+        0.020818067714571953,
+        0.10897716879844666
+      ],
+      "modifiers": [
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-body",
+      "type": "MESH",
+      "data": "GEO-hhog-body",
+      "dimensions": [
+        0.3052253723144531,
+        0.3147834539413452,
+        0.4571998119354248
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-ears",
+      "type": "MESH",
+      "data": "GEO-hhog-ears",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-eye.L",
+      "type": "MESH",
+      "data": "GEO-hhog-eye.L.001",
+      "dimensions": [
+        0.07869365811347961,
+        0.07876350730657578,
+        0.07610750943422318
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-eye.R",
+      "type": "MESH",
+      "data": "GEO-hhog-eye.R.001",
+      "dimensions": [
+        0.07870146632194519,
+        0.07883939892053604,
+        0.08137738704681396
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-eye_highlight.L",
+      "type": "MESH",
+      "data": "GEO-hhog-eye_highlight.L",
+      "dimensions": [
+        0.004251467529684305,
+        0.0008673178963363171,
+        0.004060175735503435
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-eye_highlight.R",
+      "type": "MESH",
+      "data": "GEO-hhog-eye_highlight.R",
+      "dimensions": [
+        0.004242837894707918,
+        0.0008397290366701782,
+        0.0044086952693760395
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_body",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_body",
+      "dimensions": [
+        0.29000043869018555,
+        0.25103187561035156,
+        0.4579191207885742
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_body-guides",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_body-guides",
+      "dimensions": [
+        0.26413559913635254,
+        0.17305612564086914,
+        0.4083881378173828
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_cheeks",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_cheeks",
+      "dimensions": [
+        0.14672446250915527,
+        0.1073986291885376,
+        0.047562360763549805
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_face",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_face",
+      "dimensions": [
+        0.13420391082763672,
+        0.10426914691925049,
+        0.11768889427185059
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_forehead",
+      "type": "MESH",
+      "data": "Cube.006",
+      "dimensions": [
+        0.019632577896118164,
+        0.030765414237976074,
+        0.03714418411254883
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_paws",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_paws",
+      "dimensions": [
+        0.2960941791534424,
+        0.22033488750457764,
+        0.3483407497406006
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_spikes",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_spikes",
+      "dimensions": [
+        0.41018128395080566,
+        0.36381614208221436,
+        0.3760685920715332
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_spikes-guides",
+      "type": "MESH",
+      "data": "GEO-hhog-fur_spikes-guides",
+      "dimensions": [
+        0.17866963148117065,
+        0.09433576464653015,
+        0.17073705792427063
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-fur_spikes-test1",
+      "type": "CURVES",
+      "data": "Curves.025",
+      "dimensions": [
+        0.3961459994316101,
+        0.2794613242149353,
+        0.5289705991744995
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-hat",
+      "type": "MESH",
+      "data": "Cube.005",
+      "dimensions": [
+        0.26955246925354004,
+        0.2665088176727295,
+        0.20255112648010254
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-hat_fuzz",
+      "type": "MESH",
+      "data": "GEO-hhog-hat_fuzz",
+      "dimensions": [
+        0.2900242805480957,
+        0.28943169116973877,
+        0.2195758819580078
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-hat_spikes",
+      "type": "MESH",
+      "data": "Cube.007",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-spikes_center",
+      "type": "MESH",
+      "data": "GEO-hhog-spikes_center",
+      "dimensions": [
+        0.19263529777526855,
+        0.23252475261688232,
+        0.33074092864990234
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-spikes_front",
+      "type": "MESH",
+      "data": "GEO-hhog-spikes_front",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-spikes_outer",
+      "type": "MESH",
+      "data": "GEO-hhog-spikes_outer",
+      "dimensions": [
+        0.40260744094848633,
+        0.34769153594970703,
+        0.3677098751068115
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-teeth_lower",
+      "type": "MESH",
+      "data": "GEO-hhog-teeth_lower",
+      "dimensions": [
+        0.023729324340820312,
+        0.025069236755371094,
+        0.008826732635498047
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-teeth_upper",
+      "type": "MESH",
+      "data": "GEO-hhog-teeth_upper",
+      "dimensions": [
+        0.0024700164794921875,
+        0.0028471946716308594,
+        0.002438068389892578
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-tongue",
+      "type": "MESH",
+      "data": "GEO-hhog-tongue",
+      "dimensions": [
+        0.043048858642578125,
+        0.04883873462677002,
+        0.010458946228027344
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-hhog-tufts",
+      "type": "MESH",
+      "data": "GEO-hhog-tufts",
+      "dimensions": [
+        0.2709345817565918,
+        0.1358318328857422,
+        0.24526548385620117
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-meadow",
+      "type": "MESH",
+      "data": "Cube.344",
+      "dimensions": [
+        17.548246383666992,
+        16.26751708984375,
+        2.8555121421813965
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-moss_bridge",
+      "type": "CURVE",
+      "data": "BézierCurve.010",
+      "dimensions": [
+        12.033390045166016,
+        21.899856567382812,
+        6.573673248291016
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-moss_bridge_upper",
+      "type": "CURVE",
+      "data": "BézierCurve.008",
+      "dimensions": [
+        3.5848894119262695,
+        2.6180014610290527,
+        0.8579230308532715
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-moss_canal_edge",
+      "type": "CURVE",
+      "data": "BézierCurve.034",
+      "dimensions": [
+        3.995389461517334,
+        3.482895851135254,
+        0.7355072498321533
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-phone",
+      "type": "MESH",
+      "data": "cellphone",
+      "dimensions": [
+        0.03500000014901161,
+        0.007000000216066837,
+        0.0729999989271164
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-backknob",
+      "type": "MESH",
+      "data": "Cylinder.010",
+      "dimensions": [
+        0.011895215138792992,
+        0.012584862299263477,
+        0.006226265337318182
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-body",
+      "type": "MESH",
+      "data": "GEO-raccoon_body",
+      "dimensions": [
+        0.5749690532684326,
+        0.8666168451309204,
+        0.7010459899902344
+      ],
+      "modifiers": [
+        "BOOLEAN"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-ears",
+      "type": "MESH",
+      "data": "GEO-raccoon_ears",
+      "dimensions": [
+        0.21174073219299316,
+        0.1452854871749878,
+        0.09818172454833984
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-extra_curve.L.001",
+      "type": "MESH",
+      "data": "BézierCurve.046",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.040520329028367996
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-extra_curve.R.001",
+      "type": "MESH",
+      "data": "BézierCurve.045",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.040520329028367996
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-eye.L",
+      "type": "MESH",
+      "data": "GEO-raccoon-eye.L.001",
+      "dimensions": [
+        0.06913601607084274,
+        0.06956252455711365,
+        0.07820454239845276
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-eye.R",
+      "type": "MESH",
+      "data": "GEO-raccoon-eye.R.001",
+      "dimensions": [
+        0.06913229078054428,
+        0.06938523054122925,
+        0.07555781304836273
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-forehead_curve.L.001",
+      "type": "MESH",
+      "data": "BézierCurve.048",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0021181409247219563
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-forehead_curve.R.001",
+      "type": "MESH",
+      "data": "BézierCurve.047",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0021181409247219563
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-fur_body",
+      "type": "MESH",
+      "data": "GEO-raccoon-fur_body",
+      "dimensions": [
+        0.5602593421936035,
+        0.9019054174423218,
+        0.7027065753936768
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-fur_ears",
+      "type": "MESH",
+      "data": "GEO-raccoon-fur_ears",
+      "dimensions": [
+        0.21632766723632812,
+        0.15223658084869385,
+        0.1009368896484375
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-fur_face",
+      "type": "MESH",
+      "data": "GEO-raccoon-fur_face",
+      "dimensions": [
+        0.1408982276916504,
+        0.08260631561279297,
+        0.09905815124511719
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-fur_paws",
+      "type": "MESH",
+      "data": "GEO-raccoon-fur_paws",
+      "dimensions": [
+        0.5765776634216309,
+        0.45237064361572266,
+        0.580251932144165
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-fur_tufts_guides",
+      "type": "MESH",
+      "data": "GEO-raccoon-fur_tufts_guides",
+      "dimensions": [
+        0.46283531188964844,
+        0.8701996803283691,
+        0.6217739582061768
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-highlight.L",
+      "type": "MESH",
+      "data": "GEO-raccoon-highlight.L",
+      "dimensions": [
+        0.0033984920009970665,
+        0.0007452505524270236,
+        0.00387077615596354
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-highlight.R",
+      "type": "MESH",
+      "data": "GEO-raccoon-highlight.L.001",
+      "dimensions": [
+        0.0033984906040132046,
+        0.0007452504942193627,
+        0.0038707756903022528
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-knobbie",
+      "type": "MESH",
+      "data": "Cylinder.009",
+      "dimensions": [
+        0.01629306748509407,
+        0.01715194433927536,
+        0.008517976850271225
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-metal_ring",
+      "type": "MESH",
+      "data": "BézierCircle.005",
+      "dimensions": [
+        0.032297611236572266,
+        0.03616929054260254,
+        0.01656460575759411
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-mouth_curve.L.001",
+      "type": "MESH",
+      "data": "BézierCurve.050",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0021181409247219563
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-mouth_curve.R.001",
+      "type": "MESH",
+      "data": "BézierCurve.049",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0021181409247219563
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-satchel1",
+      "type": "MESH",
+      "data": "Cube.004",
+      "dimensions": [
+        0.0765376016497612,
+        0.19500303268432617,
+        0.07059001177549362
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-satchel_body",
+      "type": "MESH",
+      "data": "Cube.003",
+      "dimensions": [
+        0.1093738004565239,
+        0.18197250366210938,
+        0.1417362540960312
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-satchel_knot",
+      "type": "MESH",
+      "data": "Plane.010",
+      "dimensions": [
+        0.0388636589050293,
+        0.0401763916015625,
+        0.059499263763427734
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-satchel_lid",
+      "type": "MESH",
+      "data": "Cube.010",
+      "dimensions": [
+        0.10465168207883835,
+        0.16829323768615723,
+        0.07851170748472214
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-satchel_strap",
+      "type": "MESH",
+      "data": "Plane.003",
+      "dimensions": [
+        0.2870006561279297,
+        0.30465078353881836,
+        0.25855326652526855
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-satchel_strappie",
+      "type": "MESH",
+      "data": "Cube.011",
+      "dimensions": [
+        0.0931701585650444,
+        0.05510830879211426,
+        0.0669698640704155
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-teeth_lower",
+      "type": "MESH",
+      "data": "GEO-raccoon_teeth_lower",
+      "dimensions": [
+        0.05207371711730957,
+        0.05989539623260498,
+        0.050183773040771484
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-teeth_upper",
+      "type": "MESH",
+      "data": "GEO-raccoon_teeth_upper",
+      "dimensions": [
+        0.027895689010620117,
+        0.041072845458984375,
+        0.030725955963134766
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-tongue",
+      "type": "MESH",
+      "data": "GEO-raccoon_tongue",
+      "dimensions": [
+        0.03764677047729492,
+        0.04924321174621582,
+        0.04166126251220703
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-tufts1",
+      "type": "MESH",
+      "data": "GEO-raccoon-tufts",
+      "dimensions": [
+        0.44598865509033203,
+        0.4160724878311157,
+        0.5823917388916016
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-tufts2",
+      "type": "MESH",
+      "data": "GEO-raccoon-tufts.001",
+      "dimensions": [
+        0.11243581771850586,
+        0.23341119289398193,
+        0.2953977584838867
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-tufts3",
+      "type": "MESH",
+      "data": "GEO-raccoon-tufts.002",
+      "dimensions": [
+        0.08288121223449707,
+        0.07963180541992188,
+        0.07303929328918457
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-raccoon-tufts4",
+      "type": "MESH",
+      "data": "GEO-raccoon-tufts.004",
+      "dimensions": [
+        0.1845378875732422,
+        0.23432087898254395,
+        0.12376046180725098
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post",
+      "type": "MESH",
+      "data": "Plane.032",
+      "dimensions": [
+        0.1705102026462555,
+        0.17298245429992676,
+        1.020117998123169
+      ],
+      "modifiers": [
+        "MIRROR",
+        "WEIGHTED_NORMAL"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.013",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.1705101877450943,
+        0.17298245429992676,
+        1.0201178789138794
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.016",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.17020128667354584,
+        0.17284782230854034,
+        0.8768003582954407
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.019",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.1705102026462555,
+        0.17298246920108795,
+        1.0201178789138794
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.020",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.1705102026462555,
+        0.17298243939876556,
+        1.0201178789138794
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.021",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.1705102026462555,
+        0.17298243939876556,
+        1.020117998123169
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.022",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.1705102026462555,
+        0.17298243939876556,
+        1.020117998123169
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-railing_post.023",
+      "type": "MESH",
+      "data": "Plane.055",
+      "dimensions": [
+        0.1705102175474167,
+        0.3856707215309143,
+        0.9819359183311462
+      ],
+      "modifiers": [
+        "NODES",
+        "SIMPLE_DEFORM"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-rimglasses",
+      "type": "MESH",
+      "data": "rimglasses",
+      "dimensions": [
+        0.20681819319725037,
+        0.18855881690979004,
+        0.06737879663705826
+      ],
+      "modifiers": [
+        "MIRROR",
+        "SOLIDIFY"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-rock-canal_edge.006",
+      "type": "MESH",
+      "data": "Cube.076",
+      "dimensions": [
+        0.8180586099624634,
+        0.8606235384941101,
+        0.9583134055137634
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-rock-canal_edge.010",
+      "type": "MESH",
+      "data": "Cube.071",
+      "dimensions": [
+        1.2457771301269531,
+        1.1160156726837158,
+        0.8471382260322571
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-arm_humerus.L.005",
+      "type": "MESH",
+      "data": "GEO-skeletion.arm_humerus.002",
+      "dimensions": [
+        0.789864182472229,
+        0.23661231994628906,
+        0.39716967940330505
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-arm_radius.L.005",
+      "type": "MESH",
+      "data": "GEO-skeletion.arm_radius.002",
+      "dimensions": [
+        0.8340827226638794,
+        0.41367149353027344,
+        0.532417356967926
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-hip.005",
+      "type": "MESH",
+      "data": "GEO-skeletion.hip.002",
+      "dimensions": [
+        0.28486061096191406,
+        0.28661179542541504,
+        0.18286824226379395
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-leg_femur.L.005",
+      "type": "MESH",
+      "data": "GEO-skeletion.leg_femur.003",
+      "dimensions": [
+        0.44826793670654297,
+        0.4914364814758301,
+        0.28514838218688965
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-leg_tibula.L.005",
+      "type": "MESH",
+      "data": "GEO-skeletion.leg_tibula.002",
+      "dimensions": [
+        0.5035984516143799,
+        0.5250401496887207,
+        0.28624868392944336
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-metacarpal.middle.L.005",
+      "type": "MESH",
+      "data": "GEO-skeletion.metacarpal.middle.002",
+      "dimensions": [
+        0.7770715951919556,
+        0.5427313446998596,
+        0.7314425110816956
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-metatarsal.1.L.006",
+      "type": "MESH",
+      "data": "GEO-skeletion.metatarsal.006",
+      "dimensions": [
+        0.4540059566497803,
+        0.42786097526550293,
+        0.12177634239196777
+      ],
+      "modifiers": [
+        "SUBSURF",
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-spine.005",
+      "type": "MESH",
+      "data": "Cylinder.004",
+      "dimensions": [
+        0.536414623260498,
+        0.3320455551147461,
+        0.22819970548152924
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-spine_lumbar_l5.016",
+      "type": "MESH",
+      "data": "GEO-skeletion.spine_lumbar_l5.016",
+      "dimensions": [
+        0.15075062215328217,
+        0.14880704879760742,
+        0.13201521337032318
+      ],
+      "modifiers": [
+        "MULTIRES",
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-spine_lumbar_l5.017",
+      "type": "MESH",
+      "data": "GEO-skeletion.spine_lumbar_l5.013",
+      "dimensions": [
+        0.06855010241270065,
+        0.07528889179229736,
+        0.0575857050716877
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-spine_lumbar_l5.018",
+      "type": "MESH",
+      "data": "GEO-skeletion.spine_lumbar_l5.012",
+      "dimensions": [
+        0.07619141787290573,
+        0.08923029899597168,
+        0.07147931307554245
+      ],
+      "modifiers": [
+        "ARMATURE",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-spine_lumbar_l5.021",
+      "type": "MESH",
+      "data": "GEO-skeletion.spine_lumbar_l5.009",
+      "dimensions": [
+        0.4785299301147461,
+        0.4176313877105713,
+        0.2542133331298828
+      ],
+      "modifiers": [
+        "MESH_DEFORM",
+        "NODES",
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeleton-spine_lumbar_l5.030",
+      "type": "MESH",
+      "data": "GEO-skeletion.spine_lumbar_l5.015",
+      "dimensions": [
+        0.29074856638908386,
+        0.2283327579498291,
+        0.22731684148311615
+      ],
+      "modifiers": [
+        "MULTIRES",
+        "ARMATURE"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-skeletons-pants1",
+      "type": "MESH",
+      "data": "GEO-skeletons-pants1",
+      "dimensions": [
+        0.5547738671302795,
+        0.32992154359817505,
+        0.4406519830226898
+      ],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "active_action": "GEO-skeletons-pants1Action"
+    },
+    {
+      "name": "GEO-skeletons-pants2",
+      "type": "MESH",
+      "data": "GEO-skeletons-pants2",
+      "dimensions": [
+        0.39985015988349915,
+        0.2968505620956421,
+        0.5040308833122253
+      ],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "active_action": "GEO-skeletons-pants2Action"
+    },
+    {
+      "name": "GEO-skeletons-shirt",
+      "type": "MESH",
+      "data": "GEO-skeletons-shirt",
+      "dimensions": [
+        0.5061448812484741,
+        0.3157196044921875,
+        0.5614336729049683
+      ],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "active_action": "GEO-skeletons-shirtAction"
+    },
+    {
+      "name": "GEO-skeletons-shirt_ripped",
+      "type": "MESH",
+      "data": "GEO-skeletons-shirt_ripped",
+      "dimensions": [
+        0.5207774639129639,
+        0.3209749460220337,
+        0.5557960867881775
+      ],
+      "modifiers": [
+        "SOLIDIFY"
+      ],
+      "active_action": "GEO-skeletons-shirt_rippedAction"
+    },
+    {
+      "name": "GEO-tree-lines",
+      "type": "GREASEPENCIL",
+      "data": "GPencil.001",
+      "dimensions": [
+        3.406942844390869,
+        1.4987620115280151,
+        2.894540309906006
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-tree_canopy.003",
+      "type": "MESH",
+      "data": "Sphere.019",
+      "dimensions": [
+        12.7329740524292,
+        7.948627471923828,
+        3.8269569873809814
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-tree_canopy.004",
+      "type": "MESH",
+      "data": "Sphere.015",
+      "dimensions": [
+        8.80854320526123,
+        6.783820629119873,
+        4.049423694610596
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-tree_canopy.005",
+      "type": "MESH",
+      "data": "Sphere.030",
+      "dimensions": [
+        7.346075534820557,
+        7.291613578796387,
+        3.4613072872161865
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-tree_trunk_big",
+      "type": "MESH",
+      "data": "Plane.009",
+      "dimensions": [
+        7.824633598327637,
+        5.170182704925537,
+        7.449588298797607
+      ],
+      "modifiers": [
+        "MULTIRES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-vegetation-building_corner",
+      "type": "MESH",
+      "data": "Sphere.014",
+      "dimensions": [
+        15.760627746582031,
+        7.989260673522949,
+        7.019463062286377
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "GEO-wall_clamp",
+      "type": "MESH",
+      "data": "Plane.043",
+      "dimensions": [
+        0.15295924246311188,
+        0.15462304651737213,
+        0.7213066220283508
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-wall_clamp.001",
+      "type": "MESH",
+      "data": "Plane.043",
+      "dimensions": [
+        0.15295925736427307,
+        0.15462304651737213,
+        0.7213066220283508
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "GEO-wall_remains",
+      "type": "MESH",
+      "data": "Cube.143",
+      "dimensions": [
+        1.1647372245788574,
+        6.4478302001953125,
+        1.9079794883728027
+      ],
+      "modifiers": [
+        "BEVEL"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "HLP-active_camera_dummy",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "HLP-bridge_center",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "HLP-bridge_center_orig",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "HLP-camera_dummy-set",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "HLP-hhog-body_inflated",
+      "type": "MESH",
+      "data": "HLP-hhog-body_inflated",
+      "dimensions": [
+        0.47912609577178955,
+        0.33010244369506836,
+        0.49623578786849976
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-bounce_local.004",
+      "type": "LIGHT",
+      "data": "Area.001",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-bounce_local.007",
+      "type": "LIGHT",
+      "data": "Area.001",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-bounce_local.008",
+      "type": "LIGHT",
+      "data": "Area.001",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-key_hedgehog",
+      "type": "LIGHT",
+      "data": "Area.004",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-key_local",
+      "type": "LIGHT",
+      "data": "Area.003",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-key_local.003",
+      "type": "LIGHT",
+      "data": "Area.007",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-key_local.004",
+      "type": "LIGHT",
+      "data": "Area",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-rim_characters-cold",
+      "type": "LIGHT",
+      "data": "Area.005",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-rim_characters-warm",
+      "type": "LIGHT",
+      "data": "Area.006",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster",
+      "type": "MESH",
+      "data": "Plane.014",
+      "dimensions": [
+        14.96351146697998,
+        13.499918937683105,
+        2.991870164871216
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster-env_darken",
+      "type": "MESH",
+      "data": "Plane.125",
+      "dimensions": [
+        19.281387329101562,
+        20.507051467895508,
+        0.36758530139923096
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster-env_darken.001",
+      "type": "MESH",
+      "data": "Plane.001",
+      "dimensions": [
+        21.805278778076172,
+        25.05954360961914,
+        0.4047471582889557
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster.001",
+      "type": "MESH",
+      "data": "Plane.006",
+      "dimensions": [
+        30.863798141479492,
+        26.235708236694336,
+        0.9973069429397583
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster.002",
+      "type": "MESH",
+      "data": "Plane.007",
+      "dimensions": [
+        9.29713249206543,
+        9.556220054626465,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster.003",
+      "type": "MESH",
+      "data": "Plane.005",
+      "dimensions": [
+        13.134001731872559,
+        11.653904914855957,
+        1.1082351207733154
+      ],
+      "modifiers": [
+        "BEVEL"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster.004",
+      "type": "MESH",
+      "data": "Plane.017",
+      "dimensions": [
+        16.934831619262695,
+        18.172073364257812,
+        2.6188347339630127
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_caster.005",
+      "type": "MESH",
+      "data": "Plane.037",
+      "dimensions": [
+        9.20526123046875,
+        11.21424674987793,
+        4.5806097984313965
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-shadow_outline",
+      "type": "MESH",
+      "data": "Plane.002",
+      "dimensions": [
+        2.5581185817718506,
+        2.4173951148986816,
+        0.6573030948638916
+      ],
+      "modifiers": [
+        "NODES"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "LGT-sun-sharp",
+      "type": "LIGHT",
+      "data": "Sun",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LGT-sun-soft",
+      "type": "LIGHT",
+      "data": "Sun.001",
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "LTC-raccoon-Face.L",
+      "type": "LATTICE",
+      "data": "LTC-raccoon-Face.L",
+      "dimensions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "modifiers": [
+        "HOOK"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "LTC-raccoon-Face.R",
+      "type": "LATTICE",
+      "data": "LTC-raccoon-Face.R",
+      "dimensions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "modifiers": [
+        "HOOK"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "LTC-raccoon_eyemask_deform",
+      "type": "LATTICE",
+      "data": "Lattice",
+      "dimensions": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "modifiers": [
+        "HOOK",
+        "HOOK",
+        "HOOK",
+        "HOOK",
+        "HOOK",
+        "HOOK"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "meshcage.005",
+      "type": "MESH",
+      "data": "meshcage",
+      "dimensions": [
+        0.5105600357055664,
+        0.4389481544494629,
+        0.2832627296447754
+      ],
+      "modifiers": [
+        "ARMATURE"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "Plane",
+      "type": "MESH",
+      "data": "Plane",
+      "dimensions": [
+        0.0240020751953125,
+        0.02371978759765625,
+        0.014672517776489258
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "PR-fedora_floor",
+      "type": "EMPTY",
+      "data": null,
+      "dimensions": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "RIG-Camera",
+      "type": "ARMATURE",
+      "data": "RIG-Camera",
+      "dimensions": [
+        1.529351830482483,
+        7.071115493774414,
+        2.1947286128997803
+      ],
+      "modifiers": [],
+      "active_action": "ANI-camera-010_0020-v001"
+    },
+    {
+      "name": "RIG-skeleton.005",
+      "type": "ARMATURE",
+      "data": "RIG-skeleton",
+      "dimensions": [
+        6.72025203704834,
+        4.9376726150512695,
+        4.068459987640381
+      ],
+      "modifiers": [],
+      "active_action": "ANI-canal-010_0020-v001"
+    },
+    {
+      "name": "Sphere.006",
+      "type": "MESH",
+      "data": "Sphere.020",
+      "dimensions": [
+        4.411964416503906,
+        4.411965847015381,
+        2.6400787830352783
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.008",
+      "type": "MESH",
+      "data": "Sphere.016",
+      "dimensions": [
+        2.274325132369995,
+        2.2743256092071533,
+        1.360935091972351
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.012",
+      "type": "MESH",
+      "data": "Sphere.007",
+      "dimensions": [
+        8.199893951416016,
+        8.199895858764648,
+        2.158684492111206
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.016",
+      "type": "MESH",
+      "data": "Sphere.008",
+      "dimensions": [
+        1.0232930183410645,
+        1.023293375968933,
+        0.6123291850090027
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.017",
+      "type": "MESH",
+      "data": "Sphere.006",
+      "dimensions": [
+        0.9849451184272766,
+        0.9849454760551453,
+        0.5893821716308594
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.018",
+      "type": "MESH",
+      "data": "Sphere.002",
+      "dimensions": [
+        8.199894905090332,
+        8.199896812438965,
+        1.5921632051467896
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.019",
+      "type": "MESH",
+      "data": "Sphere.022",
+      "dimensions": [
+        1.8696396350860596,
+        1.8696399927139282,
+        1.1187751293182373
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.020",
+      "type": "MESH",
+      "data": "Sphere.001",
+      "dimensions": [
+        2.209010362625122,
+        2.2090113162994385,
+        1.3218517303466797
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "Sphere.022",
+      "type": "MESH",
+      "data": "Sphere",
+      "dimensions": [
+        2.2884764671325684,
+        2.2884771823883057,
+        1.3694031238555908
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-box",
+      "type": "MESH",
+      "data": "Cube.138",
+      "dimensions": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-Camera",
+      "type": "MESH",
+      "data": "WGT-Camera",
+      "dimensions": [
+        8.000005722045898,
+        5.7220458984375e-06,
+        20.000003814697266
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-cube",
+      "type": "MESH",
+      "data": "WGT-cube",
+      "dimensions": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt-cup.L.005",
+      "type": "MESH",
+      "data": "Circle.061",
+      "dimensions": [
+        0.17403334379196167,
+        0.8768575191497803,
+        0.0695618987083435
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt-cup.R.005",
+      "type": "MESH",
+      "data": "Circle.062",
+      "dimensions": [
+        0.17403364181518555,
+        0.8768573999404907,
+        0.06956194341182709
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-DOF",
+      "type": "MESH",
+      "data": "WGT-DOF",
+      "dimensions": [
+        1.1999999284744263,
+        1.1999999284744263,
+        1.3113023555888503e-07
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-eyes.005",
+      "type": "MESH",
+      "data": "WGT-o.001",
+      "dimensions": [
+        1.0300302505493164,
+        6.139458719189861e-08,
+        1.0300302505493164
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-line",
+      "type": "MESH",
+      "data": "Plane.123",
+      "dimensions": [
+        2.6470880744528316e-16,
+        1.0,
+        5.960464477539063e-08
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-o",
+      "type": "MESH",
+      "data": "WGT-o",
+      "dimensions": [
+        2.0,
+        2.6822092991096724e-07,
+        2.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-Root",
+      "type": "MESH",
+      "data": "WGT-Root",
+      "dimensions": [
+        20.000003814697266,
+        20.000003814697266,
+        20.000003814697266
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-Root.005",
+      "type": "MESH",
+      "data": "Mesh.009",
+      "dimensions": [
+        1.4262926578521729,
+        2.1628353863434313e-07,
+        1.4262926578521729
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-scarf1.005",
+      "type": "MESH",
+      "data": "Circle.064",
+      "dimensions": [
+        1.420137643814087,
+        0.35659337043762207,
+        0.5905816555023193
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-scarf2.005",
+      "type": "MESH",
+      "data": "Circle.065",
+      "dimensions": [
+        0.7684167623519897,
+        0.0,
+        0.3473591208457947
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-scarf3.005",
+      "type": "MESH",
+      "data": "Circle.066",
+      "dimensions": [
+        0.9835079312324524,
+        0.0,
+        0.27382761240005493
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-scarf4.005",
+      "type": "MESH",
+      "data": "Circle.067",
+      "dimensions": [
+        1.15704345703125,
+        0.0,
+        0.27382761240005493
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-scarf_master.005",
+      "type": "MESH",
+      "data": "Circle.063",
+      "dimensions": [
+        2.809258460998535,
+        0.256538063287735,
+        2.123159408569336
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-Sensor",
+      "type": "MESH",
+      "data": "WGT-Sensor",
+      "dimensions": [
+        0.5,
+        2.9802322387695312e-08,
+        0.5
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-SubCamera",
+      "type": "MESH",
+      "data": "WGT-SubCamera",
+      "dimensions": [
+        0.22194354236125946,
+        2.682209014892578e-07,
+        1.0000059604644775
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-Target",
+      "type": "MESH",
+      "data": "WGT-Target",
+      "dimensions": [
+        2.0,
+        2.0,
+        2.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT-torso_assistant",
+      "type": "MESH",
+      "data": "Plane.124",
+      "dimensions": [
+        0.42383506894111633,
+        2.3589111108890393e-08,
+        0.343673974275589
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_apple.L.005",
+      "type": "MESH",
+      "data": "Circle.037",
+      "dimensions": [
+        4.861193656921387,
+        1.887584924697876,
+        2.980232238769531e-07
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_apple.R.005",
+      "type": "MESH",
+      "data": "Circle.039",
+      "dimensions": [
+        4.861193656921387,
+        1.887584924697876,
+        2.980232238769531e-07
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_arrow.005",
+      "type": "MESH",
+      "data": "Circle.021",
+      "dimensions": [
+        2.0,
+        2.0,
+        4.76837158203125e-07
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Belt",
+      "type": "MESH",
+      "data": "Circle.019",
+      "dimensions": [
+        0.3699621856212616,
+        0.0676794946193695,
+        0.272992879152298
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Breathe.005",
+      "type": "MESH",
+      "data": "Circle.060",
+      "dimensions": [
+        0.5209273099899292,
+        0.10230450332164764,
+        0.03618884086608887
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_brow.005",
+      "type": "MESH",
+      "data": "Circle.014",
+      "dimensions": [
+        2.4794445037841797,
+        1.5481294393539429,
+        0.2467903345823288
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "WGT_cheek.005",
+      "type": "MESH",
+      "data": "Circle.057",
+      "dimensions": [
+        4.478787422180176,
+        4.410744667053223,
+        0.777733325958252
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_ear.L.005",
+      "type": "MESH",
+      "data": "Circle.053",
+      "dimensions": [
+        0.32596635818481445,
+        0.3545113801956177,
+        1.3719019889831543
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_ear.R.005",
+      "type": "MESH",
+      "data": "Circle.054",
+      "dimensions": [
+        0.3259662687778473,
+        0.3545113801956177,
+        1.3719019889831543
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_earmaster.L.005",
+      "type": "MESH",
+      "data": "Circle.052",
+      "dimensions": [
+        2.2728617191314697,
+        0.2185773104429245,
+        4.560673713684082
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_earmaster.R.005",
+      "type": "MESH",
+      "data": "Circle.055",
+      "dimensions": [
+        2.2728617191314697,
+        0.21857739984989166,
+        4.560673713684082
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Eye.005",
+      "type": "MESH",
+      "data": "Mesh.006",
+      "dimensions": [
+        2.56162691116333,
+        1.043081283569336e-07,
+        1.9200999736785889
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_eyemaster.L.005",
+      "type": "MESH",
+      "data": "Circle.013",
+      "dimensions": [
+        2.3331148624420166,
+        2.429691791534424,
+        1.3925957679748535
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_eyemaster.R.005",
+      "type": "MESH",
+      "data": "Circle.022",
+      "dimensions": [
+        2.3331148624420166,
+        2.429691791534424,
+        1.3925957679748535
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Eyes.005",
+      "type": "MESH",
+      "data": "Mesh.008",
+      "dimensions": [
+        3.1857311725616455,
+        0.3216906785964966,
+        2.7051358222961426
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger1.016",
+      "type": "MESH",
+      "data": "Circle.050",
+      "dimensions": [
+        1.7776684761047363,
+        0.4658229351043701,
+        1.4000568389892578
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger1.017",
+      "type": "MESH",
+      "data": "Circle.049",
+      "dimensions": [
+        0.9351447820663452,
+        5.960464477539063e-08,
+        1.00381600856781
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger1.018",
+      "type": "MESH",
+      "data": "Circle.048",
+      "dimensions": [
+        0.7659173011779785,
+        5.960464477539063e-08,
+        0.8221614360809326
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger1.L.005",
+      "type": "MESH",
+      "data": "Circle.045",
+      "dimensions": [
+        2.3697853088378906,
+        1.7881393432617188e-07,
+        0.9008468389511108
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger1.R.005",
+      "type": "MESH",
+      "data": "Circle.068",
+      "dimensions": [
+        2.3697853088378906,
+        8.344650268554688e-07,
+        0.9008468389511108
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger2.010",
+      "type": "MESH",
+      "data": "Circle.047",
+      "dimensions": [
+        1.2282509803771973,
+        1.1920928955078125e-07,
+        1.3184460401535034
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger2.011",
+      "type": "MESH",
+      "data": "Circle.046",
+      "dimensions": [
+        1.331300139427185,
+        1.1920928955078125e-07,
+        1.4290624856948853
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger3.L.005",
+      "type": "MESH",
+      "data": "Circle.059",
+      "dimensions": [
+        2.5545499324798584,
+        2.086162567138672e-07,
+        0.9710830450057983
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_finger3.R.005",
+      "type": "MESH",
+      "data": "Circle.069",
+      "dimensions": [
+        2.5545496940612793,
+        9.238719940185547e-07,
+        0.9710829854011536
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_FK_Foot",
+      "type": "MESH",
+      "data": "Mesh.031",
+      "dimensions": [
+        0.13467267155647278,
+        1.2262447057764803e-07,
+        0.24508517980575562
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "WGT_FK_Forearm.L.005",
+      "type": "MESH",
+      "data": "Circle.026",
+      "dimensions": [
+        0.4898470640182495,
+        5.960464477539063e-08,
+        0.4898470342159271
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_FK_Upperarm.L",
+      "type": "MESH",
+      "data": "Circle.027",
+      "dimensions": [
+        0.2196054309606552,
+        0.0,
+        0.2196054309606552
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_fkhand.L",
+      "type": "MESH",
+      "data": "Circle.032",
+      "dimensions": [
+        0.35821011662483215,
+        0.1402517557144165,
+        0.22011743485927582
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_fkhand.R",
+      "type": "MESH",
+      "data": "Circle.043",
+      "dimensions": [
+        0.35821011662483215,
+        0.14025165140628815,
+        0.22011743485927582
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Head",
+      "type": "MESH",
+      "data": "Hjalmur.000",
+      "dimensions": [
+        0.5815348029136658,
+        0.6942762732505798,
+        0.6486071944236755
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Hips",
+      "type": "MESH",
+      "data": "Mesh.012",
+      "dimensions": [
+        0.4139789640903473,
+        2.4348301153054308e-08,
+        0.33141279220581055
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_Foot.L",
+      "type": "MESH",
+      "data": "shoes.004",
+      "dimensions": [
+        0.1634649783372879,
+        0.013651126995682716,
+        0.3355649411678314
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_Foot.R",
+      "type": "MESH",
+      "data": "shoes.001",
+      "dimensions": [
+        0.1634649783372879,
+        0.013651135377585888,
+        0.3355649709701538
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_Thigh.005",
+      "type": "MESH",
+      "data": "Mesh.004",
+      "dimensions": [
+        0.2016582489013672,
+        0.2016581892967224,
+        0.03633791208267212
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_thigh.L",
+      "type": "MESH",
+      "data": "Circle.028",
+      "dimensions": [
+        0.13891206681728363,
+        0.019999997690320015,
+        0.13891206681728363
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_thigh.R",
+      "type": "MESH",
+      "data": "Circle.056",
+      "dimensions": [
+        0.13891206681728363,
+        0.019999997690320015,
+        0.13891206681728363
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_Upperarm.L",
+      "type": "MESH",
+      "data": "Circle.040",
+      "dimensions": [
+        0.1562628298997879,
+        0.02000000700354576,
+        0.1562628298997879
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_IK_Upperarm.R",
+      "type": "MESH",
+      "data": "Circle.058",
+      "dimensions": [
+        0.1562628298997879,
+        0.02000000700354576,
+        0.1562628298997879
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_ikhand.L",
+      "type": "MESH",
+      "data": "Circle.024",
+      "dimensions": [
+        0.2967323660850525,
+        0.22011739015579224,
+        0.4228017032146454
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_ikhand.R",
+      "type": "MESH",
+      "data": "Circle.044",
+      "dimensions": [
+        0.2967322766780853,
+        0.22011739015579224,
+        0.4228017032146454
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Instep",
+      "type": "MESH",
+      "data": "Circle.038",
+      "dimensions": [
+        0.2224944531917572,
+        0.1385297328233719,
+        0.06723643094301224
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Iris.006",
+      "type": "MESH",
+      "data": "Mesh.000",
+      "dimensions": [
+        1.478773832321167,
+        1.564621925354004e-07,
+        1.478773832321167
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_jaw",
+      "type": "MESH",
+      "data": "Circle.042",
+      "dimensions": [
+        0.5230979323387146,
+        0.19216349720954895,
+        0.2506708800792694
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "wgt_lid.005",
+      "type": "MESH",
+      "data": "Circle.015",
+      "dimensions": [
+        3.339482069015503,
+        0.35046249628067017,
+        0.48020410537719727
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Mouth.005",
+      "type": "MESH",
+      "data": "Circle",
+      "dimensions": [
+        3.170936107635498,
+        2.9301629066467285,
+        1.6859012842178345
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "wgt_n.005",
+      "type": "MESH",
+      "data": "Circle.051",
+      "dimensions": [
+        2.0,
+        1.0000004768371582,
+        0.0
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_neck",
+      "type": "MESH",
+      "data": "Circle.011",
+      "dimensions": [
+        0.3763962686061859,
+        7.824998959904406e-08,
+        0.3763955235481262
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_nose.005",
+      "type": "MESH",
+      "data": "Circle.023",
+      "dimensions": [
+        0.11459065973758698,
+        0.9886974096298218,
+        0.21432140469551086
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "wgt_noseflap.L.005",
+      "type": "MESH",
+      "data": "Circle.025",
+      "dimensions": [
+        1.4010193347930908,
+        2.843302011489868,
+        1.528713345527649
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_noseflap.R.005",
+      "type": "MESH",
+      "data": "Circle.029",
+      "dimensions": [
+        1.4010193347930908,
+        2.843301773071289,
+        1.5287132263183594
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_O",
+      "type": "MESH",
+      "data": "Mesh.007",
+      "dimensions": [
+        1.9999998807907104,
+        2.000000238418579,
+        1.9999998807907104
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Ribcage",
+      "type": "MESH",
+      "data": "Circle.018",
+      "dimensions": [
+        0.42813462018966675,
+        0.0442521907389164,
+        0.242000013589859
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Shin.L",
+      "type": "MESH",
+      "data": "Circle.034",
+      "dimensions": [
+        0.10282205790281296,
+        0.0,
+        0.10282206535339355
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Shin.R",
+      "type": "MESH",
+      "data": "Circle.009",
+      "dimensions": [
+        0.10282205790281296,
+        0.0,
+        0.10282206535339355
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Shoulder.L",
+      "type": "MESH",
+      "data": "Circle.020",
+      "dimensions": [
+        0.1454208642244339,
+        0.17492027580738068,
+        0.022928360849618912
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Smile.L.005",
+      "type": "MESH",
+      "data": "Circle.033",
+      "dimensions": [
+        2.7174201011657715,
+        3.496699571609497,
+        0.670282244682312
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Smile.R.005",
+      "type": "MESH",
+      "data": "Circle.030",
+      "dimensions": [
+        2.7174205780029297,
+        3.496699571609497,
+        0.670282244682312
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_smilewrinkle.L.005",
+      "type": "MESH",
+      "data": "Circle.035",
+      "dimensions": [
+        1.2268396615982056,
+        5.03267765045166,
+        0.7603038549423218
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_smilewrinkle.R.005",
+      "type": "MESH",
+      "data": "Circle.031",
+      "dimensions": [
+        1.2268396615982056,
+        5.03267765045166,
+        0.7603038549423218
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_snear.005",
+      "type": "MESH",
+      "data": "wgt_snear",
+      "dimensions": [
+        0.43510860204696655,
+        2.370596408843994,
+        0.0007394409622065723
+      ],
+      "modifiers": [
+        "MIRROR"
+      ],
+      "active_action": null
+    },
+    {
+      "name": "WGT_spine",
+      "type": "MESH",
+      "data": "Circle.010",
+      "dimensions": [
+        0.782110333442688,
+        0.12260806560516357,
+        0.4846794903278351
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Spine1",
+      "type": "MESH",
+      "data": "Circle.016",
+      "dimensions": [
+        0.6101137399673462,
+        0.041794274002313614,
+        0.40395402908325195
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Spine2",
+      "type": "MESH",
+      "data": "Circle.017",
+      "dimensions": [
+        0.4654870629310608,
+        0.031100302934646606,
+        0.31953221559524536
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_thigh.L",
+      "type": "MESH",
+      "data": "Circle.006",
+      "dimensions": [
+        0.13891206681728363,
+        0.0,
+        0.13891206681728363
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_thigh.R",
+      "type": "MESH",
+      "data": "Circle.007",
+      "dimensions": [
+        0.13891206681728363,
+        0.0,
+        0.13891206681728363
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Toe.L",
+      "type": "MESH",
+      "data": "Circle.036",
+      "dimensions": [
+        0.21398498117923737,
+        5.383623147281469e-08,
+        0.09307591617107391
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "WGT_Toe.R",
+      "type": "MESH",
+      "data": "Circle.012",
+      "dimensions": [
+        0.21398498117923737,
+        5.383623147281469e-08,
+        0.09307588636875153
+      ],
+      "modifiers": [],
+      "active_action": null
+    },
+    {
+      "name": "wgt_u.005",
+      "type": "MESH",
+      "data": "Circle.041",
+      "dimensions": [
+        2.000000238418579,
+        1.0000005960464478,
+        1.1920928955078125e-07
+      ],
+      "modifiers": [],
+      "active_action": null
+    }
+  ],
+  "meshes": [
+    {
+      "name": "beer_330ml",
+      "vertices": 608,
+      "triangles": 1212,
+      "materials": [
+        "beer_can"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "beer_330ml.001",
+      "vertices": 608,
+      "triangles": 1212,
+      "materials": [
+        "beer_can"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "BézierCircle.005",
+      "vertices": 224,
+      "triangles": 448,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "BézierCurve.045",
+      "vertices": 200,
+      "triangles": 384,
+      "materials": [
+        "lines.002"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "BézierCurve.046",
+      "vertices": 200,
+      "triangles": 384,
+      "materials": [
+        "lines.002"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "BézierCurve.047",
+      "vertices": 200,
+      "triangles": 384,
+      "materials": [
+        "lines.002"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "BézierCurve.048",
+      "vertices": 200,
+      "triangles": 384,
+      "materials": [
+        "hog-tmp_lines2",
+        "lines.002"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "BézierCurve.049",
+      "vertices": 200,
+      "triangles": 384,
+      "materials": [
+        "lines.002"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "BézierCurve.050",
+      "vertices": 200,
+      "triangles": 384,
+      "materials": [
+        "hog-tmp_lines1",
+        "lines.002"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "cellphone",
+      "vertices": 72,
+      "triangles": 120,
+      "materials": [
+        "skeleton_phone"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Circle",
+      "vertices": 28,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.006",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.007",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.008",
+      "vertices": 360,
+      "triangles": 504,
+      "materials": [
+        "dark_green"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.009",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.010",
+      "vertices": 25,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.011",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.012",
+      "vertices": 9,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.013",
+      "vertices": 15,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.014",
+      "vertices": 11,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.015",
+      "vertices": 11,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.016",
+      "vertices": 13,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.017",
+      "vertices": 13,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.018",
+      "vertices": 21,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.019",
+      "vertices": 20,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.020",
+      "vertices": 6,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.021",
+      "vertices": 5,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.022",
+      "vertices": 15,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.023",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.024",
+      "vertices": 24,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.025",
+      "vertices": 13,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.026",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.027",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.028",
+      "vertices": 20,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.029",
+      "vertices": 13,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.030",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.031",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.032",
+      "vertices": 28,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.033",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.034",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.035",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.036",
+      "vertices": 9,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.037",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.038",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.039",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.040",
+      "vertices": 20,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.041",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.042",
+      "vertices": 16,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.043",
+      "vertices": 28,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.044",
+      "vertices": 24,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.045",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.046",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.047",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.048",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.049",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.050",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.051",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.052",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.053",
+      "vertices": 14,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.054",
+      "vertices": 14,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.055",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.056",
+      "vertices": 20,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.057",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.058",
+      "vertices": 20,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.059",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.060",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.061",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.062",
+      "vertices": 10,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.063",
+      "vertices": 14,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.064",
+      "vertices": 16,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Circle.065",
+      "vertices": 16,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Circle.066",
+      "vertices": 16,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Circle.067",
+      "vertices": 16,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Circle.068",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Circle.069",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Cube",
+      "vertices": 386,
+      "triangles": 768,
+      "materials": [
+        "spear-wraps"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.001",
+      "vertices": 3072,
+      "triangles": 6144,
+      "materials": [
+        "spear-scissors"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.002",
+      "vertices": 686,
+      "triangles": 1296,
+      "materials": [
+        "spear-scissors"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.003",
+      "vertices": 386,
+      "triangles": 768,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.004",
+      "vertices": 388,
+      "triangles": 768,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.005",
+      "vertices": 45218,
+      "triangles": 90432,
+      "materials": [
+        "hedgehog-hat"
+      ],
+      "uv_layers": [
+        "Alignment",
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.006",
+      "vertices": 116,
+      "triangles": 224,
+      "materials": [
+        "hedgehog-fur_mid"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.007",
+      "vertices": 0,
+      "triangles": 0,
+      "materials": [
+        "hedgehog-fur_dark"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "Cube.010",
+      "vertices": 248,
+      "triangles": 492,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.011",
+      "vertices": 134,
+      "triangles": 264,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.029",
+      "vertices": 144,
+      "triangles": 220,
+      "materials": [
+        "bridge_pavement_soil"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.068",
+      "vertices": 8,
+      "triangles": 12,
+      "materials": [
+        "fog"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.071",
+      "vertices": 13,
+      "triangles": 22,
+      "materials": [
+        "grey_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.076",
+      "vertices": 13,
+      "triangles": 22,
+      "materials": [
+        "grey_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.082",
+      "vertices": 495,
+      "triangles": 896,
+      "materials": [
+        "house_background_wall",
+        "house_background_wall-grey"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.115",
+      "vertices": 8,
+      "triangles": 12,
+      "materials": [
+        "fog.001"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.138",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.143",
+      "vertices": 39,
+      "triangles": 48,
+      "materials": [
+        "bridge_red_stones",
+        "darmera_leaf"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.146",
+      "vertices": 16,
+      "triangles": 24,
+      "materials": [
+        "bridge_red_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.151",
+      "vertices": 96,
+      "triangles": 176,
+      "materials": [
+        "grey_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.152",
+      "vertices": 280,
+      "triangles": 540,
+      "materials": [
+        "grey_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.200",
+      "vertices": 380,
+      "triangles": 712,
+      "materials": [
+        "bridge_red_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.201",
+      "vertices": 169,
+      "triangles": 300,
+      "materials": [
+        "bridge_red_stones",
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.256",
+      "vertices": 320,
+      "triangles": 560,
+      "materials": [
+        "bridge_red_stones-individual"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.300",
+      "vertices": 96,
+      "triangles": 176,
+      "materials": [
+        "grey_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.315",
+      "vertices": 272,
+      "triangles": 476,
+      "materials": [
+        "building_red_stones-individual"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.329",
+      "vertices": 1828,
+      "triangles": 3572,
+      "materials": [
+        "grey_stones"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.344",
+      "vertices": 315,
+      "triangles": 560,
+      "materials": [
+        "bridge_red_stones",
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cube.345",
+      "vertices": 912,
+      "triangles": 1688,
+      "materials": [
+        "ground_green",
+        "bridge_pavement_soil"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cylinder.001",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "spear-stick"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cylinder.002",
+      "vertices": 2480,
+      "triangles": 4960,
+      "materials": [
+        "spear-wraps"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cylinder.004",
+      "vertices": 10982,
+      "triangles": 21888,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cylinder.009",
+      "vertices": 48,
+      "triangles": 92,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Cylinder.010",
+      "vertices": 48,
+      "triangles": 92,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-body",
+      "vertices": 22629,
+      "triangles": 28353,
+      "materials": [
+        "hedgehog-fur.002",
+        "hedgehog-fur_bright",
+        "hedgehog-fur_mid",
+        "hedgehog-fur_dark",
+        "hedgehog-fur_black",
+        "hedgehog-fur_purple",
+        "hedgehog-fur_nose"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-ears",
+      "vertices": 0,
+      "triangles": 0,
+      "materials": [
+        "hedgehog-fur.002",
+        "hedgehog-fur_ear_dark",
+        "hedgehog-fur_ear_inner"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-hhog-eye.L.001",
+      "vertices": 610,
+      "triangles": 1216,
+      "materials": [
+        "hedgehog-eyes_white",
+        "hedgehog-eyes_pupils",
+        "hedgehog-eyes_iris"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-eye.R.001",
+      "vertices": 610,
+      "triangles": 1216,
+      "materials": [
+        "hedgehog-eyes_white",
+        "hedgehog-eyes_pupils",
+        "hedgehog-eyes_iris"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-eye_highlight.L",
+      "vertices": 64,
+      "triangles": 124,
+      "materials": [
+        "hedgehog-eye_highlight"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-eye_highlight.R",
+      "vertices": 64,
+      "triangles": 124,
+      "materials": [
+        "hedgehog-eye_highlight"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-fur_body",
+      "vertices": 200401,
+      "triangles": 275550,
+      "materials": [
+        "hedgehog-fur",
+        "hedgehog-fur.002",
+        "hedgehog-fur_bright",
+        "hedgehog-fur_mid",
+        "hedgehog-fur_dark",
+        "hedgehog-fur_black",
+        "hedgehog-fur_purple",
+        "hedgehog-fur_nose"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-fur_body-guides",
+      "vertices": 1530,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-hhog-fur_cheeks",
+      "vertices": 904,
+      "triangles": 1792,
+      "materials": [
+        "hedgehog-fur_mid"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-fur_face",
+      "vertices": 127801,
+      "triangles": 195250,
+      "materials": [
+        "hedgehog-fur",
+        "hedgehog-fur.002",
+        "hedgehog-fur_bright",
+        "hedgehog-fur_mid",
+        "hedgehog-fur_dark",
+        "hedgehog-fur_black",
+        "hedgehog-fur_purple",
+        "hedgehog-fur_nose"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-fur_paws",
+      "vertices": 301105,
+      "triangles": 460020,
+      "materials": [
+        "hedgehog-fur",
+        "hedgehog-fur.002",
+        "hedgehog-fur_bright",
+        "hedgehog-fur_mid",
+        "hedgehog-fur_dark",
+        "hedgehog-fur_black",
+        "hedgehog-fur_purple",
+        "hedgehog-fur_nose"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-fur_spikes",
+      "vertices": 332161,
+      "triangles": 452160,
+      "materials": [
+        "hedgehog-fur.002",
+        "hedgehog-fur_bright",
+        "hedgehog-fur_mid",
+        "hedgehog-fur_dark",
+        "hedgehog-fur_black",
+        "hedgehog-fur_purple",
+        "hedgehog-fur_nose",
+        "Spikes Hedgehog"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-fur_spikes-guides",
+      "vertices": 850,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-hhog-hat_fuzz",
+      "vertices": 35928,
+      "triangles": 68862,
+      "materials": [
+        "hedgehog-hat_fuzz"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-hhog-spikes_center",
+      "vertices": 892,
+      "triangles": 1728,
+      "materials": [
+        "hedgehog-fur_dark"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-spikes_front",
+      "vertices": 0,
+      "triangles": 0,
+      "materials": [
+        "hedgehog-fur_dark"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-hhog-spikes_outer",
+      "vertices": 4216,
+      "triangles": 8192,
+      "materials": [
+        "hedgehog-fur_dark"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-hhog-teeth_lower",
+      "vertices": 392,
+      "triangles": 704,
+      "materials": [
+        "hedgehog-teeth"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-teeth_upper",
+      "vertices": 456,
+      "triangles": 832,
+      "materials": [
+        "hedgehog-teeth"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-tongue",
+      "vertices": 162,
+      "triangles": 320,
+      "materials": [
+        "tongue"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-hhog-tufts",
+      "vertices": 464,
+      "triangles": 896,
+      "materials": [
+        "hedgehog-fur_mid"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-eye.L.001",
+      "vertices": 578,
+      "triangles": 1152,
+      "materials": [
+        "raccoon-eye_white",
+        "raccoon-eye_iris",
+        "raccoon-eye_pupil"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-eye.R.001",
+      "vertices": 578,
+      "triangles": 1152,
+      "materials": [
+        "raccoon-eye_white",
+        "raccoon-eye_iris",
+        "raccoon-eye_pupil"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-fur_body",
+      "vertices": 1144297,
+      "triangles": 1748230,
+      "materials": [
+        "Fur Hedgehog-mesh",
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-fur_ears",
+      "vertices": 72361,
+      "triangles": 110550,
+      "materials": [
+        "raccoon-fur_dark",
+        "raccoon-fur_ear",
+        "raccoon-fur_grey",
+        "Fur Hedgehog-mesh"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-fur_face",
+      "vertices": 103609,
+      "triangles": 158290,
+      "materials": [
+        "Fur Hedgehog-mesh",
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-fur_paws",
+      "vertices": 655705,
+      "triangles": 1001770,
+      "materials": [
+        "Fur Hedgehog-mesh",
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-fur_tufts_guides",
+      "vertices": 4250,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-raccoon-highlight.L",
+      "vertices": 64,
+      "triangles": 124,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-highlight.L.001",
+      "vertices": 64,
+      "triangles": 124,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-tufts",
+      "vertices": 512,
+      "triangles": 896,
+      "materials": [
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-tufts.001",
+      "vertices": 224,
+      "triangles": 392,
+      "materials": [
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-tufts.002",
+      "vertices": 50,
+      "triangles": 92,
+      "materials": [
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon-tufts.004",
+      "vertices": 128,
+      "triangles": 224,
+      "materials": [
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon_body",
+      "vertices": 22497,
+      "triangles": 28087,
+      "materials": [
+        "raccoon-fur",
+        "raccoon-fur_dark",
+        "raccoon-fur_grey",
+        "raccoon-fur_light",
+        "raccoon-fur_black"
+      ],
+      "uv_layers": [
+        "UVMap",
+        "UVMap-old"
+      ]
+    },
+    {
+      "name": "GEO-raccoon_ears",
+      "vertices": 372,
+      "triangles": 736,
+      "materials": [
+        "raccoon-fur_dark",
+        "raccoon-fur_ear",
+        "raccoon-fur_grey"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon_teeth_lower",
+      "vertices": 200,
+      "triangles": 332,
+      "materials": [
+        "raccoon-teeth.001"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon_teeth_upper",
+      "vertices": 558,
+      "triangles": 1008,
+      "materials": [
+        "raccoon-teeth.001"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-raccoon_tongue",
+      "vertices": 186,
+      "triangles": 368,
+      "materials": [
+        "raccoon-tongue.001"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.arm_humerus.002",
+      "vertices": 2684,
+      "triangles": 5360,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.arm_radius.002",
+      "vertices": 2968,
+      "triangles": 5920,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.hip.002",
+      "vertices": 5908,
+      "triangles": 11812,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.leg_femur.003",
+      "vertices": 2316,
+      "triangles": 4624,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.leg_tibula.002",
+      "vertices": 5128,
+      "triangles": 10240,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.metacarpal.middle.002",
+      "vertices": 14988,
+      "triangles": 29816,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.metatarsal.006",
+      "vertices": 3760,
+      "triangles": 7376,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.spine_lumbar_l5.009",
+      "vertices": 12134,
+      "triangles": 24208,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.spine_lumbar_l5.012",
+      "vertices": 6144,
+      "triangles": 12256,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.spine_lumbar_l5.013",
+      "vertices": 6080,
+      "triangles": 12128,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletion.spine_lumbar_l5.015",
+      "vertices": 1520,
+      "triangles": 3044,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-skeletion.spine_lumbar_l5.016",
+      "vertices": 489,
+      "triangles": 974,
+      "materials": [
+        "skeleton"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "GEO-skeletons-pants1",
+      "vertices": 25855,
+      "triangles": 51200,
+      "materials": [
+        "skeleton_clothes"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletons-pants2",
+      "vertices": 25855,
+      "triangles": 51200,
+      "materials": [
+        "skeleton_clothes"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletons-shirt",
+      "vertices": 34750,
+      "triangles": 68608,
+      "materials": [
+        "skeleton_clothes"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "GEO-skeletons-shirt_ripped",
+      "vertices": 33567,
+      "triangles": 65732,
+      "materials": [
+        "skeleton_clothes"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "hat_crown",
+      "vertices": 1518,
+      "triangles": 2520,
+      "materials": [
+        "kingsday_orange"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "hat_fedora",
+      "vertices": 288,
+      "triangles": 538,
+      "materials": [
+        "kingsday_clothes"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Hjalmur.000",
+      "vertices": 49,
+      "triangles": 0,
+      "materials": [
+        "Blue",
+        "hair.001",
+        "Material.004"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "HLP-hhog-body_inflated",
+      "vertices": 24136,
+      "triangles": 48176,
+      "materials": [
+        "hedgehog-fur.001",
+        "hedgehog-fur_bright.001",
+        "hedgehog-fur_mid.002",
+        "hedgehog-fur_dark.002",
+        "hedgehog-fur_black",
+        "hedgehog-fur_purple.002",
+        "hedgehog-fur_nose.002"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.001",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.002",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.003",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.004",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.005",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.006",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.007",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.008",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.009",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.010",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.011",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.012",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.013",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.014",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.015",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Icosphere.016",
+      "vertices": 42,
+      "triangles": 80,
+      "materials": [
+        "flower_petal"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Mesh.000",
+      "vertices": 24,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.004",
+      "vertices": 26,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.006",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.007",
+      "vertices": 30,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.008",
+      "vertices": 48,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.009",
+      "vertices": 40,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.012",
+      "vertices": 48,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Mesh.031",
+      "vertices": 7,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "meshcage",
+      "vertices": 102,
+      "triangles": 200,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane",
+      "vertices": 1092,
+      "triangles": 2176,
+      "materials": [
+        "spear-wraps"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.001",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.002",
+      "vertices": 0,
+      "triangles": 0,
+      "materials": [
+        "shadow_brush"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.003",
+      "vertices": 272,
+      "triangles": 540,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.005",
+      "vertices": 436,
+      "triangles": 218,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.006",
+      "vertices": 12,
+      "triangles": 10,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.007",
+      "vertices": 36,
+      "triangles": 18,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.009",
+      "vertices": 512,
+      "triangles": 942,
+      "materials": [
+        "trees",
+        "lines.001"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.010",
+      "vertices": 96,
+      "triangles": 188,
+      "materials": [
+        "raccoon-satchel"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.014",
+      "vertices": 166,
+      "triangles": 96,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.017",
+      "vertices": 143,
+      "triangles": 70,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.032",
+      "vertices": 301,
+      "triangles": 504,
+      "materials": [
+        "railings"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "Plane.037",
+      "vertices": 16,
+      "triangles": 8,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.039",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.040",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.041",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.042",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.043",
+      "vertices": 20,
+      "triangles": 36,
+      "materials": [
+        "dark_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.044",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.045",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.046",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.047",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.048",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.049",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.051",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.054",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.055",
+      "vertices": 0,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "Plane.056",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.060",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [
+        "dust_particles"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.061",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.062",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.063",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.064",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.066",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.067",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.068",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.069",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.071",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.072",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.074",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.076",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.077",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.078",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.079",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.080",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.081",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.082",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.083",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.084",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.085",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.086",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.087",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.088",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.089",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.090",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.091",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.092",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.093",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.094",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.095",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.096",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.097",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.098",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.099",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.101",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.104",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.105",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.106",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.107",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.109",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.110",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.111",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.122",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [
+        "canal_bottom"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.123",
+      "vertices": 2,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.124",
+      "vertices": 5,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.125",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [
+        "shadow_caster"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Plane.145",
+      "vertices": 4,
+      "triangles": 2,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "rimglasses",
+      "vertices": 90,
+      "triangles": 78,
+      "materials": [
+        "kingsday_orange"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "shoes.001",
+      "vertices": 75,
+      "triangles": 0,
+      "materials": [
+        "shoe",
+        "shoe 2"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "shoes.004",
+      "vertices": 75,
+      "triangles": 0,
+      "materials": [
+        "shoe",
+        "shoe 2"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.001",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.002",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.006",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.007",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.008",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.014",
+      "vertices": 210,
+      "triangles": 400,
+      "materials": [
+        "leaves"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.015",
+      "vertices": 168,
+      "triangles": 320,
+      "materials": [
+        "leaves"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.016",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.019",
+      "vertices": 210,
+      "triangles": 400,
+      "materials": [
+        "leaves"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.020",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.022",
+      "vertices": 482,
+      "triangles": 960,
+      "materials": [
+        "ground_green"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "Sphere.030",
+      "vertices": 84,
+      "triangles": 160,
+      "materials": [
+        "leaves_bushes"
+      ],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "WGT-Camera",
+      "vertices": 13,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-cube",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-DOF",
+      "vertices": 17,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-o",
+      "vertices": 12,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-o.001",
+      "vertices": 24,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": [
+        "UVMap"
+      ]
+    },
+    {
+      "name": "WGT-Root",
+      "vertices": 39,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-Sensor",
+      "vertices": 4,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-SubCamera",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "WGT-Target",
+      "vertices": 30,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "wgt_snear",
+      "vertices": 8,
+      "triangles": 0,
+      "materials": [],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic",
+      "vertices": 142,
+      "triangles": 196,
+      "materials": [
+        "dark_green"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.001",
+      "vertices": 169,
+      "triangles": 228,
+      "materials": [
+        "dark_green"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.002",
+      "vertices": 154,
+      "triangles": 216,
+      "materials": [
+        "dark_green"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.003",
+      "vertices": 120,
+      "triangles": 110,
+      "materials": [
+        "window_glass"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.004",
+      "vertices": 142,
+      "triangles": 194,
+      "materials": [
+        "dark_green"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.005",
+      "vertices": 112,
+      "triangles": 100,
+      "materials": [
+        "window_glass"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.006",
+      "vertices": 139,
+      "triangles": 123,
+      "materials": [
+        "window_glass"
+      ],
+      "uv_layers": []
+    },
+    {
+      "name": "window_generic.007",
+      "vertices": 142,
+      "triangles": 137,
+      "materials": [
+        "window_glass"
+      ],
+      "uv_layers": []
+    }
+  ],
+  "materials": [
+    {
+      "name": "beer_can",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1,
+        "NEW_GEOMETRY": 1,
+        "VALTORGB": 1
+      }
+    },
+    {
+      "name": "Blue",
+      "nodes": {
+        "CUSTOM": 2,
+        "MIX": 1,
+        "VALTORGB": 1,
+        "NORMAL": 1,
+        "FRAME": 1,
+        "OUTPUT_MATERIAL": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "bridge_pavement_soil",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "bridge_red_stones",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1,
+        "TEX_IMAGE": 1,
+        "MIX": 1,
+        "UVMAP": 1,
+        "VECT_MATH": 2,
+        "CURVE_RGB": 1
+      }
+    },
+    {
+      "name": "bridge_red_stones-individual",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "building_red_stones-individual",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "canal_bottom",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "dark_green",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "darmera_leaf",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "OBJECT_INFO": 1,
+        "VALTORGB": 2,
+        "GROUP": 1,
+        "SUBSURFACE_SCATTERING": 1,
+        "TEX_IMAGE": 1,
+        "UVMAP": 1,
+        "REROUTE": 1,
+        "MIX": 1,
+        "MAP_RANGE": 2,
+        "LIGHT_PATH": 2,
+        "MATH": 1,
+        "MIX_SHADER": 1,
+        "BSDF_TRANSPARENT": 1
+      }
+    },
+    {
+      "name": "dust_particles",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "MIX_SHADER": 1,
+        "BSDF_TRANSPARENT": 1,
+        "VECT_MATH": 3,
+        "TEX_NOISE": 2,
+        "MATH": 4,
+        "VALTORGB": 3,
+        "COMBXYZ": 1,
+        "ATTRIBUTE": 2
+      }
+    },
+    {
+      "name": "flower_petal",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1,
+        "MIX_SHADER": 1,
+        "BSDF_TRANSPARENT": 1,
+        "LAYER_WEIGHT": 1,
+        "MATH": 1,
+        "TEX_NOISE": 1,
+        "NEW_GEOMETRY": 1,
+        "VALTORGB": 1
+      }
+    },
+    {
+      "name": "flower_stem",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "OBJECT_INFO": 1,
+        "VALTORGB": 1,
+        "SUBSURFACE_SCATTERING": 1
+      }
+    },
+    {
+      "name": "fog",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "EMISSION": 1
+      }
+    },
+    {
+      "name": "fog.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "EMISSION": 1
+      }
+    },
+    {
+      "name": "Fur Hedgehog-mesh",
+      "nodes": {
+        "HAIR_INFO": 7,
+        "MIX": 7,
+        "ATTRIBUTE": 10,
+        "VECT_TRANSFORM": 1,
+        "SEPARATE_COLOR": 1,
+        "CURVE_FLOAT": 3,
+        "MAP_RANGE": 6,
+        "MATH": 22,
+        "TEX_NOISE": 4,
+        "NEW_GEOMETRY": 3,
+        "REROUTE": 11,
+        "MIX_SHADER": 2,
+        "BSDF_TRANSPARENT": 2,
+        "GROUP": 1,
+        "VECT_MATH": 3,
+        "VALTORGB": 1,
+        "FRAME": 2,
+        "LIGHT_PATH": 2,
+        "SEPXYZ": 3,
+        "OUTPUT_AOV": 2,
+        "TEX_IMAGE": 2,
+        "OUTPUT_MATERIAL": 1,
+        "UVMAP": 2
+      }
+    },
+    {
+      "name": "grass",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "OBJECT_INFO": 1,
+        "VALTORGB": 2,
+        "BSDF_TRANSPARENT": 2,
+        "MIX_SHADER": 2,
+        "LIGHT_PATH": 2,
+        "MATH": 2,
+        "BSDF_DIFFUSE": 1,
+        "RGB": 1,
+        "GROUP": 1,
+        "NEW_GEOMETRY": 1,
+        "ATTRIBUTE": 1
+      }
+    },
+    {
+      "name": "grey_stones",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1,
+        "NEW_GEOMETRY": 1,
+        "VALTORGB": 1
+      }
+    },
+    {
+      "name": "ground_green",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "OBJECT_INFO": 1,
+        "VALTORGB": 1,
+        "GROUP": 1,
+        "SUBSURFACE_SCATTERING": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "hair.001",
+      "nodes": {
+        "FRAME": 1,
+        "OUTPUT_MATERIAL": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "hedgehog-eye_highlight",
+      "nodes": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      }
+    },
+    {
+      "name": "hedgehog-eyes_iris",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "hedgehog-eyes_pupils",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "hedgehog-eyes_white",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "TEX_IMAGE": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur",
+      "nodes": {
+        "HAIR_INFO": 7,
+        "MIX": 6,
+        "ATTRIBUTE": 10,
+        "VECT_TRANSFORM": 1,
+        "SEPARATE_COLOR": 1,
+        "CURVE_FLOAT": 3,
+        "MAP_RANGE": 6,
+        "MATH": 23,
+        "TEX_NOISE": 4,
+        "NEW_GEOMETRY": 2,
+        "REROUTE": 11,
+        "MIX_SHADER": 2,
+        "BSDF_TRANSPARENT": 2,
+        "GROUP": 1,
+        "VECT_MATH": 4,
+        "VALTORGB": 1,
+        "FRAME": 2,
+        "LIGHT_PATH": 3,
+        "SEPXYZ": 3,
+        "OUTPUT_AOV": 2,
+        "TEX_IMAGE": 2,
+        "OUTPUT_MATERIAL": 1,
+        "UVMAP": 2
+      }
+    },
+    {
+      "name": "hedgehog-fur.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur.002",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_black",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_bright",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_bright.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_dark",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_dark.002",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_ear_dark",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_ear_inner",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "TEX_IMAGE": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_mid",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_mid.002",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_nose",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_nose.002",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_purple",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-fur_purple.002",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hedgehog-hat",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "REROUTE": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "hedgehog-hat_fuzz",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "hedgehog-teeth",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "VALUE": 1,
+        "RGB": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "hog-tmp_lines1",
+      "nodes": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      }
+    },
+    {
+      "name": "hog-tmp_lines2",
+      "nodes": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      }
+    },
+    {
+      "name": "house_background_wall",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1,
+        "TEX_IMAGE": 1,
+        "MIX": 1,
+        "UVMAP": 1,
+        "VECT_MATH": 2,
+        "CURVE_RGB": 1
+      }
+    },
+    {
+      "name": "house_background_wall-grey",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "kingsday_clothes",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "NEW_GEOMETRY": 1,
+        "VALTORGB": 3,
+        "MATH": 1,
+        "MIX": 1,
+        "TEX_IMAGE": 1,
+        "TEX_COORD": 1
+      }
+    },
+    {
+      "name": "kingsday_orange",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1,
+        "NEW_GEOMETRY": 1,
+        "VALTORGB": 1
+      }
+    },
+    {
+      "name": "leaves",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "VALTORGB": 1,
+        "ATTRIBUTE": 2,
+        "LIGHT_PATH": 1,
+        "MATH": 4,
+        "MIX": 1,
+        "GROUP": 2,
+        "MIX_SHADER": 2,
+        "BSDF_TRANSPARENT": 1,
+        "BSDF_TRANSLUCENT": 1
+      }
+    },
+    {
+      "name": "leaves_bushes",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "VALTORGB": 1,
+        "ATTRIBUTE": 2,
+        "LIGHT_PATH": 1,
+        "MATH": 4,
+        "MIX": 1,
+        "GROUP": 2,
+        "MIX_SHADER": 2,
+        "BSDF_TRANSPARENT": 1,
+        "BSDF_TRANSLUCENT": 1
+      }
+    },
+    {
+      "name": "lines.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "VERTEX_COLOR": 1,
+        "LIGHT_PATH": 1,
+        "GROUP": 1,
+        "MIX_SHADER": 1,
+        "BSDF_TRANSPARENT": 1
+      }
+    },
+    {
+      "name": "lines.002",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "REPEAT_INPUT": 1,
+        "REPEAT_OUTPUT": 1,
+        "VECTOR_ROTATE": 2,
+        "VECT_TRANSFORM": 7,
+        "CUSTOM": 1,
+        "MATH": 22,
+        "VALUE": 2,
+        "NEW_GEOMETRY": 8,
+        "VECT_MATH": 10,
+        "SEPXYZ": 1,
+        "TEX_WHITE_NOISE": 2,
+        "REROUTE": 5,
+        "MIX": 4,
+        "TEX_NOISE": 1,
+        "CURVE_FLOAT": 2,
+        "MAP_RANGE": 4,
+        "FRAME": 1,
+        "ATTRIBUTE": 9,
+        "MIX_SHADER": 4,
+        "BSDF_TRANSPARENT": 4,
+        "LIGHT_PATH": 2,
+        "LAYER_WEIGHT": 1,
+        "BSDF_DIFFUSE": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "Material.004",
+      "nodes": {
+        "FRAME": 1,
+        "OUTPUT_MATERIAL": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "moss",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "OBJECT_INFO": 1,
+        "VALTORGB": 1,
+        "BSDF_TRANSPARENT": 2,
+        "MIX_SHADER": 2,
+        "LIGHT_PATH": 2,
+        "MATH": 1,
+        "BSDF_DIFFUSE": 1,
+        "RGB": 1,
+        "GROUP": 1,
+        "NEW_GEOMETRY": 1
+      }
+    },
+    {
+      "name": "raccoon-eye_iris",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "raccoon-eye_pupil",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "raccoon-eye_white",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "raccoon-fur",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "raccoon-fur_black",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "raccoon-fur_dark",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "raccoon-fur_ear",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "raccoon-fur_grey",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "raccoon-fur_light",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "TEX_IMAGE": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "raccoon-satchel",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "RGB": 1,
+        "OUTPUT_AOV": 1,
+        "TEX_WHITE_NOISE": 1,
+        "OBJECT_INFO": 1,
+        "GROUP": 2,
+        "ATTRIBUTE": 1,
+        "VECT_MATH": 1,
+        "BSDF_DIFFUSE": 1,
+        "TEX_IMAGE": 2,
+        "NORMAL_MAP": 1
+      }
+    },
+    {
+      "name": "raccoon-teeth.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "RGB": 1,
+        "VALUE": 1,
+        "REROUTE": 1,
+        "VECT_MATH": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "raccoon-tongue.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "RGB": 1,
+        "VALUE": 1,
+        "REROUTE": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "railings",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "OBJECT_INFO": 1,
+        "VALTORGB": 3,
+        "GROUP": 1,
+        "NEW_GEOMETRY": 2,
+        "TEX_NOISE": 1,
+        "MATH": 2,
+        "BUMP": 1
+      }
+    },
+    {
+      "name": "shadow_brush",
+      "nodes": {
+        "ATTRIBUTE": 3,
+        "MATH": 6,
+        "CURVE_FLOAT": 1,
+        "GROUP": 1,
+        "FRAME": 2,
+        "OUTPUT_MATERIAL": 1,
+        "REROUTE": 6,
+        "VALUE": 1,
+        "MIX": 1,
+        "BSDF_DIFFUSE": 1,
+        "BSDF_TRANSPARENT": 1,
+        "MIX_SHADER": 1,
+        "LIGHT_PATH": 2,
+        "MAP_RANGE": 1
+      }
+    },
+    {
+      "name": "shadow_caster",
+      "nodes": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1
+      }
+    },
+    {
+      "name": "shadow_caster.001",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "BSDF_DIFFUSE": 1,
+        "BSDF_TRANSPARENT": 1,
+        "MIX_SHADER": 1,
+        "LIGHT_PATH": 1,
+        "ATTRIBUTE": 2,
+        "MATH": 6,
+        "TEX_NOISE": 1,
+        "VECT_MATH": 1,
+        "SEPXYZ": 1,
+        "VALTORGB": 1,
+        "REROUTE": 1,
+        "MAP_RANGE": 1
+      }
+    },
+    {
+      "name": "shoe",
+      "nodes": {
+        "FRAME": 1,
+        "OUTPUT_MATERIAL": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "shoe 2",
+      "nodes": {
+        "FRAME": 1,
+        "OUTPUT_MATERIAL": 2,
+        "BSDF_PRINCIPLED": 1,
+        "BSDF_DIFFUSE": 1
+      }
+    },
+    {
+      "name": "skeleton",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "VERTEX_COLOR": 1
+      }
+    },
+    {
+      "name": "skeleton_clothes",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "skeleton_phone",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "spear-scissors",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "VALTORGB": 1,
+        "NEW_GEOMETRY": 1,
+        "BSDF_TOON": 1,
+        "MIX_SHADER": 1
+      }
+    },
+    {
+      "name": "spear-stick",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1
+      }
+    },
+    {
+      "name": "spear-wraps",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "VALTORGB": 1,
+        "NEW_GEOMETRY": 1,
+        "MIX": 1,
+        "UVMAP": 1,
+        "VECT_MATH": 7,
+        "MATH": 8,
+        "SEPXYZ": 2,
+        "CURVE_FLOAT": 1,
+        "TEX_NOISE": 2,
+        "COMBXYZ": 1
+      }
+    },
+    {
+      "name": "Spikes Hedgehog",
+      "nodes": {
+        "HAIR_INFO": 7,
+        "MIX": 8,
+        "ATTRIBUTE": 11,
+        "VECT_TRANSFORM": 1,
+        "SEPARATE_COLOR": 1,
+        "CURVE_FLOAT": 3,
+        "MAP_RANGE": 6,
+        "MATH": 23,
+        "TEX_NOISE": 4,
+        "NEW_GEOMETRY": 3,
+        "REROUTE": 11,
+        "MIX_SHADER": 2,
+        "BSDF_TRANSPARENT": 2,
+        "GROUP": 1,
+        "VECT_MATH": 3,
+        "VALTORGB": 2,
+        "FRAME": 2,
+        "LIGHT_PATH": 2,
+        "SEPXYZ": 3,
+        "OUTPUT_AOV": 2,
+        "TEX_IMAGE": 2,
+        "OUTPUT_MATERIAL": 1,
+        "UVMAP": 2,
+        "RGB": 1
+      }
+    },
+    {
+      "name": "tongue",
+      "nodes": {
+        "OUTPUT_MATERIAL": 2,
+        "GROUP": 1,
+        "VALUE": 1,
+        "RGB": 1,
+        "TEX_IMAGE": 1
+      }
+    },
+    {
+      "name": "trees",
+      "nodes": {
+        "BSDF_PRINCIPLED": 1,
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 3,
+        "RGB": 1,
+        "MIX": 1
+      }
+    },
+    {
+      "name": "window_glass",
+      "nodes": {
+        "OUTPUT_MATERIAL": 1,
+        "GROUP": 1,
+        "MIX_SHADER": 1,
+        "BSDF_TRANSPARENT": 1
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "brush_strokes-scumbling_canvas_01.tif",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "darmera_leaf_pattern",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "source": "TILED"
+    },
+    {
+      "name": "hedgehog-base_color",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "hedgehog-base_color.001",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "hedgehog-eyes",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "hedgehog-shading_id",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "oil_paint-fat_loaded.exr",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "oversized_knit-height.png",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "oversized_knit-normal.exr",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "paper_fine_albedo.png",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "paper_fine_albedo.png.001",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "paper_fine_albedo.png.002",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "raccoon-base_color",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "raccoon-eyes",
+      "size": [
+        1024,
+        1024
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "raccoon-normal",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "raccoon-normal.001",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "raccoon-shading_id",
+      "size": [
+        4096,
+        4096
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "satchel-normal",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "satchel-shading_id",
+      "size": [
+        2048,
+        2048
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "small_bricks.png",
+      "size": [
+        2048,
+        2084
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "streaks",
+      "size": [
+        512,
+        512
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "streaks.001",
+      "size": [
+        512,
+        512
+      ],
+      "packed": true,
+      "source": "FILE"
+    },
+    {
+      "name": "streaks.002",
+      "size": [
+        512,
+        512
+      ],
+      "packed": true,
+      "source": "FILE"
+    }
+  ],
+  "armatures": [
+    {
+      "name": "RIG-Camera",
+      "bones": 7
+    },
+    {
+      "name": "RIG-skeleton",
+      "bones": 167
+    }
+  ],
+  "actions": [
+    {
+      "name": "ANI-camera-010_0020-v001",
+      "frames": [
+        258.0,
+        396.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "ANI-canal-010_0020-v001",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "bridgeAction.001",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "bridgeAction.002",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "bridgeAction.006",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "bridgeAction.007",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Cube.001Action",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Cube.001Action.001",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Cylinder.001Action",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "Cylinder.002Action",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "fedora.002Action",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "GEO-building_corner_mainAction",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "GEO-canal_edgeAction",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "GEO-skeletons-pants1Action",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "GEO-skeletons-pants2Action",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "GEO-skeletons-shirt_rippedAction",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "GEO-skeletons-shirtAction",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "grassAction",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "grassAction.001",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    },
+    {
+      "name": "grassAction.002",
+      "frames": [
+        0.0,
+        0.0
+      ],
+      "users": 1
+    }
+  ],
+  "geometry_node_groups": [
+    ".brushstroke_tools.brushstrokes_fill.split_curves_at_points",
+    ".brushstroke_tools.curves_to_brushstrokes",
+    ".brushstroke_tools.duplicate_brush_strokes",
+    ".brushstroke_tools.surface_draw",
+    ".curve_UV",
+    ".curve_UV_factor_propagate",
+    ".half_spheres",
+    ".shape_range.001",
+    ".shape_range.002",
+    ".shape_range.005",
+    ".UV_sphere_corrected",
+    "Apply Each Geometry Cache.001",
+    "Apply Geo Cache - Deform Only.001",
+    "Attachment Info.001",
+    "Attachment Info.002",
+    "brush_stroke_spikes",
+    "Capture Rest Geometry.001",
+    "Clear Previous World Items.001",
+    "Clump Hair Curves.001",
+    "Collection Effector.001",
+    "Collider.001",
+    "Color to RYB",
+    "Convert Space Transform.001",
+    "Copy Solver Data.001",
+    "Create Guide Index Map.001",
+    "Curve Bending Compliance.001",
+    "Curve Info.003",
+    "Curve Info.004",
+    "Curve Info.005",
+    "Curve Info.008",
+    "Curve Info.010",
+    "Curve Root.003",
+    "Curve Root.004",
+    "Curve Root.005",
+    "Curve Root.008",
+    "Curve Root.010",
+    "Curve Root.011",
+    "Curve Root.012",
+    "Curve Segment.002",
+    "Curve Segment.003",
+    "Curve Segment.004",
+    "Curve Segment.007",
+    "Curve Segment.008",
+    "Curve Segment.009",
+    "Curve Stretching Compliance.001",
+    "Curve Tip.003",
+    "Curve Tip.004",
+    "Curve Tip.005",
+    "Curve Tip.008",
+    "Curve Tip.010",
+    "Curve to Tube",
+    "Custom Force.001",
+    "Custom/World/Object Space.001",
+    "Damping.001",
+    "Displace Geometry.001",
+    "Duplicate Hair Curves",
+    "Duplicate Hair Curves.001",
+    "Edge Length.002",
+    "Evaluate Custom Effectors.001",
+    "Evaluate Effector Attributes.001",
+    "Evaluate Forces.001",
+    "For Each Sim Geometry.001",
+    "For Each Typed Bundle.001",
+    "Frizz Hair Curves.003",
+    "Get Attachment Surface.003",
+    "Get Attachment Surface.005",
+    "Get Hair Surface Geometry.001",
+    "Get Rest Geometry.003",
+    "GN-barycentric_coordinates_from_point_in_triangle",
+    "GN-dust",
+    "GN-dust_displacement",
+    "GN-frustrum_culling",
+    "GN-geometry_input",
+    "GN-shadow_caster",
+    "GN-shadow_outline",
+    "GN-smooth_normal",
+    "GN-tiled_points",
+    "grass.001",
+    "Gravity.001",
+    "Hair Curves Noise.001",
+    "Hair Dynamics.002",
+    "Interpolate Hair Curves.001",
+    "Is Edge Boundary",
+    "Is Effector for Geometry.001",
+    "leaf_wind",
+    "leaves.001",
+    "lines",
+    "Menu Switch",
+    "Menu Switch.001",
+    "Mix Color RYB",
+    "moss.001",
+    "Normal Facetting",
+    "Object Effector.001",
+    "Pin Positions.001",
+    "Pin Rotation.001",
+    "Principal Components",
+    "Randomize Float.001",
+    "Remove Sim Attributes.001",
+    "Rename Sim Attributes.001",
+    "Rest Surface.003",
+    "Restore Curve Segment Length.001",
+    "Restore Curve Segment Length.002",
+    "Restore Curve Segment Length.005",
+    "Restore Curve Segment Length.006",
+    "RGB to Luminance",
+    "Rod Bend/Twist Constraint.001",
+    "Rod Stretch/Shear Constraint.001",
+    "Roll Hair Curves.001",
+    "RYB to Color",
+    "Sample Surface Deformation.004",
+    "Sample Surface Transform.003",
+    "Set Effector.001",
+    "Set Friction.001",
+    "Set Geo Updater - Deform Only.001",
+    "Set Geometry Tags.001",
+    "Set Hair Curve Profile.003",
+    "Set Mass.001",
+    "Set Previous World Items.001",
+    "set_outline_strength",
+    "Setup Structural Rest Data.002",
+    "Sim Attributes.001",
+    "Simplify Cached Collider Info.001",
+    "Smooth by Angle",
+    "Smooth by Angle.001",
+    "Smooth Hair Curves.001",
+    "Softness to Compliance.001",
+    "Store Bend Rotation.001",
+    "Store Edge Length.002",
+    "Store Segment Length.002",
+    "Store Segment Rotation.001",
+    "String to List.001",
+    "Thin Rod Moment of Inertia.001",
+    "vec_power",
+    "wind_on_curves",
+    "XPBD Simulation.001",
+    "XPBD Solver.001"
+  ],
+  "particle_settings": [],
+  "linked_libraries": [],
+  "external_files": [
+    {
+      "name": "5.3.settings.json",
+      "exists": false
+    },
+    {
+      "name": "guest.settings.json",
+      "exists": false
+    },
+    {
+      "name": "pr.settings.json",
+      "exists": false
+    },
+    {
+      "name": "010_canal.settings.json",
+      "exists": false
+    },
+    {
+      "name": "010_0010-lighting.blend",
+      "exists": false
+    }
+  ]
+}

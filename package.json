@@ -5,6 +5,11 @@
   "description": "天外天 · 动漫庭院与多人陪伴 MVP",
   "type": "module",
   "scripts": {
+    "lint": "node scripts/check-syntax.mjs",
+    "build": "node scripts/prepare-assets.mjs",
+    "assets:build": "node tools/blender/build-assets.mjs",
+    "assets:validate": "node tools/blender/validate-glb.mjs",
+    "benchmark": "node scripts/benchmark-scenes.mjs",
     "prepare": "node scripts/prepare-assets.mjs",
     "start": "node scripts/prepare-assets.mjs && node server.mjs",
     "dev": "node scripts/prepare-assets.mjs && node --watch server.mjs",
