@@ -20,24 +20,17 @@ const names = { cat: '猫咪', dog: '小狗', rabbit: '野兔', deer: '小鹿', 
 const noise = seed => { const n = Math.sin(seed * 127.1) * 43758.5453; return n - Math.floor(n); };
 const turnTo = (current, desired, blend) => current + Math.atan2(Math.sin(desired - current), Math.cos(desired - current)) * blend;
 
-import { paintedResident } from './painted-street.js';
 
-export function createEcosystem(sceneKey, art = null) {
+export function createEcosystem(sceneKey) {
   const root = new THREE.Group();
   const roster = residents[sceneKey];
   const avatarGeometry = createChibiGeometry();
   const people = roster.map((resident, index) => {
     const model = createChibiCharacter({ outfit: ['#52877d','#a86351','#858dab'][index % 3], hair: '#493944', style: index % 2 ? 'long' : 'short' }, avatarGeometry);
-    const front = resident.art || (index % 2 ? 'rust-front' : 'jade-front');
-    const painting = art && paintedResident(art, front, front.replace('-front','-back'));
-    if (painting) {
-      for (const part of model.children) part.visible = false;
-      model.add(painting.body);
-    }
     if (resident.seat) model.scale.setScalar(1.4);
     model.userData.resident = resident;
     root.add(model);
-    return { resident, model, painting, next: {}, initial: true, greetAt: -Infinity, phase: index * 1.71 };
+    return { resident, model, next: {}, initial: true, greetAt: -Infinity, phase: index * 1.71 };
   });
   const entities = habitat[sceneKey].flatMap(([type, count, cx, cz, radius]) => Array.from({ length: count }, (_, i) => {
     const ground = sceneKey === 'world' ? nearestWalkable({ x: cx, z: cz }) : { x: cx, z: cz };
@@ -47,14 +40,6 @@ export function createEcosystem(sceneKey, art = null) {
     return { type, index: i, cx, cz, radius, seed: i * 1.71 + cx * 2.41 + cz,
       x: start.x, y, z: start.z, target: start, home: start, next: 0, yaw: 0, scale: 0, state: 'idle' };
   }));
-  for (const e of entities) {
-    if (!art?.[e.type]) continue;
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:art[e.type], alphaTest:.28,transparent:false}));
-    sprite.center.set(.5,0);
-    sprite.visible = false;
-    e.sprite = sprite;
-    root.add(sprite);
-  }
   const cube = new THREE.BoxGeometry();
   const colors = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true });
   const batch = new THREE.InstancedMesh(cube, colors, Math.max(1, entities.length * 7));
@@ -164,8 +149,7 @@ export function createEcosystem(sceneKey, art = null) {
       const facing = waving && !next.seated && !next.walking ? yawToPlayer : next.yaw;
       model.rotation.y = person.initial ? facing : turnTo(model.rotation.y, facing, Math.min(1, elapsed * 8));
       person.initial = false;
-      if (person.painting) person.painting.pose(facing, camera, next.walking, t, night);
-      else poseCharacter(model, waving ? 'wave' : 'idle', next.walking, waving ? t - person.greetAt : t, next.seated);
+      poseCharacter(model, waving ? 'wave' : 'idle', next.walking, waving ? t - person.greetAt : t, next.seated);
       model.position.y += floor(next.x, next.z) - (next.seated ? .11 : 0);
       const turn = yawToPlayer - model.rotation.y;
       const look = interactive ? THREE.MathUtils.clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -.9, .9) : Math.sin(t * .73 + person.phase) * .14;
@@ -181,7 +165,6 @@ export function createEcosystem(sceneKey, art = null) {
       }
     }
     for (const entity of entities) {
-      if (entity.sprite) entity.sprite.visible = false;
       // Distant habitat populations wake when the camera approaches; no per-frame work off-screen.
       if ((entity.cx - camera.position.x) ** 2 + (entity.cz - camera.position.z) ** 2 > (96 + entity.radius) ** 2) continue;
       const [group, base, accent] = species[entity.type];
@@ -253,16 +236,6 @@ export function createEcosystem(sceneKey, art = null) {
           ripples.setMatrixAt(rippleCount++, animated.matrix);
         }
       } else {
-        if (entity.sprite) {
-          const body = entity.sprite, map = body.material.map;
-          const size = (entity.type === 'dog' ? 1.15 : .83) * entity.scale;
-          body.visible = true;
-          body.position.set(entity.x,entity.y,entity.z);
-          body.scale.set(size*map.image.width/map.image.height,size,1);
-          body.material.color.set(night ? '#a8afbf' : '#ffffff');
-          if (near < 4) nearby.push({entity,type:'animal',name:names[entity.type],x:entity.x,y:entity.y+.5,z:entity.z});
-          continue;
-        }
         const large = entity.type === 'deer' ? 1.45 : entity.type === 'dog' ? 1 : .69;
         const resting = entity.state === 'sleep', headY = (resting ? .31 : .73) * large;
         part(entity, base, 0, (resting ? .24 : .47) * large, 0, .65 * large, .48 * large, .93 * large);

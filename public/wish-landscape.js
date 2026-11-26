@@ -1,9 +1,8 @@
-import { venueIllustration } from './painted-street.js';
 import * as THREE from './vendor/three.module.js';
 import { WISH_GROVE } from './wish-grove.js';
 import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
 
-export function buildWishLandscape(art, initialSeason) {
+export function buildWishLandscape(initialSeason) {
   const root = new THREE.Group();
   const cube = new THREE.BoxGeometry();
   const blockMaterial = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true });
@@ -12,14 +11,17 @@ export function buildWishLandscape(art, initialSeason) {
   const pieces = [], blossoms = [];
   const block = (tint, x, y, z, w, h, d) => pieces.push({ tint, x, y, z, w, h, d });
   const { tree } = WISH_GROVE;
-  const pinks = ['#d36e98', '#eb95b2', '#f5afc6', '#ffc9d5', '#f7dbe2'];
+  const canopyColors = {
+    spring: ['#d36e98', '#eb95b2', '#f5afc6', '#ffc9d5', '#f7dbe2'],
+    summer: ['#557049', '#627e50', '#758d55', '#8c9c5e', '#adb375'],
+    autumn: ['#956039', '#ac7542', '#c08b48', '#cda159', '#d8b16a'],
+  };
   const tags = ['#ad3448', '#e25a69', '#ca5f83', '#f6bd64', '#fff0d0'];
   const fraction = value => value - Math.floor(value);
   const timber = new THREE.MeshLambertMaterial({ color: '#77505a' });
   const wood = new THREE.CylinderGeometry(1, 1, 1, 7);
   const up = new THREE.Vector3(0, 1, 0);
   function branch(from, to, width) {
-    if (art) return;
     const direction = new THREE.Vector3().subVectors(to, from);
     const bough = new THREE.Mesh(wood, timber);
     bough.position.copy(from).lerp(to, .5);
@@ -68,25 +70,36 @@ export function buildWishLandscape(art, initialSeason) {
       const u = fraction(j * .618 + i * .13) - .5;
       const v = fraction(j * .754 + i * .26) - .5;
       const size = 1.85 + (j % 5) * .32;
-      blossoms.push({ tint: pinks[(i + j) % pinks.length], x: tip.x + u * 4.4,
+      blossoms.push({ shade: i + j, x: tip.x + u * 4.4,
         y: tip.y + 1.75 + Math.cos(j * 2.7) * 1.28,
         z: tip.z + v * 4.1, w: size, h: 1.12 + (j % 4) * .32, d: size * .95 });
     }
   }
   for (let i = 0; i < 27; i++) {
     const angle = i * 2.4, radius = (i % 6) * .62;
-    blossoms.push({ tint: pinks[i % pinks.length], x: Math.cos(angle) * radius, y: 12.4 + Math.cos(i) * 1.7,
+    blossoms.push({ shade: i, x: Math.cos(angle) * radius, y: 12.4 + Math.cos(i) * 1.7,
       z: tree.z + Math.sin(angle) * radius, w: 2.35, h: 1.65, d: 2.23 });
   }
-  for (const [shape, items] of [[cube, pieces], [createCanopyGeometry(), blossoms]]) {
-    if (art && items === blossoms) { shape.dispose(); continue; }
-    const mesh = new THREE.InstancedMesh(shape, blockMaterial, items.length);
-    items.forEach(({ tint, x, y, z, w, h, d }, index) => {
-      mesh.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
-      mesh.setColorAt(index, color.set(tint));
-    });
-    root.add(mesh);
+  const scenery = new THREE.InstancedMesh(cube, blockMaterial, pieces.length);
+  pieces.forEach(({ tint, x, y, z, w, h, d }, index) => {
+    scenery.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
+    scenery.setColorAt(index, color.set(tint));
+  });
+  const canopy = new THREE.InstancedMesh(createCanopyGeometry(), blockMaterial, blossoms.length);
+  canopy.name = 'wish-canopy';
+  blossoms.forEach(({ x, y, z, w, h, d }, index) => {
+    canopy.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
+  });
+  root.add(scenery, canopy);
+
+  function setSeason(season) {
+    const palette = canopyColors[season.id];
+    canopy.visible = Boolean(palette);
+    if (!palette) return;
+    blossoms.forEach(({ shade }, index) => canopy.setColorAt(index, color.set(palette[shade % palette.length])));
+    canopy.instanceColor.needsUpdate = true;
   }
+  setSeason(initialSeason ?? { id: 'spring' });
 
   let ornaments, distantTags, capacity = 0, previousCount = 0, distant = false;
   const anchor = new THREE.Vector3();
@@ -145,16 +158,6 @@ export function buildWishLandscape(art, initialSeason) {
     }
     previousCount = count;
   }
-  const crown = art && venueIllustration(root,art.spring,tree.x,0,tree.z,18,17);
-  if (art) {
-    wood.dispose(); timber.dispose();
-    venueIllustration(root,art['pine-rockery'],-13,0,-13,11,5.4);
-    venueIllustration(root,art['pine-rockery'],12,0,-18,9,4.5);
-  }
-  function setSeason(season) {
-    if (crown) crown.material.map = art[season.id === 'autumn' ? 'ginkgo' : season.id];
-  }
-  if (initialSeason) setSeason(initialSeason);
   const treeCenter = new THREE.Vector3(tree.x ?? 0, 10, tree.z);
   function updateDetail(camera, quality) {
     const switchDistance = quality === 'low' ? 23 : quality === 'medium' ? 33 : 48;

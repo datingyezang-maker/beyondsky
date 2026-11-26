@@ -14,13 +14,13 @@ function surface(points, uv, indices, material, name) {
   return mesh;
 }
 
-export function buildGround(grass, path, stone, painted = false) {
+export function buildGround(grass, path, stone) {
   const ground = [];
   for (let sector = 0; sector < 4; sector++) for (const trail of [false, true]) {
     const points = [], uv = [], indices = [], normals = [];
     for (let x = -WORLD.islandWidth; x < WORLD.islandWidth; x += 2) for (let z = -WORLD.islandDepth; z < WORLD.islandDepth; z += 2) {
       if (2 * Number(x >= 0) + Number(z >= 0) !== sector) continue;
-      if (!islandContains(x + 1, z + 1) || (isTrail(x + 1, z + 1) || (painted && ((x+30)/14)**2 + ((z+20)/11)**2 < 1)) !== trail) continue;
+      if (!islandContains(x + 1, z + 1) || isTrail(x + 1, z + 1) !== trail) continue;
       const first = points.length / 3;
       for (const [dx, dz] of [[0, 0], [2, 0], [0, 2], [2, 2]]) {
         const px = x + dx, pz = z + dz;
@@ -30,8 +30,7 @@ export function buildGround(grass, path, stone, painted = false) {
         const nz = terrainHeight(px, pz - .5) - terrainHeight(px, pz + .5);
         const length = Math.hypot(nx, 1, nz);
         normals.push(nx / length, 1 / length, nz / length);
-        if (painted) uv.push((x + dx) / 7, (z + dz) / 7);
-        else uv.push(dx / 2, dz / 2);
+        uv.push(dx / 2, dz / 2);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }

@@ -30,7 +30,7 @@ const monitor=q.has('profile') ? {
   }
 } : undefined;
 const view=q.get('view');
-const world=await initWorld({container:document.querySelector('main'),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove',calmTrial:view==='calm-trial',usePaintedStreet:!q.has('baseline'),initialQuality:'high'});
+const world=await initWorld({container:document.querySelector('main'),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove',calmTrial:view==='calm-trial',initialQuality:'high'});
 if(q.has('street')) world.sync([{id:'preview-player',...toNetwork(-28,-13),action:'idle',avatar:{style:'short',outfit:'#527a85'}}],'preview-player');
 if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
 else if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6,-3,.86);}
@@ -113,7 +113,7 @@ try {
   const venues=process.argv.includes('--venues');
   const views=venues?['listen','library','home','letter','calm','mood','release','wish','break','wish-grove','calm-trial','break-hall']:[''];
   for(const view of live ? [] : views) for(const season of matrix ? ['spring','summer','autumn','winter'] : ['autumn']) for(const hour of matrix ? ['06','09','12','15','18','21','02'] : venues ? ['15'] : ['14','21']) {
-    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'')+(process.argv.includes('--baseline')?'&baseline=1':'');
+    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'');
     await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+query});
     let ready=false;
     for(let i=0;i<(process.argv.includes('--soak')?1200:200) && !ready;i++){await delay(300);ready=(await call('Runtime.evaluate',{expression:'window.ready===true && location.search==='+JSON.stringify(query)})).result.value;}

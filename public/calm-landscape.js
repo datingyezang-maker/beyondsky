@@ -1,4 +1,3 @@
-import { venueIllustration } from './painted-street.js';
 import * as THREE from './vendor/three.module.js';
 import { buildLanternPools } from './lantern-light.js';
 import { CALM_SEATS } from './calm-trial.js';
@@ -6,7 +5,7 @@ import { pixelTexture } from './pixel-texture.js';
 import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
 
 // The visit is a single, self-contained scene with a shared path and two seats.
-export function buildCalmLandscape(initialSeason,art) {
+export function buildCalmLandscape(initialSeason) {
   const root = new THREE.Group();
   const batches = new Map();
   const surface = new THREE.PlaneGeometry().rotateX(-Math.PI / 2);
@@ -50,10 +49,6 @@ export function buildCalmLandscape(initialSeason,art) {
   }
   for (let i = 0; i < 11; i++) {
     const x = (i % 2 ? -1 : 1) * (7.7 + i % 3 * .6), z = 11 - i * 4;
-    if (art) {
-      venueIllustration(root,art.bamboo,x,0,z,4+i%3,5.7+i%4);
-      continue;
-    }
     part('wood', x, 1.55, z, .5, 3.2, .5);
     part('leaf', x - .54, 3.65, z, 2.65, 1.56, 2.7);
     part('leaf', x + .63, 4.23, z + .32, 2.23, 1.49, 2.0);
@@ -75,15 +70,8 @@ export function buildCalmLandscape(initialSeason,art) {
     materials.set(kind, material);
   }
   function setSeason(season) {
-    if (art) {
-      const ground = art['ground-'+season.id];
-      ground.repeat.set(3,7);
-      materials.get('ground').map = ground;
-      materials.get('stone').map = art.flagstones;
-    } else {
-      materials.get('ground').color.set(season.grass[0]);
-      materials.get('leaf').color.set(season.blossom[0]);
-    }
+    materials.get('ground').color.set(season.grass[0]);
+    materials.get('leaf').color.set(season.blossom[0]);
     for (const kind of ['roof', 'eaves']) {
       const roof = materials.get(kind);
       roof.map?.dispose();

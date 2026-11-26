@@ -82,3 +82,19 @@ test('the single public grove shares wishes and preserves them across server res
     await rm(dataDir, { recursive: true, force: true });
   }
 });
+
+test('the wish tree changes season on the same 3D canopy and keeps the ornaments', () => {
+  const grove = buildWishLandscape({ id: 'spring' });
+  const canopy = grove.root.getObjectByName('wish-canopy');
+  const initialColors = canopy.instanceColor.array.slice();
+  grove.setWishCount(3);
+  grove.setSeason({ id: 'summer' });
+  assert.notDeepEqual(canopy.instanceColor.array, initialColors);
+  assert.equal(canopy.visible, true);
+  grove.setSeason({ id: 'winter' });
+  assert.equal(canopy.visible, false);
+  assert.equal(grove.root.getObjectByName('wish-ornaments').count, 9);
+  grove.setSeason({ id: 'spring' });
+  assert.deepEqual(canopy.instanceColor.array, initialColors);
+  assert.equal(canopy.visible, true);
+});

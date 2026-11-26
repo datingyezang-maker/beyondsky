@@ -47,7 +47,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
   const interior = calmTrial || breakHall || wishGrove;
   let currentSeason = initialSeason || seasonAt(initialTime), followPlayer = true;
   let worldTimeOffset = initialTime - Date.now();
-  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(null, currentSeason)
+  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(currentSeason)
     : breakHall ? (await venueModules.break()).buildBreakLandscape()
       : calmTrial ? (await venueModules.calm()).buildCalmLandscape(currentSeason)
         : (await venueModules.world()).buildLargeLandscape(currentSeason);
