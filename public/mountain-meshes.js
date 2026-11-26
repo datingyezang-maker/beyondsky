@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import { createRiverReflection } from './river-reflection.js';
 import { WORLD, terrainHeight } from './world-layout.js';
 import { BRIDGES, bridgeHeight, islandContains, RIVER_Y, riverHalfWidth, riverX, trailDistance } from './mountain-terrain.js';
 
@@ -276,7 +277,6 @@ export function buildFlowingWater() {
         #include <opaque_fragment>
       `);
   };
-  material.onBeforeCompile = animateSurface;
   const points = [], uv = [], indices = [];
   for (let row = 0; row <= 46; row++) {
     const z = -46 + row * 2;
@@ -312,9 +312,29 @@ export function buildFlowingWater() {
       `);
   };
   const fall = waterfallRibbon(fallMaterial);
+  const mirror = createRiverReflection(river, fall);
+  material.onBeforeCompile = shader => {
+    animateSurface(shader);
+    Object.assign(shader.uniforms, mirror.uniforms);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nuniform mat4 riverProjection; varying vec4 mirrorUv;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nmirrorUv = riverProjection * modelMatrix * vec4(transformed, 1.0);');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', '#include <common>\nuniform sampler2D riverMirror; uniform float mirrorStrength; varying vec4 mirrorUv;')
+      .replace('#include <opaque_fragment>', `
+        if (mirrorStrength > 0.0) {
+          vec2 reflectedUv = mirrorUv.xy / mirrorUv.w * .5 + .5;
+          reflectedUv += vec2(wave * .0025, sin(crossCurrent * 7.0 - flowTime * 1.1) * .002);
+          float edge = min(min(reflectedUv.x, reflectedUv.y), min(1.0 - reflectedUv.x, 1.0 - reflectedUv.y));
+          vec3 reflected = texture2D(riverMirror, reflectedUv).rgb;
+          outgoingLight = mix(outgoingLight, reflected, .40 * smoothstep(0.0, .04, edge));
+        }
+        #include <opaque_fragment>`);
+  };
   return {
     objects: [river, fall],
     rock: waterfallRock(),
+    renderReflection: mirror.render,
     reflect(surfaceMaterial) { surfaceMaterial.onBeforeCompile = animateSurface; },
     setSeason(season) { material.color.set(season.water); },
     update(t, color, quality) {

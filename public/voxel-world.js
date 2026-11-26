@@ -716,6 +716,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     if (measuring) gpuTimer?.begin(now);
     const renderStarted = measuring ? performance.now() : 0;
     try {
+      landscape.renderReflection?.(renderer, scene, camera, now, waterEnabled && !compact && detail() === 'high');
       if (!ink || !diagnostic('post') || !ink.render(scene, camera)) renderer.render(scene, camera);
     } finally {
       if (measuring) {

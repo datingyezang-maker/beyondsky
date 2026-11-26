@@ -5,7 +5,7 @@ import * as THREE from '../public/vendor/three.module.js';
 import { createEcosystem } from '../public/ecosystem.js';
 import { residents, residentStateAt } from '../public/ecology-config.js';
 import { terrainHeight, mainGroundHeight, LANDMARKS, STREET_PROPS, WORLD } from '../public/world-layout.js';
-import { BRIDGES, BRIDGE_RAIL_OFFSET, bridgeHeight, isTrail, riverX } from '../public/mountain-terrain.js';
+import { BRIDGES, BRIDGE_RAIL_OFFSET, RIVER_Y, bridgeHeight, isTrail, riverX } from '../public/mountain-terrain.js';
 import { canMoveStraight, findPath, nearestWalkable, toNetwork, walkable } from '../public/navigation.js';
 import { seasonAt, seasonById } from '../public/seasons.js';
 import { buildLargeLandscape } from '../public/large-landscape.js';
@@ -66,6 +66,47 @@ test('terrain, pickable surfaces and navigation agree at the lake and stone brid
   assert.deepEqual(path.at(-1), goal);
   assert.ok(path.every((point, index) => canMoveStraight(path[index - 1] ?? origin, point)));
   for (const { entrance } of LANDMARKS) assert.ok(walkable(entrance.x, entrance.z));
+});
+
+test('the river reflection mirrors the orthographic camera and restores renderer state', () => {
+  const world = buildLargeLandscape();
+  const river = world.root.getObjectByName('mountain-river');
+  const waterfall = world.root.getObjectByName('mountain-waterfall');
+  const scene = new THREE.Scene();
+  scene.add(world.root);
+  scene.updateMatrixWorld(true);
+  const source = new THREE.OrthographicCamera(-20, 20, 15, -15, .1, 180);
+  source.position.set(0, 18, 15);
+  source.lookAt(riverX(-16), 0, -16);
+  source.updateMatrixWorld();
+  const clippingPlanes = [];
+  let captures = 0, currentTarget = null, disposed = false;
+  const renderer = {
+    shadowMap: { needsUpdate: true }, clippingPlanes,
+    getRenderTarget: () => currentTarget,
+    setRenderTarget: target => { currentTarget = target; },
+    render(input, mirror) {
+      captures++;
+      assert.equal(input, scene);
+      assert.equal(mirror.position.y, 2 * RIVER_Y - source.position.y);
+      assert.equal(river.visible, false);
+      assert.equal(waterfall.visible, false);
+      assert.ok(this.clippingPlanes[0].distanceToPoint(new THREE.Vector3(0, RIVER_Y - 1, 0)) < 0);
+      assert.equal(this.shadowMap.needsUpdate, false);
+      currentTarget.addEventListener('dispose', () => { disposed = true; });
+    },
+  };
+  world.renderReflection(renderer, scene, source, 0, true);
+  world.renderReflection(renderer, scene, source, 40, true);
+  world.renderReflection(renderer, scene, source, 200, false);
+  assert.equal(captures, 1);
+  assert.equal(currentTarget, null);
+  assert.equal(renderer.clippingPlanes, clippingPlanes);
+  assert.equal(renderer.shadowMap.needsUpdate, true);
+  assert.equal(river.visible, true);
+  assert.equal(waterfall.visible, true);
+  river.material.dispose();
+  assert.equal(disposed, true);
 });
 
 test('market models occupy the existing street obstacles and change tree detail', () => {

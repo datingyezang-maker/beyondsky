@@ -309,7 +309,7 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   }
   updateSeasonDetails(initialSeason);
   water.push(...flow.objects);
-  return{root,ground,updateWater: flow.update,updateHorizon: sky => { ridgeHaze.value.copy(sky); },updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateDetail(camera, quality) {
+  return{root,ground,updateWater: flow.update,renderReflection: flow.renderReflection,updateHorizon: sky => { ridgeHaze.value.copy(sky); },updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateDetail(camera, quality) {
     for (const tree of streetTrees) tree.updateDetail(camera, quality);
   },updateChunks,activeChunks: () => visibleRidgeChunks};
 }
