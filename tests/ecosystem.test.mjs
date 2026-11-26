@@ -59,6 +59,36 @@ test('all scenes have running ecology and shared resident timelines', () => {
     }
     if (scene !== 'break') assert.ok(visible > 0);
   }
+  const reader = residents.world.find(resident => resident.id === 'reader');
+  const midnight = Date.parse('2026-11-26T00:45:00+08:00');
+  const morning = Date.parse('2026-11-26T09:45:00+08:00');
+  assert.equal(residentStateAt('world', reader, midnight, seasonAt(midnight)).state, '睡觉');
+  const work = residentStateAt('world', reader, morning, { rain: true });
+  assert.equal(work.state, '休息避雨');
+  assert.ok(Math.hypot(work.x - reader.work.x, work.z - reader.work.z) < 2);
+});
+
+test('break hall host stays seated while turning toward a greeting and waving', () => {
+  const ecosystem = createEcosystem('break');
+  const model = ecosystem.root.children.find(child => child.userData.resident?.id === 'hall-host');
+  const { seat } = model.userData.resident;
+  const camera = new THREE.PerspectiveCamera(55, 1.5, .1, 100);
+  camera.position.set(12, 10, 15);
+  camera.lookAt(seat.x, 1, seat.z);
+  camera.updateMatrixWorld(true);
+  const player = { x: 0, z: seat.z };
+  const now = Date.parse('2026-11-26T04:00:00Z');
+  ecosystem.update(0, .04, now, seasonAt(now), camera, player, 'high', true, true);
+  const direction = new THREE.Vector3(seat.x, model.position.y + 1.5, seat.z).sub(camera.position).normalize();
+  const picked = ecosystem.pick(new THREE.Ray(camera.position, direction));
+  assert.equal(picked.id, 'hall-host');
+  ecosystem.interact(picked, 0, 'greet');
+  ecosystem.update(.05, .05, now + 50, seasonAt(now + 50), camera, player, 'high', true, true);
+  assert.equal(model.position.x, seat.x);
+  assert.equal(model.position.z, seat.z);
+  assert.equal(model.userData.legs[0].rotation.x, -Math.PI / 2);
+  assert.ok(model.userData.arms[1].rotation.x < -.5);
+  assert.notEqual(model.userData.head.rotation.y, 0);
 });
 
 test('a pond feed is validated at the shore and delivered to other players', async () => {

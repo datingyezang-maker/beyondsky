@@ -1,4 +1,4 @@
-import { BREAK_SEATS } from '../public/break-hall.js';
+import { BREAK_HOST_SEAT, BREAK_SEATS } from '../public/break-hall.js';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
@@ -143,6 +143,17 @@ test('break hall has an isolated map with shared seats that free on standing', a
     await wait(75);
     assert.equal((await post('/api/action', { type: 'emote', action: 'idle' }, a.token)).status, 200);
     assert.equal((await post('/api/action', seat, b.token)).status, 200);
+    await wait(75);
+    assert.equal((await post('/api/action', { type: 'seat', seatId: BREAK_HOST_SEAT.id }, a.token)).status, 409);
+    await wait(75);
+    assert.equal((await post('/api/action', { type: 'move', ...toNetwork(0, BREAK_HOST_SEAT.z) }, a.token)).status, 200);
+    await wait(75);
+    const hello = await post('/api/action', { type: 'resident', id: 'hall-host' }, a.token);
+    assert.equal(hello.status, 200);
+    const greeting = await hello.json();
+    assert.equal(greeting.name, '冬梨');
+    assert.equal(greeting.state, '坐着听歌');
+    assert.match(greeting.line, /你好/);
     for (const player of [a, b, snapshot, outside]) await post('/api/leave', {}, player.token);
   } finally {
     server.closeAllConnections();

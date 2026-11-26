@@ -1,12 +1,13 @@
 import { LANDMARKS, terrainHeight } from './world-layout.js';
 
-export function addLandmarkDetails(put) {
+export function addLandmarkDetails(put, paintedTeahouse = false) {
   const places = Object.fromEntries(LANDMARKS.map(place => [place.type, place]));
   const local = (type, material, dx, y, dz, width, height, depth) => {
     const { x, z } = places[type];
     put(material, x + dx, y, z + dz, width, height, depth);
   };
   for (const { kind, type, x, z } of LANDMARKS) {
+    if (paintedTeahouse && ['house','library','post','home'].includes(kind)) continue;
     if (['house', 'library', 'post', 'home', 'pavilion'].includes(kind)) {
       for (const side of [-1, 1]) {
         for (let step = 0; step < 3; step++) {

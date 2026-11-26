@@ -1,8 +1,9 @@
+import { venueIllustration } from './painted-street.js';
 import * as THREE from './vendor/three.module.js';
 import { WISH_GROVE } from './wish-grove.js';
 import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
 
-export function buildWishLandscape() {
+export function buildWishLandscape(art, initialSeason) {
   const root = new THREE.Group();
   const cube = new THREE.BoxGeometry();
   const blockMaterial = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true });
@@ -18,6 +19,7 @@ export function buildWishLandscape() {
   const wood = new THREE.CylinderGeometry(1, 1, 1, 7);
   const up = new THREE.Vector3(0, 1, 0);
   function branch(from, to, width) {
+    if (art) return;
     const direction = new THREE.Vector3().subVectors(to, from);
     const bough = new THREE.Mesh(wood, timber);
     bough.position.copy(from).lerp(to, .5);
@@ -77,6 +79,7 @@ export function buildWishLandscape() {
       z: tree.z + Math.sin(angle) * radius, w: 2.35, h: 1.65, d: 2.23 });
   }
   for (const [shape, items] of [[cube, pieces], [createCanopyGeometry(), blossoms]]) {
+    if (art && items === blossoms) { shape.dispose(); continue; }
     const mesh = new THREE.InstancedMesh(shape, blockMaterial, items.length);
     items.forEach(({ tint, x, y, z, w, h, d }, index) => {
       mesh.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
@@ -142,6 +145,16 @@ export function buildWishLandscape() {
     }
     previousCount = count;
   }
+  const crown = art && venueIllustration(root,art.spring,tree.x,0,tree.z,18,17);
+  if (art) {
+    wood.dispose(); timber.dispose();
+    venueIllustration(root,art['pine-rockery'],-13,0,-13,11,5.4);
+    venueIllustration(root,art['pine-rockery'],12,0,-18,9,4.5);
+  }
+  function setSeason(season) {
+    if (crown) crown.material.map = art[season.id === 'autumn' ? 'ginkgo' : season.id];
+  }
+  if (initialSeason) setSeason(initialSeason);
   const treeCenter = new THREE.Vector3(tree.x ?? 0, 10, tree.z);
   function updateDetail(camera, quality) {
     const switchDistance = quality === 'low' ? 23 : quality === 'medium' ? 33 : 48;
@@ -152,7 +165,7 @@ export function buildWishLandscape() {
     distantTags.visible = distant;
   }
   return {
-    root, setWishCount, updateDetail, setSeason() {}, occluders: [], clouds: [], water: [],
+    root, setWishCount, updateDetail, setSeason, occluders: [], clouds: [], water: [],
     landmarks: [
       { type: 'wish-tree', name: '许愿树', x: 0, y: 7.5, z: -1 },
       { type: 'wish-exit', name: '返回主世界', x: 0, y: 4.55, z: 12 }

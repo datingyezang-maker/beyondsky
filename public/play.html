@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#dce8ce"><meta name="description" content="天外天，一处可以独处，也可以相遇的像素 3D 庭院。">
+  <meta name="theme-color" content="#dce8ce"><meta name="description" content="天外天，一处可以独处，也可以相遇的国风庭院。">
   <title>天外天 · 山间世界</title>
   <link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css">
   <link rel="stylesheet" href="/voxel.css">
@@ -24,6 +24,7 @@
   <link rel="modulepreload" href="/vendor/addons/geometries/RoundedBoxGeometry.js">
 </head>
 <body class="ui-world">
+  <button type="button" id="leave-immersive" hidden>显示界面</button>
   <header class="game-hud">
     <a class="game-brand" href="/"><img src="/assets/mark.svg" alt=""><strong>天外天</strong></a>
     <nav class="game-nav" aria-label="游戏导航">
@@ -39,7 +40,7 @@
             <button id="messages-toggle" class="inbox-command" type="button">消息</button><button id="social-toggle" type="button" aria-controls="social-panel" aria-expanded="false">同游与聊天</button><button id="sound-toggle" type="button">环境音 · 关闭</button>
           </div>
           <div class="game-menu-group">
-            <button id="portrait-button" disabled>人物近景</button><button id="quality-button" disabled>画质 · 精致</button>
+            <button id="immersive-view" type="button">沉浸模式</button><button id="portrait-button" disabled>人物近景</button><button id="quality-button" disabled>画质 · 高清</button>
             <button id="locate-player" disabled>回到角色</button><button id="depth-preview" type="button" disabled>透视演示</button><button id="overview-world" disabled>全景</button><button id="enable-3d" type="button" hidden>重试 3D</button>
           </div>
           <div class="game-menu-group"><a href="/">返回大厅</a></div>
@@ -182,7 +183,9 @@
       <summary>生态调试</summary>
       <label>密度 <input id="ecology-density" type="range" min=".1" max="1" step=".1" value="1"></label>
       <label>天气 <select id="ecology-weather"><option value="">随世界</option><option value="clear">晴</option><option value="rain">雨</option><option value="snow">雪</option></select></label>
-      <label>时段 <select id="ecology-period"><option value="">随世界</option><option value="morning">晨</option><option value="noon">昼</option><option value="evening">夜</option></select></label>
+      <label>季节 <select id="ecology-season"><option value="">随世界</option><option value="spring">春</option><option value="summer">夏</option><option value="autumn">秋</option><option value="winter">冬</option></select></label>
+      <label>北京时间 <select id="ecology-hour"><option value="">随世界</option><option value="0">00:00</option><option value="1">01:00</option><option value="2">02:00</option><option value="3">03:00</option><option value="4">04:00</option><option value="5">05:00</option><option value="6">06:00</option><option value="7">07:00</option><option value="8">08:00</option><option value="9">09:00</option><option value="10">10:00</option><option value="11">11:00</option><option value="12">12:00</option><option value="13">13:00</option><option value="14">14:00</option><option value="15">15:00</option><option value="16">16:00</option><option value="17">17:00</option><option value="18">18:00</option><option value="19">19:00</option><option value="20">20:00</option><option value="21">21:00</option><option value="22">22:00</option><option value="23">23:00</option></select></label>
+      <button type="button" id="preview-teahouse">查看忘忧阁街区</button>
       <label><input id="ecology-ranges" type="checkbox">路线和活动区</label>
       <div id="ecology-types"></div>
       <p id="ecology-states"></p>

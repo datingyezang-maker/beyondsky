@@ -1,0 +1,16 @@
+{
+  "samples": 40,
+  "firstFrameMs": 1010.1000000014901,
+  "averageFps": 30.000750018750466,
+  "p95FrameMs": 33.40000000000009,
+  "meanCpuMs": 1.6425000007264317,
+  "lastFrame": {
+    "dt": 33.30000000000018,
+    "cpu": 1.300000000745058,
+    "calls": 47,
+    "triangles": 54494,
+    "models": 65,
+    "textures": 19,
+    "gpu": 2.644843
+  }
+}

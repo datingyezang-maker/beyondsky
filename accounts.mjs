@@ -72,7 +72,7 @@ export function accountStore(directory, repository = null) {
       if (data.avatar) character.avatar = appearance(data.avatar); user.activeCharacterId = character.id; await save(user); return { user: publicUser(user), character };
     }
     if (req.method === 'POST' && url.pathname === '/api/settings') {
-      user.displayName = String(data.displayName || user.username).trim().slice(0, 24); user.settings = { sound: data.sound === true, quality: ['low', 'medium', 'high', 'auto'].includes(data.quality) ? data.quality : 'high', bio: String(data.bio || '').slice(0, 200) }; await save(user); return { user: publicUser(user) };
+      user.displayName = String(data.displayName || user.username).trim().slice(0, 24); user.settings = { sound: data.sound === true, quality: ['low', 'medium', 'high', 'ultra', 'auto'].includes(data.quality) ? data.quality : 'high', bio: String(data.bio || '').slice(0, 200) }; await save(user); return { user: publicUser(user) };
     }
     if (req.method === 'POST' && url.pathname === '/api/password') {
       throttle(req); const old = await scrypt(String(data.currentPassword || '').slice(0, 128), user.salt, 64); if (!timingSafeEqual(Buffer.from(user.hash, 'hex'), old)) err('当前密码不正确', 401);

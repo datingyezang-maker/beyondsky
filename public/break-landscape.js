@@ -1,9 +1,10 @@
+import { venueIllustration } from './painted-street.js';
 import * as THREE from './vendor/three.module.js';
 import { RoundedBoxGeometry } from './vendor/addons/geometries/RoundedBoxGeometry.js';
 import { BREAK_FLOOR, BREAK_SEATS } from './break-hall.js';
 import { createChibiCharacter } from './chibi-character.js';
 
-export function buildBreakLandscape() {
+export function buildBreakLandscape(art) {
   const root = new THREE.Group();
   const box = new THREE.BoxGeometry();
   const materials = new Map();
@@ -39,6 +40,10 @@ export function buildBreakLandscape() {
     tiles.setColorAt(i, tint.setHex((row + column) % 2 ? 0xffe8bc : 0x9b7f92));
   }
   root.add(tiles);
+  if (art) {
+    marble.map = art.flagstones;
+    for (const x of [-12.8,12.8]) venueIllustration(root,art['lantern-frame'],x,1,-16,4.2,5.2);
+  }
   for (const x of [-15.8, 15.8]) part('#775363', x, .12, 4, .8, .24, 43);
   for (const x of [-1.76, 1.76]) part('#e5b57e', x, .08, 6, .1, .025, 34);
   part('#a03d43', 0, .035, 6, 3.7, .07, 35);

@@ -45,6 +45,13 @@ for (let i = 0; i < 100; i++) {
 export const OBSTACLES = LANDMARKS.filter(l => !['platform', 'tree', 'pavilion', 'breakHall'].includes(l.kind)).map(l => l.kind === 'pond'
   ? solidProp(l.x, l.z, 16.7, 14.5)
   : solidProp(l.x, l.z, 12.6, 9));
+export const STREET_PROPS = [
+  { art: 'stationer', x: -21, z: -24, width: 5.4, depth: 3.7, displayWidth: 7.7, height: 8.2 },
+  { art: 'market-stall', x: -38, z: -14, width: 3.4, depth: 2.3, displayWidth: 5.6, height: 5.6 },
+  { art: 'ginkgo', x: -38, z: -24, width: .65, depth: .65, displayWidth: 9, height: 10.8 },
+  { art: 'ginkgo', x: -22, z: -30, width: .65, depth: .65, displayWidth: 11, height: 13.7 }
+];
+for (const prop of STREET_PROPS) OBSTACLES.push(solidProp(prop.x, prop.z, prop.width, prop.depth));
 const wish = LANDMARKS.find(place => place.type === 'wish');
 OBSTACLES.push(solidProp(wish.x, wish.z, .65, .65));
 OBSTACLES.push(solidProp(WAYSTONE.x, WAYSTONE.z, 1.4, .9));

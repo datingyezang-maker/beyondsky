@@ -10,7 +10,7 @@ import { accountStore } from './accounts.mjs';
 import { createMysqlRepository, loadLocalEnv, databaseError } from './database.mjs';
 import { seasonAt } from './public/seasons.js';
 import { toWorld, toNetwork, walkable, nearestWalkable } from './public/navigation.js';
-import { BREAK_SEATS, BREAK_SPAWN, breakWalkable, breakSeatApproach } from './public/break-hall.js';
+import { BREAK_HOST_SEAT, BREAK_SEATS, BREAK_SPAWN, breakWalkable, breakSeatApproach } from './public/break-hall.js';
 import { CALM_TRIAL, calmSeats, trialWalkable, nearCalmHall } from './public/calm-trial.js';
 import { WISH_GROVE, wishWalkable } from './public/wish-grove.js';
 import { PUBLIC_SPACES } from './public/world-spaces.js';
@@ -26,7 +26,7 @@ const maxPollWait = 4000;
 const maxCachedAssets = 24;
 const maxCachedAssetSize = 2 * 1024 * 1024;
 const compress = promisify(gzip);
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.ico': 'image/x-icon' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
 const portalBackground = 'assets/mountain-gate-pixel-v1.jpg';
 Object.assign(mime, { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream' });
 const portalBackgroundPages = new Set(['/', '/login', '/index.html', '/portal.html']);
@@ -362,6 +362,7 @@ export function createApp({ dataDir = path.resolve('data'), allowGuests = false,
           } else if (data.type === 'seat') {
             const seat = (p.breakHall ? BREAK_SEATS : calmSeats(p.trial)).find(item => item.id === data.seatId);
             if (!seat) fail('未找到这个座位');
+            if (p.breakHall && seat.id === BREAK_HOST_SEAT.id) fail('冬梨正在这个座位听歌', 409);
             const position = toWorld(p.x, p.y);
             if (!p.breakHall && !nearCalmHall(position, p.trial)) fail('请先走到静心堂');
             if ([...room.people.values()].some(person => person !== p && person.seatId === seat.id)) fail('这个座位已有来客', 409);
@@ -376,10 +377,10 @@ export function createApp({ dataDir = path.resolve('data'), allowGuests = false,
             const environment = seasonAt(now);
             const position = residentStateAt(scene, resident, now, environment);
             const player = toWorld(p.x, p.y);
-            if (Math.hypot(position.x - player.x, position.z - player.z) > 7) fail('走近一点再打招呼');
+            if (Math.hypot(position.x - player.x, position.z - player.z) > (resident.promptRadius ?? 7)) fail('走近一点再打招呼');
             return json(res, 200, {
               name: resident.name, job: resident.job, state: position.state,
-              line: environment.rain ? '雨过之后，山路会更凉快些。' : resident.line
+              line: environment.rain && !resident.seat ? '雨过之后，山路会更凉快些。' : resident.line
             });
           } else if (data.type === 'pond-feed') {
             const point = toWorld(p.x, p.y);

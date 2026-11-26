@@ -1,4 +1,4 @@
-﻿import * as THREE from './vendor/three.module.js';
+import * as THREE from './vendor/three.module.js';
 
 export function createInkPass(renderer, stencilBuffer = false) {
   const target = new THREE.WebGLRenderTarget(1, 1, {
@@ -16,6 +16,7 @@ export function createInkPass(renderer, stencilBuffer = false) {
       paint: { value: target.texture },
       depth: { value: target.depthTexture },
       pixel: { value: new THREE.Vector2(1, 1) },
+      orthographic: { value: false },
       nearPlane: { value: .1 },
       farPlane: { value: 280 }
     },
@@ -31,11 +32,13 @@ export function createInkPass(renderer, stencilBuffer = false) {
       uniform sampler2D paint;
       uniform sampler2D depth;
       uniform vec2 pixel;
+      uniform bool orthographic;
       uniform float nearPlane;
       uniform float farPlane;
 
       float distanceAt(vec2 uv) {
         float z = texture2D(depth, uv).r;
+        if (orthographic) return mix(nearPlane, farPlane, z);
         return nearPlane * farPlane / (farPlane - z * (farPlane - nearPlane));
       }
       float lightOf(vec3 color) {
@@ -64,8 +67,8 @@ export function createInkPass(renderer, stencilBuffer = false) {
         vec3 wash = color * vec3(1.10, 1.015, .89);
         vec3 result = mix(shade, wash, lit);
         // Keep the glow on lamps and coloured glass legible.
-        float inkStrength = mix(.82, .46, smoothstep(.8, 1.8, lightOf(color)));
-        gl_FragColor = vec4(mix(result, vec3(.026, .030, .044), edge * inkStrength), 1.0);
+        float inkStrength = mix(.43, .21, smoothstep(.8, 1.8, lightOf(color)));
+        gl_FragColor = vec4(mix(result, result * vec3(.42, .36, .32), edge * inkStrength), 1.0);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>
       }
@@ -88,6 +91,7 @@ export function createInkPass(renderer, stencilBuffer = false) {
     },
     render(world, view) {
       if (shaderFailed) return false;
+      material.uniforms.orthographic.value = Boolean(view.isOrthographicCamera);
       material.uniforms.nearPlane.value = view.near;
       material.uniforms.farPlane.value = view.far;
       renderer.setRenderTarget(target);

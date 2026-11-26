@@ -1,8 +1,11 @@
+import { loadStreetArt, paintedResident } from './painted-street.js';
+import { daylightAt } from './daylight.js';
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
 import { createChibiCharacter as createCharacter, createChibiGeometry, poseCharacter } from './chibi-character.js';
 import { toWorld, toNetwork, walkable, findPath, nearestWalkable, canMoveStraight, advanceRoute, WALK_SPEED } from './navigation.js';
-import { WORLD, LANDMARKS, mainGroundHeight } from './world-layout.js';
+import { WORLD, LANDMARKS, mainGroundHeight, terrainHeight } from './world-layout.js';
+import { islandContains } from './mountain-terrain.js';
 import { seasonAt } from './seasons.js';
 import { createInkPass } from './ink-pass.js';
 import { createGpuTimer } from './gpu-timer.js';
@@ -14,7 +17,7 @@ import { BREAK_FLOOR, BREAK_SEATS, breakWalkable, breakSeatApproach, findBreakPa
 import { CALM_TRIAL, WORLD_CALM_HALL, calmSeats, nearCalmHall, trialWalkable } from './calm-trial.js';
 export { createCharacter };
 
-const qualityLevels = ['high', 'medium', 'low', 'auto'];
+const qualityLevels = ['high','ultra','medium','low','auto'];
 const venueModules = {
   world: () => import('./large-landscape.js'),
   calm: () => import('./calm-landscape.js'),
@@ -22,11 +25,6 @@ const venueModules = {
   wish: () => import('./wish-landscape.js')
 };
 
-const DAYLIGHT = {
-  morning: { sky: '#efc5a7', fog: '#e8ccba', tint: .57, sun: '#ffd0a3', intensity: .75, fill: 1.48, position: [-53, 22, -49], disc: [-60, 18, -90], discColor: '#ffc788' },
-  noon: { sky: '#8bc5e8', fog: '#d2e6ed', tint: .52, sun: '#fff6df', intensity: 1.15, fill: 2.25, position: [12, 75, -31], disc: [18, 43, -94], discColor: '#fff4c4' },
-  evening: { sky: '#172746', fog: '#273852', tint: .94, sun: '#aec5ff', intensity: .19, fill: .72, position: [39, 36, -51], disc: [33, 30, -82], discColor: '#d5e7ff', night: true }
-};
 
 function disposeObject(root, sharedGeometry) {
   const geometries = new Set(), materials = new Set(), textures = new Set();
@@ -45,28 +43,38 @@ function addLights(scene, shadows = true) {
   scene.add(ambient, sun);
   return { ambient, sun };
 }
-export async function initWorld({ container, onMove, onPerson, onWildlife, onReady, onPlace, onContextLost, onInputFrame, monitor, initialTime = Date.now(), onTravelStatus, overlayOpen = () => false, calmTrial = false, breakHall = false, wishGrove = false, initialQuality, compact = false }) {
+export async function initWorld({ container, onMove, onPerson, onWildlife, onReady, onPlace, onContextLost, onInputFrame, monitor, initialTime = Date.now(), initialSeason, usePaintedStreet = true, onTravelStatus, overlayOpen = () => false, calmTrial = false, breakHall = false, wishGrove = false, initialQuality, compact = false }) {
   const loadStarted = performance.now();
   const interior = calmTrial || breakHall || wishGrove;
-  let currentSeason = seasonAt(initialTime), followPlayer = true;
+  let currentSeason = initialSeason || seasonAt(initialTime), followPlayer = true;
   let worldTimeOffset = initialTime - Date.now();
-  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape()
-    : breakHall ? (await venueModules.break()).buildBreakLandscape()
-      : calmTrial ? (await venueModules.calm()).buildCalmLandscape(currentSeason)
-        : (await venueModules.world()).buildLargeLandscape(currentSeason);
+  const venue = wishGrove ? 'wish' : calmTrial ? 'calm' : breakHall ? 'break' : 'world';
+  const venueArt = usePaintedStreet ? await loadStreetArt(venue) : null;
+  const streetArt = interior ? null : venueArt;
+  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(venueArt,currentSeason)
+    : breakHall ? (await venueModules.break()).buildBreakLandscape(venueArt)
+      : calmTrial ? (await venueModules.calm()).buildCalmLandscape(currentSeason,venueArt)
+        : (await venueModules.world()).buildLargeLandscape(currentSeason, streetArt);
   let quality = qualityLevels.includes(initialQuality) ? initialQuality : (compact ? 'auto' : 'high');
-  const detail = () => quality === 'auto' ? (compact ? 'medium' : 'high') : quality;
+  const detail = () => quality === 'auto' ? (compact ? 'medium' : 'high') : quality === 'ultra' ? 'high' : quality;
   const diagnostic = name => monitor?.enabled(name) !== false;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(currentSeason.sky); scene.fog = new THREE.Fog(currentSeason.fog, 48, 155);
-  const ecology = createEcosystem(breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world');
+  const ecology = createEcosystem(breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world', streetArt);
   scene.add(ecology.root);
   scene.matrixAutoUpdate = false;
   const renderer = makeRenderer(false, compact, !interior); renderer.domElement.className = 'world-canvas'; renderer.domElement.setAttribute('aria-label', '拖动旋转，双指缩放或滚轮缩放，点击地面移动'); container.prepend(renderer.domElement);
   renderer.info.autoReset = false;
   let ink = detail() === 'high' ? createInkPass(renderer, !interior) : null;
-  const camera = new THREE.PerspectiveCamera(43, 1, .1, 280);
+  const camera = streetArt ? new THREE.OrthographicCamera(-15,15,15,-15,.1,280) : new THREE.PerspectiveCamera(43, 1, .1, 280);
   camera.position.set(24, 22, 29);
   const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, .8, 0); controls.enableDamping = true; controls.enablePan = true; controls.minDistance = 5; controls.maxDistance = 170; controls.minPolarAngle = .18; controls.maxPolarAngle = Math.PI * .47;
+  controls.minZoom = .32;
+  controls.maxZoom = 4.5;
+  function zoomFrame(zoom) {
+    if (!camera.isOrthographicCamera) return;
+    camera.zoom = zoom;
+    camera.updateProjectionMatrix();
+  }
   let lastCameraInput = 0, portraitMode = false, depthStarted = null, contextLost = false;
   const baseCameraPosition = new THREE.Vector3();
   const depthOffset = new THREE.Vector3();
@@ -220,7 +228,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
   function applyQuality() {
     if (detail() === 'high' && !ink) ink = createInkPass(renderer, !interior);
     if (detail() !== 'high' && ink) { ink.dispose(); ink = null; }
-    const shadowSize = compact || detail() === 'medium' ? 1024 : 2048;
+    const shadowSize = compact || detail() === 'medium' ? 1024 : quality === 'ultra' ? 4096 : 2048;
     if (sun.shadow.mapSize.x !== shadowSize) {
       sun.shadow.map?.dispose();
       sun.shadow.map = null;
@@ -251,16 +259,17 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
   }
   function changeWorldTime(next, initializing = false) {
     const seasonChanged = currentSeason.id !== next.id;
+    const weatherChanged = next.rain !== currentSeason.rain || next.snow !== currentSeason.snow;
     currentSeason = next;
     if (seasonChanged) landscape.setSeason(next);
     if (breakHall) { weatherPoints.visible = rain.visible = false; return; }
-    if (initializing || seasonChanged) {
+    if (initializing || seasonChanged || weatherChanged) {
       weatherMaterial.color.set(next.particle);
       weatherMaterial.size = next.snow ? .16 : .12;
       weatherPoints.visible = !next.rain;
       rain.visible = next.rain;
     }
-    const light = DAYLIGHT[next.phase.id];
+    const light = daylightAt(next.serverTime);
     landmarkLayer.classList.toggle('lit-landmarks', Boolean(light.night));
     skyDiscOffset.set(...light.disc);
     sunDisc.material.color.set(light.discColor);
@@ -322,12 +331,20 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     cancelTap(e);
     if (!tapped) return;
     const r = renderer.domElement.getBoundingClientRect(); pointer.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); raycaster.setFromCamera(pointer, camera);
-    const hits = raycaster.intersectObjects([...actors.values()].map(a => a.model), true); if (hits.length) { let p = hits[0].object; while (p && !p.userData.personId) p = p.parent; if (p) return onPerson(p.userData.personId); }
+    const otherPlayers = [...actors].filter(([id, actor]) => id !== selfId && actor.model.visible).map(([, actor]) => actor.model);
+    const hits = raycaster.intersectObjects(otherPlayers, true);
+    if (hits.length) {
+      let model = hits[0].object;
+      while (model && !model.userData.personId) model = model.parent;
+      if (model) return onPerson(model.userData.personId);
+    }
     const wild = ecology.pick(raycaster.ray);
     if (wild) return onWildlife?.(wild);
     if (breakHall && raycaster.ray.intersectsBox(landscape.exitBounds)) return travel('break-exit');
     if (wishTreeBounds && raycaster.ray.intersectsBox(wishTreeBounds)) return travel('wish-tree');
     if (!interior && !nearCalmHall(actors.get(selfId)?.model.position, false) && raycaster.ray.intersectsBox(hallBounds)) return travel('calm');
+    const destination = landscape.destination?.(raycaster);
+    if (destination) return travel(destination);
     const point = landscape.ground ? raycaster.intersectObjects(landscape.ground, false)[0]?.point
       : raycaster.ray.intersectPlane(plane, new THREE.Vector3());
     if (landscape.ground && point && Math.hypot((point.x + 30) / 7.2, (point.z - 23) / 5.7) < 1) {
@@ -353,13 +370,17 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     if (!width || !height) return;
     viewportWidth = width;
     viewportHeight = height;
-    const pixelBudget = detail() === 'high' ? (compact ? 800_000 : calmTrial ? 550_000 : 1_100_000)
+    const pixelBudget = quality === 'ultra' ? 4_200_000 : detail() === 'high' ? (compact ? 800_000 : calmTrial ? 550_000 : 2_100_000)
       : detail() === 'medium' ? (compact ? 630_000 : 810_000) : (compact ? 480_000 : 550_000);
-    const maxScale = Math.min(devicePixelRatio, Math.sqrt(pixelBudget / (width * height)), compact ? .92 : .78);
+    const maxScale = Math.min(devicePixelRatio, Math.sqrt(pixelBudget / (width * height)), quality === 'ultra' ? 2 : detail() === 'high' ? 1.5 : compact ? .92 : .78);
     const scale = maxScale * renderScales[resolutionStep];
     renderScale = scale;
     camera.aspect = width / height;
-    if (compact) {
+    if (camera.isOrthographicCamera) {
+      const halfHeight = Math.max(15, 9 / camera.aspect);
+      camera.top = halfHeight; camera.bottom = -halfHeight;
+      camera.right = halfHeight * camera.aspect; camera.left = -camera.right;
+    } else if (compact) {
       const halfHorizontal = THREE.MathUtils.degToRad(22);
       camera.fov = THREE.MathUtils.clamp(
         THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(halfHorizontal) / camera.aspect)), 43, 73
@@ -504,6 +525,12 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
         actor.poseHeight = position.y;
         actor.pose = pose;
       }
+      if (actor.painting) {
+        const painted = !portraitMode && !actor.seat && (!pose || pose === 'idle' || pose === 'walk');
+        actor.painting.body.visible = painted;
+        actor.articulated.visible = !painted;
+        if (painted) actor.painting.pose(actor.model.rotation.y,camera,walking,t,currentSeason.solar?.night);
+      }
       actor.wasWalking = walking;
       hasMotion ||= animated;
       const floor = interior ? 0 : mainGroundHeight(position);
@@ -529,16 +556,19 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     controls.dampingFactor = 1 - .95 ** (dt * 60);
     controls.update(dt);
     const active = depthStarted !== null || hasMotion || now - lastCameraInput < 300;
-    const interval = overlay ? 83 : active ? 0 : compact ? (breakHall ? 42 : 55) : 32;
+    const interval = overlay ? 83 : active ? 0 : compact ? (breakHall ? 42 : 55) : 15;
     if (now - lastRender < interval) return;
     lastRender = now;
     let dollyDistance = 0;
+    const baseZoom = camera.zoom;
     const baseFov = camera.fov;
     const baseFar = camera.far;
     if (depthStarted !== null) {
       const progress = THREE.MathUtils.clamp((now - depthStarted) / 2350, 0, 1);
       if (progress >= 1) {
         depthStarted = null;
+      } else if (camera.isOrthographicCamera) {
+        zoomFrame(baseZoom * (1 - .18 * Math.sin(Math.PI * progress)));
       } else {
         // Keep the target's projected scale stable as the lens widens.
         const reveal = THREE.MathUtils.smoothstep(progress, .15, 1);
@@ -561,6 +591,13 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     if (sceneryVisibility) {
       orbitPosition.copy(camera.position);
       sceneryVisibility.keepCameraOutside(camera.position, controls.target);
+      if (islandContains(camera.position.x, camera.position.z)) {
+        const clearance = terrainHeight(camera.position.x, camera.position.z) + .85;
+        if (camera.position.y < clearance) {
+          camera.position.y = clearance;
+          camera.lookAt(controls.target);
+        }
+      }
     }
     if (now >= nextCutaway) {
       nextCutaway = now + 33;
@@ -624,6 +661,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     const waterEnabled = diagnostic('water');
     for (const surface of landscape.water) surface.visible = waterEnabled;
     if (waterEnabled) landscape.updateWater?.(t, scene.background, detail());
+    landscape.faceStreet?.(camera);
     landscape.updateWind?.(t);
     if (waterEnabled && !currentSeason.snow && landscape.water.length) landscape.water[0].material.opacity = .82 + Math.sin(t * .8) * .04;
     const ecologyStart = measuring ? performance.now() : 0;
@@ -632,6 +670,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       ...currentSeason,
       rain: debug.weather ? debug.weather === 'rain' : currentSeason.rain,
       snow: debug.weather ? debug.weather === 'snow' : currentSeason.snow,
+      solar: debug.period ? { night: debug.period === 'evening' } : currentSeason.solar,
       phase: debug.period ? { ...currentSeason.phase, id: debug.period } : currentSeason.phase
     } : currentSeason;
     const ecosystem = ecology.update(t, dt, Date.now() + worldTimeOffset, environment, camera,
@@ -715,6 +754,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
           }).catch(error => console.warn('Scene model could not be loaded:', error.message));
       }
     }
+    if (camera.zoom !== baseZoom) zoomFrame(baseZoom);
     if (sceneryVisibility) camera.position.copy(orbitPosition);
     if (dollyDistance > 0) {
       camera.position.copy(baseCameraPosition);
@@ -748,6 +788,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     const actor = actors.get(id);
     if (!actor) return;
     scene.remove(actor.model, actor.shadow);
+    if (actor.painting) actor.painting.body.material.map = null;
     disposeObject(actor.model, sharedActorGeometry);
     actors.delete(id);
   }
@@ -771,8 +812,26 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       model.position.set(target.x, .04, target.z);
       model.userData.personId = person.id;
       const setSilhouette = sceneryVisibility && person.id === selfId ? addOccludedAvatarSilhouette(model) : null;
+      let painting, articulated;
+      if (streetArt) {
+        articulated = new THREE.Group();
+        articulated.add(...model.children.slice());
+        model.add(articulated);
+        const clothes = avatar?.style === 'short' ? 'rust' : 'jade';
+        painting = paintedResident(streetArt,clothes+'-front',clothes+'-back',2.40 / model.scale.y);
+        painting.body.material.userData.outfit = avatar?.outfit;
+        painting.body.material.onBeforeCompile = shader => {
+          shader.uniforms.clothColor = {value:new THREE.Color(avatar?.outfit || '#829185')};
+          shader.fragmentShader = shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 clothColor;')
+            .replace('#include <map_fragment>', `#include <map_fragment>
+              float cloth = smoothstep(.17,.33,vMapUv.x)*(1.-smoothstep(.76,.93,vMapUv.x))
+                * smoothstep(.04,.16,vMapUv.y)*(1.-smoothstep(.60,.75,vMapUv.y));
+              diffuseColor.rgb = mix(diffuseColor.rgb,clothColor*dot(diffuseColor.rgb,vec3(.3,.6,.1))*2.3,cloth*.72);`);
+        };
+        model.add(painting.body);
+      }
       scene.add(model);
-      actor = { model, avatar, setSilhouette, shadow: addContactShadow(model), path: [],
+      actor = { model, avatar, painting, articulated, setSilhouette, shadow: addContactShadow(model), path: [],
         target, action: person.action, seat, poseHeight: .04, floor: interior ? 0 : mainGroundHeight(target) };
       actors.set(person.id, actor);
     } else if (Math.hypot(actor.target.x - target.x, actor.target.z - target.z) > .00001 || actor.seat !== seat) {
@@ -805,17 +864,24 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     },
     syncPlayer,
     removePlayer,
-    portrait() { portraitMode = !portraitMode; const actor = actors.get(selfId)?.model || hero; if (portraitMode) { followPlayer=false;controls.target.copy(actor.position).add(new THREE.Vector3(0, 1.65, 0)); camera.position.copy(actor.position).add(new THREE.Vector3(3.7, 3.5, 7)); } else { followPlayer=true;controls.target.copy(actor.position).add(new THREE.Vector3(0,1,0));camera.position.copy(controls.target).add(new THREE.Vector3(24,22,29)); } },
+    portrait() { portraitMode = !portraitMode; zoomFrame(portraitMode ? 4 : 1); const actor = actors.get(selfId)?.model || hero; if (portraitMode) { followPlayer=false;controls.target.copy(actor.position).add(new THREE.Vector3(0, 1.65, 0)); camera.position.copy(actor.position).add(new THREE.Vector3(3.7, 3.5, 7)); } else { followPlayer=true;controls.target.copy(actor.position).add(new THREE.Vector3(0,1,0));camera.position.copy(controls.target).add(new THREE.Vector3(24,22,29)); } },
     travel,
     cancelTravel() { arrival = null; },
+    frameAt(x, y, z, distance = 1) {
+      followPlayer = false;
+      controls.target.set(x, y, z);
+      zoomFrame(1 / distance);
+      camera.position.copy(controls.target).addScaledVector(cameraOffset, camera.isOrthographicCamera ? 1 : distance);
+      controls.update();
+    },
     previewDepth() { depthStarted = performance.now(); },
     follow(){followPlayer=true;portraitMode=false;},
-    locate(){portraitMode=false;followPlayer=true;const p=actors.get(selfId)?.model.position||hero.position;controls.target.set(p.x,1,p.z);camera.position.copy(controls.target).add(cameraOffset);},
-    overview(){portraitMode=false;followPlayer=false;if(wishGrove)return frameWishGrove();if(breakHall)return frameBreakHall();controls.target.set(0,0,calmTrial ? -9 : 0);camera.position.set(calmTrial ? 24 : 80,calmTrial ? 39 : 105,calmTrial ? 27 : 100);},
+    locate(){zoomFrame(1);portraitMode=false;followPlayer=true;const p=actors.get(selfId)?.model.position||hero.position;controls.target.set(p.x,1,p.z);camera.position.copy(controls.target).add(cameraOffset);},
+    overview(){zoomFrame(.32);portraitMode=false;followPlayer=false;if(wishGrove)return frameWishGrove();if(breakHall)return frameBreakHall();controls.target.set(0,0,calmTrial ? -9 : 0);camera.position.set(calmTrial ? 24 : 80,calmTrial ? 39 : 105,calmTrial ? 27 : 100);},
     setWishCount(count) { landscape.setWishCount?.(count); },
     setWorldTime(season) {
       worldTimeOffset = season.serverTime - Date.now();
-      if (season.id !== currentSeason.id || season.phase.id !== currentSeason.phase.id) changeWorldTime(season);
+      if (season.id !== currentSeason.id || season.snow !== currentSeason.snow || season.rain !== currentSeason.rain || Math.floor(season.serverTime / 60000) !== Math.floor(currentSeason.serverTime / 60000)) changeWorldTime(season);
     },
     interactWildlife(item, interaction) { ecology.interact(item, performance.now() / 1000, interaction); },
     feedPond(x, z) { ecology.feed(x, z, performance.now() / 1000); },
@@ -831,7 +897,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       return quality;
     },
     setHero(a) { scene.remove(hero); disposeObject(hero, sharedActorGeometry); hero = createCharacter(a, avatarGeometry); hero.traverse(object => { object.castShadow = false; }); hero.scale.setScalar(1.4); hero.position.set(0, .04, 1); hero.visible = !selfId; scene.add(hero); },
-    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
+    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); Object.values(venueArt || {}).forEach(map => map.dispose()); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
   };
 }
 export function createPortrait(container, appearance) {

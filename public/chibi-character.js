@@ -116,17 +116,17 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
   return root;
 }
 
-export function poseCharacter(model, action, walking, time) {
+export function poseCharacter(model, action, walking, time, seated = action === 'sit') {
   const { arms, legs, coffeeCup } = model.userData;
   legs.forEach((leg, index) => {
-    leg.rotation.x = action === 'sit' ? -Math.PI / 2 : walking ? Math.sin(time * 9 + index * Math.PI) * .55 : 0;
+    leg.rotation.x = seated ? -Math.PI / 2 : walking ? Math.sin(time * 9 + index * Math.PI) * .55 : 0;
   });
   arms.forEach((arm, index) => {
     arm.rotation.set(walking ? Math.sin(time * 9 + index * Math.PI) * -.4 : 0, 0, 0);
   });
   const gestureArm = arms[1];
   coffeeCup.visible = !walking && action === 'tea';
-  if (!walking && action === 'wave') {
+  if (action === 'wave') {
     gestureArm.rotation.set(-.95 + Math.sin(time * 7) * .36, 0, .16);
   }
   if (coffeeCup.visible) {
@@ -135,5 +135,5 @@ export function poseCharacter(model, action, walking, time) {
     coffeeCup.quaternion.copy(gestureArm.quaternion).invert();
     coffeeCup.rotateX(-.18 * sip);
   }
-  model.position.y = action === 'sit' ? -.48 : .04 + (walking ? Math.abs(Math.sin(time * 9)) * .025 : 0);
+  model.position.y = seated ? -.48 : .04 + (walking ? Math.abs(Math.sin(time * 9)) * .025 : 0);
 }

@@ -16,10 +16,22 @@ const PHASES = [
 ];
 const clockHour = hour => String(hour).padStart(2, '0') + ':00';
 
+const solarPeriods = [
+  [5, '深夜', '23:00–05:00', true],
+  [7, '清晨', '05:00–07:00', false],
+  [11, '上午', '07:00–11:00', false],
+  [14, '正午', '11:00–14:00', false],
+  [17, '下午', '14:00–17:00', false],
+  [19, '黄昏', '17:00–19:00', false],
+  [23, '夜晚', '19:00–23:00', true],
+  [24, '深夜', '23:00–05:00', true]
+];
+
 export function seasonAt(timestamp = Date.now()) {
   const beijingTime = timestamp + BEIJING_OFFSET;
   const dayStart = Math.floor(beijingTime / (24 * HOUR)) * 24 * HOUR - BEIJING_OFFSET;
   const hour = Math.floor((timestamp - dayStart) / HOUR);
+  const [, name, range, night] = solarPeriods.find(([end]) => hour < end);
   const index = Math.floor(hour / SEASON_HOURS);
   const phaseIndex = Math.floor((hour % SEASON_HOURS) / PHASE_HOURS);
   const phaseStart = index * SEASON_HOURS + phaseIndex * PHASE_HOURS;
@@ -29,6 +41,7 @@ export function seasonAt(timestamp = Date.now()) {
     ...(index === 0 && phaseIndex === 0 ? { weather: '竹径薄雾 · 花瓣轻落' } : {}),
     index,
     phase: { ...PHASES[phaseIndex], range: clockHour(phaseStart) + '–' + clockHour(phaseEnd) },
+    solar: { name, range, night },
     serverTime: timestamp,
     nextPhaseAt: dayStart + phaseEnd * HOUR,
     nextChangeAt: dayStart + (index + 1) * SEASON_HOURS * HOUR,

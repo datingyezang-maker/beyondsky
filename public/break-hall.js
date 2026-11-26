@@ -18,6 +18,7 @@ export const BREAK_SEATS = Object.freeze(Array.from({ length: 12 }, (_, row) =>
     z: -10 + row * 2.45, yaw: Math.PI
   }))
 ).flat());
+export const BREAK_HOST_SEAT = BREAK_SEATS.find(seat => seat.id === 'break-4-4');
 
 function insideBreakHall(x, z) {
   return Number.isFinite(x) && Number.isFinite(z)

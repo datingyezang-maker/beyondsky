@@ -1,3 +1,4 @@
+import { addReadingGallery, firedTileTexture } from './song-gallery.js';
 import * as THREE from './vendor/three.module.js';
 import { buildLanternPools } from './lantern-light.js';
 import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, terrainHeight } from './world-layout.js';
@@ -9,7 +10,9 @@ import { addLandmarkDetails } from './landmark-details.js';
 import { calmSeats } from './calm-trial.js';
 import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
 
-export function buildLargeLandscape(initialSeason = seasonAt()) {
+import { addPaintedStreet, venueIllustration } from './painted-street.js';
+
+export function buildLargeLandscape(initialSeason = seasonAt(), art = null) {
   const root = new THREE.Group(), batches = new Map(), water = [], clouds = [], summerPlants = [], snowCaps = [];
   root.matrixAutoUpdate = false;
   const put = (kind,x,y,z,w=1,h=1,d=1,turn=0) => { if(!batches.has(kind))batches.set(kind,[]); batches.get(kind).push({x,y,z,w,h,d,turn}); };
@@ -41,10 +44,11 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     root.add(mesh);
     return mesh;
   }
-  materials.grassSurface = new THREE.MeshLambertMaterial({ map: texture('grass', initialSeason.grass) });
-  materials.pathSurface = new THREE.MeshLambertMaterial({ map: texture('pathSurface', fixed.stone) });
-  const bridgeStone = new THREE.MeshLambertMaterial({ color: '#c8c0a1' });
-  const ground = buildGround(materials.grassSurface, materials.pathSurface, bridgeStone);
+  materials.grassSurface = new THREE.MeshLambertMaterial({ map: art?.['ground-'+initialSeason.id] || texture('grass', initialSeason.grass) });
+  materials.pathSurface = new THREE.MeshLambertMaterial({ map: art?.flagstones || texture('pathSurface', fixed.stone) });
+  const bridgeStone = new THREE.MeshLambertMaterial(art ? { map:art.flagstones } : {color:'#c8c0a1'});
+  if (art) art.flagstones.wrapS = art.flagstones.wrapT = THREE.RepeatWrapping;
+  const ground = buildGround(materials.grassSurface, materials.pathSurface, bridgeStone, Boolean(art));
   root.add(...ground);
   const flow = buildFlowingWater();
   root.add(...flow.objects);
@@ -53,6 +57,13 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     const x = Math.cos(angle) * 55, z = Math.sin(angle) * 43;
     if (!islandContains(x, z) || Math.abs(x - riverX(z)) < 5) continue;
     const top = terrainHeight(x, z) - .2;
+    if (art && x < -25 && z < -10) {
+      if (i % 3 === 0) {
+        const rock = venueIllustration(root,art['pine-rockery'],x,top-1.8,z,12,6);
+        rock.material.color.set('#d4d1ba');
+      }
+      continue;
+    }
     put('darkstone', x, (top - 5.5) / 2, z, 4.2, top + 5.5, 4.25, -angle);
   }
   for (const z of BRIDGES) {
@@ -84,8 +95,13 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
       put('lacquer',seat.x,1,seat.z,1.03,.12,1.03);
     }
   }
+  const groves = [];
   function tree(x, z, h, flower = false, maple = false) {
     const base = terrainHeight(x, z);
+    if (art) {
+      groves.push({art:'ginkgo', x,z, displayWidth:h*1.4,height:h*1.8});
+      return;
+    }
     put('trunk', x, base + h / 2, z, .65, h, .65);
     const foliage = flower ? 'pink' : maple ? 'maple' : 'leaf';
     const direction = (x + z) * .37;
@@ -111,7 +127,9 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     }
   }
   for(const l of LANDMARKS){
-    if(['house','library','post','home'].includes(l.kind))house(l,l.kind==='library'?2:1);
+    if (art && ['house','library','post','home'].includes(l.kind)) continue;
+    if (l.kind === 'library') addReadingGallery(put, roof, l);
+    else if (['house','post','home'].includes(l.kind)) house(l);
     else if(l.kind==='pavilion')pavilion(l);
     else if(l.kind==='breakHall')breakEntrance(l);
     else if(l.kind==='tree'){tree(l.x,l.z,6,true);for(let dx=-3;dx<=3;dx++)put('stone',l.x+dx,-.02,l.z+3,1,.12,1);}
@@ -200,19 +218,26 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     put('ridge', x, -6 + i % 4 * 2, z, 35 + i % 4 * 4, 20 + i % 5 * 5, 22, angle);
     put('ridge', x * 1.36, -3 + i % 3 * 2, z * 1.3, 44, 29 + i % 4 * 8, 28, angle + .4);
   }
-  addLandmarkDetails(put);
+  addLandmarkDetails(put, Boolean(art));
+  const street = art && addPaintedStreet(root, art, initialSeason, groves);
   const occluders = [];
   const canopy = createCanopyGeometry();
   const eaves = createEaveGeometry();
   const trunk = new THREE.CylinderGeometry(.31, .5, 1, 7);
-  const ridge = new THREE.ConeGeometry(.5, 1, 6);
+  const ridge = art ? new THREE.PlaneGeometry(1,1) : new THREE.ConeGeometry(.5, 1, 6);
   const breeze = { value: 0 };
   const ridgeChunks = [];
   let ridgeMesh, activeRidgeMask = -1, visibleRidgeChunks = 0;
   for (const [kind, list] of batches) {
     const textureKind = ({ pink: 'blossom', eaves: 'roof' }[kind] ?? kind);
     const colors = kind === 'snow' ? ['#f4f6ef'] : fixed[textureKind] || initialSeason[textureKind];
-    const material = kind === 'glow' ? glow : new THREE.MeshLambertMaterial({ map: texture(kind, colors), flatShading: true });
+    const material = kind === 'glow' ? glow : new THREE.MeshLambertMaterial({ map: kind === 'eaves' ? firedTileTexture(initialSeason.snow) : texture(kind, colors), flatShading: kind !== 'eaves' });
+    if (art && kind === 'ridge') {
+      material.map.dispose();
+      material.map = art['distant-peaks'];
+      material.alphaTest = .18;
+      material.side = THREE.DoubleSide;
+    }
     if (['bamboo', 'leaf', 'maple'].includes(kind)) material.onBeforeCompile = shader => {
       shader.uniforms.breeze = breeze;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform float breeze;')
@@ -272,10 +297,16 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     }
   }
   function setSeason(season) {
+    street?.season(season.id);
     for (const [kind, key] of [['grassSurface', 'grass'], ['leaf', 'leaf'], ['pink', 'blossom'], ['roof', 'roof'], ['eaves', 'roof']]) {
       const material = materials[kind];
+      if (!material) continue;
+      if (kind === 'grassSurface' && art) {
+        material.map = art['ground-'+season.id];
+        continue;
+      }
       material.map.dispose();
-      material.map = texture(kind === 'grassSurface' ? 'grass' : kind, season[key]);
+      material.map = kind === 'eaves' ? firedTileTexture(season.snow) : texture(kind === 'grassSurface' ? 'grass' : kind, season[key]);
     }
     updateSeasonDetails(season);
   }
@@ -291,11 +322,12 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   const lanternPools = buildLanternPools(batches.get('glow').filter(lamp => lamp.y < 2.5));
   root.add(lanternPools);
   function setNight(night) {
+    street?.night(night);
     lanternPools.visible = night;
     glow.emissiveIntensity = night ? 2.2 : .04;
     glow.color.set(night ? '#ffe6ad' : '#c4ad82');
   }
   updateSeasonDetails(initialSeason);
   water.push(...flow.objects);
-  return{root,ground,updateWater: flow.update,updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateChunks,activeChunks: () => visibleRidgeChunks};
+  return{root,ground, faceStreet: street?.face, destination: street?.destination,updateWater: flow.update,updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateChunks,activeChunks: () => visibleRidgeChunks};
 }

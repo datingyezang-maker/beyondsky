@@ -1,6 +1,6 @@
 import { LANDMARKS } from './world-layout.js';
 import { findPath, nearestWalkable } from './navigation.js';
-import { findBreakPath } from './break-hall.js';
+import { BREAK_HOST_SEAT, findBreakPath } from './break-hall.js';
 import { findWishPath } from './wish-grove.js';
 
 export const habitat = {
@@ -24,13 +24,18 @@ const entrance = key => LANDMARKS.find(place => place.type === key).entrance;
 const point = (x, z) => ({ x, z });
 export const residents = {
   world: [
+    { id: 'tea-host', art: 'server', name: '阿棠', job: '茶坊伙计', character: '爽朗', home: point(-34,-15), work: point(-31,-16), workState: '招呼茶客', line: '茶温正好，进来歇歇脚。' },
+    { id: 'paper-seller', art: 'scholar', name: '季砚', job: '纸铺掌柜', character: '温和', home: point(-26,-14), work: point(-21,-19), workState: '晾晒新纸', line: '新到的竹纸细密，最宜小楷。' },
+    { id: 'fruit-seller', art: 'jade-front', name: '梨娘', job: '果商', character: '开朗', home: point(-32,-13), work: point(-35,-12), workState: '分拣时果', line: '这一篮是今早刚摘的。' },
     { id: 'caretaker', name: '青岫', job: '庭院照料人', character: '安静', home: entrance('listen'), work: entrance('calm'), workState: '照看竹林', line: '风过竹梢时，石阶也像有了声音。' },
     { id: 'reader', name: '阿砚', job: '藏书人', character: '专注', home: entrance('home'), work: entrance('library'), workState: '整理书卷', line: '藏书楼背风，适合慢慢看完一页。' },
-    { id: 'courier', name: '小驿', job: '邮差', character: '爽朗', home: entrance('mood'), work: entrance('letter'), workState: '收信', line: '今天又有人把一封信寄给未来。' }
+    { id: 'courier', name: '小驿', job: '邮差', character: '爽朗', home: entrance('mood'), work: entrance('letter'), workState: '收信', line: '今天又有人把一封信寄给未来。' },
+    { id: 'angler', name: '江澈', job: '护湖人', character: '随和', home: point(-25, 12), work: entrance('release'), workState: '看护鱼群', line: '等湖面平静下来，就能看见鱼儿的尾巴。' }
   ],
   calm: [{ id: 'calm-gardener', name: '听竹', job: '竹林照料人', character: '温和', home: point(2, -6), work: point(2, -21), workState: '清扫竹径', line: '竹梢一晃，风就有了形状。' }],
   wish: [{ id: 'wish-keeper', name: '花晴', job: '树园照料人', character: '开朗', home: point(-6, 6), work: point(-5, -8), workState: '整理花枝', line: '愿签随风翻面，也总会落回枝头。' }],
-  break: [{ id: 'hall-host', name: '冬梨', job: '会场招待', character: '热心', home: point(0, 23), work: point(0, -3), workState: '巡视座位', line: '中间的过道留给还没找到座位的人。' }]
+  break: [{ id: 'hall-host', name: '冬梨', job: '会场招待', character: '热心', seat: BREAK_HOST_SEAT,
+    promptRadius: 8, home: BREAK_HOST_SEAT, work: BREAK_HOST_SEAT, workState: '坐着听歌', line: '你好呀，来听晚棠唱歌吗？旁边还有空位。' }]
 };
 const routes = new Map();
 function residentRoute(scene, resident) {
@@ -56,26 +61,52 @@ function residentRoute(scene, resident) {
 }
 export const residentPath = (scene, resident) => residentRoute(scene, resident).route;
 
+const hour = 3_600_000;
+const day = 24 * hour;
+const schedule = [
+  [0, false, '睡觉'], [5, false, '整理随身物品'], [7, true, '工作'],
+  [11.5, true, '喝茶歇脚'], [13.5, true, '工作'], [17, true, '观赏远山'],
+  [20, false, '返回住处'], [22.5, false, '休息']
+];
+
 export function residentStateAt(scene, resident, now, environment, output = {}) {
+  if (resident.seat) {
+    const { x, z, yaw } = resident.seat;
+    return Object.assign(output, { x, z, yaw, walking: false, seated: true, state: resident.workState });
+  }
   const { route, lengths, distance, offset } = residentRoute(scene, resident);
-  const travel = Math.max(1, distance / 2.6);
-  const stay = 20;
-  const cycle = 2 * (travel + stay);
-  const position = (now / 1000 + offset) % cycle;
-  const outbound = position < travel + stay;
-  const local = outbound ? position : position - travel - stay;
-  const fraction = Math.min(1, local / travel);
-  const currentDistance = distance * (outbound ? fraction : 1 - fraction);
+  const local = ((now + 8 * hour + (offset - 23) * 45_000) % day + day) % day;
+  let slot = schedule.length - 1;
+  while (slot > 0 && local < schedule[slot][0] * hour) slot--;
+  const [start, atWork, activity] = schedule[slot];
+  const previousAtWork = schedule[(slot + schedule.length - 1) % schedule.length][1];
+  const travel = Math.max(1, distance / 2.6) * 1000;
+  const since = local - start * hour;
+  const commute = atWork !== previousAtWork && since < travel;
+  const fraction = commute ? since / travel : 1;
+  let location = atWork ? fraction : 1 - fraction;
+  let outward = atWork;
+  let walking = commute;
+  if (!commute && activity !== '睡觉' && activity !== '休息' && !environment.rain && !environment.snow) {
+    // A short walk near the current destination keeps the village active between commutes.
+    const loop = (since + offset * 1000) % 74_000;
+    if (loop < 13_000 && distance > 2.6) {
+      const progress = loop / 6500;
+      const stroll = (progress < 1 ? progress : 2 - progress) * Math.min(.45, 6.5 / distance);
+      location = atWork ? 1 - stroll : stroll;
+      outward = atWork ? progress >= 1 : progress < 1;
+      walking = true;
+    }
+  }
+  const currentDistance = distance * location;
   const index = lengths.findIndex((value, i) => i > 0 && value >= currentDistance);
-  const walking = route.length > 1 && local < travel;
   const from = route[Math.max(0, index - 1)], to = route[index] ?? from;
   const part = index > 0 ? (currentDistance - lengths[index - 1]) / (lengths[index] - lengths[index - 1]) : 0;
   output.x = from.x + (to.x - from.x) * part;
   output.z = from.z + (to.z - from.z) * part;
-  output.yaw = Math.atan2(to.x - from.x, to.z - from.z) + (outbound ? 0 : Math.PI);
-  output.walking = walking;
-  output.state = walking ? (outbound ? '沿路散步' : '返回住处')
-    : outbound ? (environment.rain ? '休息避雨' : resident.workState)
-      : environment.phase?.id === 'evening' ? '休息' : '整理随身物品';
+  output.yaw = Math.atan2(to.x - from.x, to.z - from.z) + (outward ? 0 : Math.PI);
+  output.walking = route.length > 1 && walking;
+  output.state = output.walking ? (commute ? (atWork ? '前往工作地点' : '返回住处') : '沿路散步')
+    : environment.rain && activity !== '睡觉' ? '休息避雨' : activity === '工作' ? resident.workState : activity;
   return output;
 }

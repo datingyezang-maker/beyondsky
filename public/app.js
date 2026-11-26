@@ -1,8 +1,8 @@
 import { avatarIcon } from './avatar-icon.js';
 import { toWorld, toNetwork, walkable, canMoveStraight } from './navigation.js';
 import { WORLD, LANDMARKS } from './world-layout.js';
-import { seasonAt } from './seasons.js';
-import { BREAK_FLOOR, BREAK_SEATS, breakWalkable } from './break-hall.js';
+import { seasonAt, seasonById } from './seasons.js';
+import { BREAK_FLOOR, BREAK_HOST_SEAT, BREAK_SEATS, breakWalkable } from './break-hall.js';
 import { WISH_GROVE, wishWalkable, wishLineClear } from './wish-grove.js';
 import { PUBLIC_SPACES } from './world-spaces.js';
 import { createHabitatAudio } from './habitat-audio.js';
@@ -52,10 +52,31 @@ let predictedMove = null, queuedMove = null, sendingMove = false, moveRequest, m
 let pendingActions = 0;
 let gameAccount = null, activeRole = null;
 let worldClockSkew = 0;
-let shownSeason, shownPhase;
+function setImmersive(active) {
+  document.body.classList.toggle('immersive',active);
+  $('#leave-immersive').hidden = !active;
+  $('#game-menu').open = false;
+  if (active) $('#leave-immersive').focus();
+}
+$('#immersive-view').onclick = () => setImmersive(true);
+$('#leave-immersive').onclick = () => setImmersive(false);
+window.addEventListener('keydown',e => { if (e.key === 'Escape' && document.body.classList.contains('immersive')) setImmersive(false); });
+let shownSeason, shownPhase, shownWeather;
+$('#preview-teahouse').addEventListener('click', () => {
+  if (!breakHall && !wishGrove && !calmTrial) world3d?.frameAt(-29,4.8,-18,.65);
+});
 function updateWorldClock() {
   const now = Date.now() + worldClockSkew;
-  const season = seasonAt(now);
+  const debug = performanceMonitor.ecologyDebug();
+  const previewHour = debug?.hour;
+  const displayTime = previewHour ? now - ((now + 8*3600000) % 86400000) + Number(previewHour)*3600000 : now;
+  const season = seasonAt(displayTime);
+  if (debug?.season || previewHour) Object.assign(season,seasonById(debug?.season || seasonAt(now).id));
+  if (debug?.weather) {
+    season.rain = debug.weather === 'rain';
+    season.snow = debug.weather === 'snow';
+    season.weather = {clear:'晴',rain:'雨',snow:'雪'}[debug.weather];
+  }
   world3d?.setWorldTime(season);
   if (soundOn) habitatAudio?.update(world3d?.playerPosition(), breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world', season);
   if (shownSeason !== season.id) {
@@ -63,16 +84,17 @@ function updateWorldClock() {
     document.body.classList.add('season-' + season.id);
     $('#season-symbol').textContent = ({ spring:'✿', summer:'☂', autumn:'❧', winter:'❄' })[season.id];
   }
-  if (shownSeason !== season.id || shownPhase !== season.phase.id) {
-    $('#season-title').textContent = season.name + ' · ' + season.phase.name + ' · ' + season.title;
-    $('#season-weather').textContent = season.weather + ' · ' + season.phase.range;
+  if (shownSeason !== season.id || shownPhase !== season.solar.name || shownWeather !== season.weather) {
+    $('#season-title').textContent = season.name + ' · ' + season.solar.name + ' · ' + season.title;
+    $('#season-weather').textContent = season.weather + ' · ' + season.solar.range;
     shownSeason = season.id;
-    shownPhase = season.phase.id;
+    shownPhase = season.solar.name;
+    shownWeather = season.weather;
   }
-  const minutes = Math.ceil((season.nextPhaseAt - now) / 60_000);
+  const minutes = Math.ceil((season.nextChangeAt - now) / 60_000);
   const duration = minutes >= 60 ? Math.floor(minutes / 60) + '时' + minutes % 60 + '分' : minutes + '分';
-  const change = season.nextPhaseAt === season.nextChangeAt ? '换季' : '换时段';
-  const label = '北京时间 · ' + duration + '后' + change;
+  const change = '换季';
+  const label = debug?.season || previewHour || debug?.weather ? '开发环境预览' : '北京时间 · ' + duration + '后' + change;
   const clock = $('#season-clock');
   if (clock.textContent !== label) clock.textContent = label;
 }
@@ -658,9 +680,10 @@ function panel(title, subtitle, content) {
 }
 async function openWildlife(item) {
   if (item.type === 'npc') {
+    world3d?.interactWildlife(item, 'greet');
     try {
       const result = await api('/api/action', { type: 'resident', id: item.id });
-      panel(escape(result.name), escape(result.job + ' · ' + result.state), `<p>${escape(result.line)}</p>`);
+      toast(`${result.name}：${result.line}`);
     } catch (error) { toast(error.message); }
     return;
   }
@@ -676,6 +699,7 @@ async function openWildlife(item) {
   </div>`);
   $$('[data-wildlife]', modal).forEach(button => button.onclick = () => {
     world3d?.interactWildlife(item, button.dataset.wildlife);
+    if (soundOn) habitatAudio?.animal(item.entity?.type, item.x - (world3d?.playerPosition()?.x ?? item.x));
     closeModal();
     toast(item.name + (button.dataset.wildlife === 'feed' ? '低头闻了闻食物。' : '朝你抬了抬头。'));
   });
@@ -1028,7 +1052,7 @@ function graphicsStatus(text, { show = true, retry = false } = {}) {
   retryGraphics.hidden = !retry;
 }
 let graphicsLoading = false, graphicsModuleFailed = false;
-const qualityLabels = { high: '精致', medium: '均衡', low: '流畅', auto: '自动' };
+const qualityLabels = { ultra:'极致', high: '高清', medium: '均衡', low: '流畅', auto: '自动' };
 function showQuality(quality) { $('#quality-button').textContent = '画质 · ' + qualityLabels[quality]; }
 $('#graphics-close').onclick = () => {
   graphicsNoticeDismissed = true;
@@ -1311,6 +1335,7 @@ function updateBreakHall() {
     return;
   }
   const occupied = new Map([...people.values()].filter(person => person.seatId).map(person => [person.seatId, person.id]));
+  occupied.set(BREAK_HOST_SEAT.id, 'hall-host');
   const own = BREAK_SEATS.some(seat => seat.id === self.seatId);
   const seconds = own ? Math.max(0, Math.floor((Date.now() + worldClockSkew - self.seatedAt) / 1000)) : 0;
   const progress = own
@@ -1322,7 +1347,7 @@ function updateBreakHall() {
   [...$('#break-hall-seats').children].forEach((button, index) => {
     const seat = BREAK_SEATS[index];
     const occupant = occupied.get(seat.id);
-    const text = seat.name + (occupant === self.id ? ' · 我' : occupant ? ' · 已有人' : '');
+    const text = seat.name + (occupant === 'hall-host' ? ' · 冬梨' : occupant === self.id ? ' · 我' : occupant ? ' · 已有人' : '');
     if (button.textContent !== text) button.textContent = text;
     button.hidden = seat.section !== Number($('#break-hall-section').value);
     button.disabled = Boolean(occupant);

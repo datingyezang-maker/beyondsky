@@ -38,6 +38,13 @@ export function createHabitatAudio(context) {
 
   return {
     volume(value) { master.gain.setTargetAtTime(value, context.currentTime, .08); },
+    animal(type, relativeX = 0) {
+      if (context.state !== 'running') return;
+      const pan = Math.max(-.8, Math.min(.8, relativeX / 6));
+      if (type === 'cat') voice(570, 325, .065, pan, .39, 'triangle');
+      else if (type === 'dog') voice(290, 165, .059, pan, .19, 'triangle');
+      else voice(220, 147, .027, pan, .13, 'sine');
+    },
     update(player, scene, season) {
       if (!player || context.state !== 'running' || context.currentTime < nextCall) return;
       nextCall = context.currentTime + 2.2 + Math.random() * 4.2;
@@ -48,9 +55,13 @@ export function createHabitatAudio(context) {
       const distance = Math.hypot(player.x - emitter.x, player.z - emitter.z);
       const strength = .12 / (1 + distance * .12);
       const pan = Math.max(-.8, Math.min(.8, (emitter.x - player.x) / 17));
-      if (water) voice(185, 122, strength, pan, .31, 'triangle');
+      if (water) {
+        if (Math.random() < .58) voice(185, 122, strength, pan, .31, 'triangle');
+        else voice(720, 145, strength * .55, pan, .16, 'sine');
+      }
       else if (season.rain || season.snow) return;
-      else if (season.phase.id === 'evening') voice(520, 360, strength * .55, pan, .27, 'sine');
+      else if (season.solar?.night ?? (season.phase.id === 'evening')) voice(520, 360, strength * .55, pan, .27, 'sine');
+      else if (season.id === 'summer' && Math.random() < .4) voice(2350, 1900, strength * .38, pan, .42, 'triangle');
       else voice(1060 + Math.random() * 400, 2100, strength * .72, pan, .21, 'sine');
     }
   };

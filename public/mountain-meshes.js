@@ -14,17 +14,18 @@ function surface(points, uv, indices, material, name) {
   return mesh;
 }
 
-export function buildGround(grass, path, stone) {
+export function buildGround(grass, path, stone, painted = false) {
   const ground = [];
   for (let sector = 0; sector < 4; sector++) for (const trail of [false, true]) {
     const points = [], uv = [], indices = [];
     for (let x = -WORLD.islandWidth; x < WORLD.islandWidth; x += 2) for (let z = -WORLD.islandDepth; z < WORLD.islandDepth; z += 2) {
       if (2 * Number(x >= 0) + Number(z >= 0) !== sector) continue;
-      if (!islandContains(x + 1, z + 1) || isTrail(x + 1, z + 1) !== trail) continue;
+      if (!islandContains(x + 1, z + 1) || (isTrail(x + 1, z + 1) || (painted && ((x+30)/14)**2 + ((z+20)/11)**2 < 1)) !== trail) continue;
       const first = points.length / 3;
       for (const [dx, dz] of [[0, 0], [2, 0], [0, 2], [2, 2]]) {
         points.push(x + dx, terrainHeight(x + dx, z + dz), z + dz);
-        uv.push(dx / 2, dz / 2);
+        if (painted) uv.push((x + dx) / 7, (z + dz) / 7);
+        else uv.push(dx / 2, dz / 2);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }
@@ -37,7 +38,8 @@ export function buildGround(grass, path, stone) {
       const first = points.length / 3;
       for (const [x, z, u, v] of [[a, center - 2.6, 0, 0], [b, center - 2.6, 1, 0], [a, center + 2.6, 0, 1], [b, center + 2.6, 1, 1]]) {
         points.push(x, bridgeHeight(x, center) ?? .22, z);
-        uv.push(u, v);
+        if (painted) uv.push((x-riverX(center))/6, (z-center)/6);
+        else uv.push(u, v);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }

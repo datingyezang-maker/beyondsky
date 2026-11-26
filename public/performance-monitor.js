@@ -10,7 +10,7 @@ export function createPerformanceMonitor(panel, probe) {
     debugPanel.hidden = false;
     debugPanel.querySelector('#ecology-density').oninput = event => { debug.density = event.target.valueAsNumber; };
     debugPanel.querySelector('#ecology-ranges').onchange = event => { debug.ranges = event.target.checked; };
-    for (const key of ['weather', 'period']) debugPanel.querySelector('#ecology-' + key).onchange = event => { debug[key] = event.target.value; };
+    for (const key of ['weather','season','hour']) debugPanel.querySelector('#ecology-' + key).onchange = event => { debug[key] = event.target.value; };
     const list = debugPanel.querySelector('#ecology-types');
     list.innerHTML = Object.entries({ bird: '鸟类', insect: '昆虫', land: '陆地', fish: '水生' })
       .map(([id, name]) => `<label><input type="checkbox" data-habitat="${id}" checked>${name}</label>`).join('');
@@ -52,7 +52,7 @@ export function createPerformanceMonitor(panel, probe) {
           [states.join(' / '), Object.entries(typeCounts).map(([name, count]) => name + ' ' + count).join(' · '), `休眠或离屏 ${sleeping}`].filter(Boolean).join('｜');
       }
       metric('chunks', latest.activeChunks === undefined ? '整图' : String(latest.activeChunks));
-      metric('quality', ({ high: '精致', medium: '均衡', low: '流畅', auto: '自动' })[latest.quality]);
+      metric('quality', ({ ultra:'极致', high: '高清', medium: '均衡', low: '流畅', auto: '自动' })[latest.quality]);
       const heap = performance.memory?.usedJSHeapSize;
       metric('heap', Number.isFinite(heap) ? (heap / 1048576).toFixed(1) + ' MiB' : '—');
     }

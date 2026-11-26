@@ -518,3 +518,18 @@
   .ui-world:not(.is-3d) .world-person { width: 31px; height: 44px; }
   .ui-world:not(.is-3d) .world-person svg { width: 31px; height: 44px; }
 }
+
+#leave-immersive {
+  position: fixed;
+  z-index: 80;
+  right: max(1rem, env(safe-area-inset-right));
+  top: max(.75rem, env(safe-area-inset-top));
+  padding: .45em .9em;
+  border: 1px solid #947859;
+  border-radius: .35em;
+  background: #f3ead7ed;
+  color: #54483b;
+}
+.immersive :is(.game-hud,.season-card,.world-map-toggle,.world-map-panel,.game-panel-toggle,.world-hint,.landmark-layer,.trial-controls,.scene-poem,#game-functions,#social-panel,#performance-monitor) {
+  visibility: hidden;
+}
