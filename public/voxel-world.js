@@ -47,17 +47,19 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
   const interior = calmTrial || breakHall || wishGrove;
   let currentSeason = initialSeason || seasonAt(initialTime), followPlayer = true;
   let worldTimeOffset = initialTime - Date.now();
-  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(currentSeason)
-    : breakHall ? (await venueModules.break()).buildBreakLandscape()
-      : calmTrial ? (await venueModules.calm()).buildCalmLandscape(currentSeason)
-        : (await venueModules.world()).buildLargeLandscape(currentSeason);
-  if (!interior) {
-    try {
-      const { loadBridgeMasonry } = await import('./bridge-masonry.js');
-      await loadBridgeMasonry(landscape.root, landscape.ground);
-    } catch (error) {
-      console.warn('石桥外观资源加载失败', error);
-    }
+  let landscape;
+  if (interior) {
+    landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(currentSeason)
+      : breakHall ? (await venueModules.break()).buildBreakLandscape()
+        : (await venueModules.calm()).buildCalmLandscape(currentSeason);
+  } else {
+    const [{ buildLargeLandscape }, { loadBridgeMasonry, loadFlagstones }] = await Promise.all([
+      venueModules.world(), import('./bridge-masonry.js'),
+    ]);
+    const [masonry, flagstones] = await Promise.allSettled([loadBridgeMasonry(), loadFlagstones()]);
+    landscape = buildLargeLandscape(currentSeason, flagstones.status === 'fulfilled' ? flagstones.value : undefined);
+    if (masonry.status === 'fulfilled') landscape.root.add(masonry.value);
+    else console.warn('石桥外观资源加载失败', masonry.reason);
   }
   let quality = qualityLevels.includes(initialQuality) ? initialQuality : (compact ? 'auto' : 'high');
   const detail = () => quality === 'auto' ? (compact ? 'medium' : 'high') : quality === 'ultra' ? 'high' : quality;

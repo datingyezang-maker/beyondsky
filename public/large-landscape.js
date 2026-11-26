@@ -12,7 +12,7 @@ import { calmSeats } from './calm-trial.js';
 import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
 
 
-export function buildLargeLandscape(initialSeason = seasonAt()) {
+export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   const root = new THREE.Group(), batches = new Map(), water = [], clouds = [], summerPlants = [], snowCaps = [];
   root.matrixAutoUpdate = false;
   const put = (kind,x,y,z,w=1,h=1,d=1,turn=0) => { if(!batches.has(kind))batches.set(kind,[]); batches.get(kind).push({x,y,z,w,h,d,turn}); };
@@ -45,9 +45,9 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     return mesh;
   }
   materials.grassSurface = new THREE.MeshLambertMaterial({ map: texture('grass', initialSeason.grass) });
-  const pathMap = texture('pathSurface', fixed.stone);
+  const pathMap = flagstones ?? texture('pathSurface', fixed.stone);
   materials.grassSurface.map.wrapS = materials.grassSurface.map.wrapT = THREE.RepeatWrapping;
-  const bridgeStone = new THREE.MeshLambertMaterial({color:'#c8c0a1'});
+  const bridgeStone = new THREE.MeshLambertMaterial({ map: pathMap });
   const ground = buildGround(materials.grassSurface, pathMap, bridgeStone);
   root.add(...ground);
   const flow = buildFlowingWater();

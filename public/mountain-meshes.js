@@ -14,6 +14,8 @@ function surface(points, uv, indices, material, name) {
   return mesh;
 }
 
+const pavingRepeat = .36;
+
 function groundBlend(grass, pathMap) {
   const width = 384, height = 320;
   const pixels = new Uint8Array(width * height * 4);
@@ -49,13 +51,12 @@ function groundBlend(grass, pathMap) {
         vec2 groundWeights = texture2D(groundMask, vMapUv).rg;
         vec2 groundMetres = vMapUv * vec2(${WORLD.islandWidth * 2}.0, ${WORLD.islandDepth * 2}.0);
         vec3 meadow = texture2D(map, groundMetres * .33).rgb;
-        vec3 paving = texture2D(roadMap, groundMetres * .36).rgb;
+        vec3 paving = texture2D(roadMap, groundMetres * ${pavingRepeat}).rgb;
         vec3 riverbank = mix(meadow * .74, bankTint, .55);
         diffuseColor.rgb *= mix(mix(meadow, riverbank, groundWeights.g), paving,
           groundWeights.r * (1.0 - groundWeights.g * .85));`);
   };
   grass.addEventListener('dispose', () => {
-    pathMap.dispose();
     mask.dispose();
   });
 }
@@ -175,7 +176,7 @@ export function buildGround(grass, pathMap, stone) {
       const first = points.length / 3;
       for (const [x, z] of [[a, center - 2.6], [b, center - 2.6], [a, center + 2.6], [b, center + 2.6]]) {
         points.push(x, bridgeHeight(x, center) ?? .22, z);
-        uv.push((x - riverX(center)) / 3.3, (z - center) / 3.3);
+        uv.push((x + WORLD.islandWidth) * pavingRepeat, (z + WORLD.islandDepth) * pavingRepeat);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }
