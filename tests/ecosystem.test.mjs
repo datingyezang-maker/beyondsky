@@ -1,0 +1,89 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { once } from 'node:events';
+import * as THREE from '../public/vendor/three.module.js';
+import { createEcosystem } from '../public/ecosystem.js';
+import { residents, residentStateAt } from '../public/ecology-config.js';
+import { terrainHeight, mainGroundHeight, LANDMARKS } from '../public/world-layout.js';
+import { BRIDGES, riverX } from '../public/mountain-terrain.js';
+import { canMoveStraight, findPath, nearestWalkable, toNetwork, walkable } from '../public/navigation.js';
+import { seasonAt } from '../public/seasons.js';
+import { buildLargeLandscape } from '../public/large-landscape.js';
+import { createApp } from '../server.mjs';
+
+test('terrain, pickable surfaces and navigation agree at the lake and stone bridges', () => {
+  const world = buildLargeLandscape();
+  world.root.updateMatrixWorld(true);
+  assert.ok(terrainHeight(47, -35) > 6);
+  assert.equal(walkable(riverX(-6), -6), false);
+  assert.equal(walkable(-30, 23), false);
+  for (const z of BRIDGES) {
+    const x = riverX(z);
+    const hit = new THREE.Raycaster(new THREE.Vector3(x, 30, z), new THREE.Vector3(0, -1, 0))
+      .intersectObjects(world.ground)[0].point;
+    assert.ok(Math.abs(hit.y - mainGroundHeight({ x, z })) < .025);
+    assert.equal(walkable(x, z), true);
+  }
+  const origin = nearestWalkable({ x: -22, z: -6 });
+  const goal = nearestWalkable({ x: -7, z: -6 });
+  assert.equal(canMoveStraight(origin, goal), false);
+  const path = findPath(origin, goal);
+  assert.ok(path.length > 1);
+  assert.deepEqual(path.at(-1), goal);
+  assert.ok(path.every((point, index) => canMoveStraight(path[index - 1] ?? origin, point)));
+  for (const { entrance } of LANDMARKS) assert.ok(walkable(entrance.x, entrance.z));
+});
+
+test('all scenes have running ecology and shared resident timelines', () => {
+  const time = Date.parse('2026-11-26T04:00:00Z');
+  const camera = new THREE.PerspectiveCamera(55, 1.5, .1, 150);
+  camera.position.set(22, 22, 38);
+  camera.lookAt(0, 1, -2);
+  camera.updateMatrixWorld(true);
+  for (const [scene, people] of Object.entries(residents)) {
+    const system = createEcosystem(scene);
+    assert.ok(people.length > 0);
+    const poses = people.map(resident => residentStateAt(scene, resident, time, seasonAt(time)));
+    assert.deepEqual(poses, people.map(resident => residentStateAt(scene, resident, time, seasonAt(time))));
+    for (const resident of people) for (let offset = 0; offset < 120_000; offset += 2000) {
+      const at = time + offset;
+      const position = residentStateAt(scene, resident, at, seasonAt(at));
+      assert.ok(Number.isFinite(position.x) && Number.isFinite(position.z));
+      if (scene === 'world') assert.equal(walkable(position.x, position.z), true);
+    }
+    let visible = 0;
+    for (let frame = 0; frame < 90; frame++) {
+      const at = time + frame * 34;
+      const metrics = system.update(frame * .034, .034, at, seasonAt(at), camera, { x: 0, z: 0 }, 'high', true, true);
+      visible += metrics?.visible ?? 0;
+    }
+    if (scene !== 'break') assert.ok(visible > 0);
+  }
+});
+
+test('a pond feed is validated at the shore and delivered to other players', async () => {
+  const server = createApp({ allowGuests: true });
+  server.listen(0, '127.0.0.1');
+  await once(server, 'listening');
+  const endpoint = `http://127.0.0.1:${server.address().port}`;
+  const post = (url, body, token) => fetch(endpoint + url, {
+    method: 'POST', headers: token ? { Authorization: 'Bearer ' + token } : {},
+    body: JSON.stringify(body)
+  });
+  try {
+    const a = await (await post('/api/join', { name: 'A' })).json();
+    const b = await (await post('/api/join', { name: 'B' })).json();
+    const shore = await post('/api/action', { type: 'move', ...toNetwork(-30, 13) }, a.token);
+    assert.equal(shore.status, 200);
+    const headers = { Authorization: 'Bearer ' + b.token };
+    const before = await (await fetch(endpoint + '/api/poll', { headers })).json();
+    await new Promise(resolve => setTimeout(resolve, 90));
+    assert.equal((await post('/api/action', { type: 'pond-feed', x: -29, z: 23 }, a.token)).status, 200);
+    const after = await (await fetch(endpoint + '/api/poll?after=' + before.cursor, { headers })).json();
+    assert.ok(after.events.some(event => event.type === 'pond-feed' && event.data.x === -29));
+    assert.equal((await post('/api/action', { type: 'pond-feed', x: 0, z: 0 }, b.token)).status, 400);
+  } finally {
+    server.closeAllConnections();
+    await new Promise(resolve => server.close(resolve));
+  }
+});

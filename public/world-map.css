@@ -1,0 +1,88 @@
+.season-card{position:fixed;top:206px;left:25px;z-index:5;display:flex;gap:10px;align-items:center;background:#f9fcece8;border:1px solid #c8d9b8;padding:12px 15px;border-radius:6px;box-shadow:0 5px 20px #56744818;pointer-events:none}.season-card>span{font-size:30px;color:#b49c71}.season-card strong{font:18px var(--serif);display:block;color:#648357}.season-card small{display:block;font-size:11px;color:#94a281;margin-top:3px}.view-tools{max-width:485px}.world-map-toggle{position:fixed;right:25px;bottom:26px;z-index:7;border:1px solid #afc39c;border-radius:5px;padding:11px 18px;background:#f8fdeced;color:#5b7b50;font-size:13px;box-shadow:0 6px 18px #53744a22}.game-tools-note{display:none}.world-map-panel{position:fixed;right:25px;top:96px;bottom:95px;width:390px;z-index:9;padding:20px;background:#fbfff0f2;border:1px solid #c2d3b0;border-radius:9px;box-shadow:0 15px 45px #49624230;overflow:auto;backdrop-filter:blur(16px)}.world-map-panel[hidden]{display:none}.map-title{display:flex;align-items:center;justify-content:space-between}.map-title h2{font:23px var(--serif);margin:0}.map-title>button{font-size:25px;color:#8e9e7c}.world-map-panel>p{font-size:12px;color:#95a583;margin:9px 0 15px}.map-svg{display:block;width:100%;border:1px solid #d4e0c4;border-radius:5px;background:#dfead2}.map-svg text{font:11px "Microsoft YaHei",sans-serif;fill:#52734c}.map-svg .map-place{cursor:pointer}.map-svg .map-place:hover circle{fill:#cadcae;stroke:#527844}.map-svg .map-place circle{fill:#f8fbe9;stroke:#a7bf91;stroke-width:1.5}.map-svg .map-player{fill:#bd8573;stroke:#fffbe7;stroke-width:2;pointer-events:none}.map-landmarks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:15px 0}.map-landmarks button{text-align:left;padding:9px 10px;border:1px solid #dae5cb;border-radius:4px;background:#f1f6e5;color:#648257;font-size:13px}.map-landmarks button small{display:block;font-size:10px;color:#9aa987;margin-top:2px}.map-note{font-size:11px;color:#9ba78c}.season-spring .season-card>span{color:#ce96ac}.season-summer .season-card>span{color:#7ca894}.season-autumn .season-card>span{color:#bb8d57}.season-winter .season-card>span{color:#91adbd}.season-winter .game-hud{background:linear-gradient(#f3f8f4ec,#edf3f0b8)}.season-autumn .game-hud{background:linear-gradient(#faf2e2ed,#f4ecd8b5)}
+@media(max-width:800px){.season-card{top:187px;left:15px;padding:9px 11px;max-width:230px}.season-card strong{font-size:16px}.season-card small{font-size:10px}.season-card>span{font-size:25px}.view-tools{max-width:calc(100% - 30px);flex-wrap:wrap}.view-tools button{padding:6px 9px;font-size:11px}.world-map-toggle{right:15px;bottom:99px;padding:8px 12px;font-size:12px}.world-map-panel{right:15px;top:83px;bottom:143px;width:min(390px,calc(100% - 30px));padding:16px}.world-hint{bottom:151px;font-size:10px}.map-landmarks{gap:6px}.map-landmarks button{padding:7px 9px}}
+@media(max-height:650px){.season-card{top:180px;padding:7px 11px}.season-card #season-weather{display:none}.world-map-panel{top:83px;bottom:87px}.map-landmarks{grid-template-columns:repeat(4,1fr)}.map-landmarks button small{display:none}.world-map-panel #world-map-drawing{max-width:280px;margin:auto}}
+
+/* Keep frequently used controls around the scene and settings in one menu. */
+.game-hud,
+.season-autumn .game-hud,
+.season-winter .game-hud {
+  height: 56px;
+  padding: 0 22px;
+  background: #fafbed;
+  backdrop-filter: none;
+}
+.game-brand strong { font-size: 21px; }
+.game-brand img { width: 32px; height: 32px; }
+.scene-top { top: 70px; }
+.season-card { top: 118px; }
+.game-hud .game-nav { display: flex; flex-direction: row; }
+#game-menu { position: relative; }
+#game-menu > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  list-style: none;
+  cursor: pointer;
+  border: 1px solid #aebf9b;
+  border-radius: 5px;
+  padding: 6px 14px;
+  background: #f2f6e7;
+  color: #4f7048;
+  font-size: 14px;
+}
+#game-menu > summary::-webkit-details-marker { display: none; }
+#game-menu > summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#game-menu[open] > summary::after { transform: translateY(2px) rotate(225deg); }
+.game-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: min(300px, calc(100vw - 30px));
+  max-height: calc(100dvh - 70px);
+  overflow: auto;
+  padding: 10px;
+  background: #fbfcee;
+  border: 1px solid #bacbae;
+  border-radius: 7px;
+  box-shadow: 0 8px 22px #32492d29;
+}
+.game-menu-panel #game-character-name {
+  display: block;
+  overflow-wrap: anywhere;
+  padding: 5px 8px 8px;
+  font-weight: 600;
+}
+.game-menu-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  padding: 5px 0;
+  border-top: 1px solid #dce5d0;
+}
+.game-menu-group > :is(button, a), .game-menu-group #social-toggle {
+  display: block;
+  text-align: left;
+  background: transparent;
+  color: #41613b;
+  border: 0;
+  border-radius: 4px;
+  padding: 7px 8px;
+  font-size: 13px;
+}
+.game-menu-group > :is(button, a):hover, .game-menu-group #social-toggle:hover { background: #e7eedb; }
+.game-menu-panel #render-status { font-size: 11px; padding: 4px 8px; }
+.game-panel-toggle, .world-map-toggle, .scene-toolbar { backdrop-filter: none; }
+.scene-toolbar { background: #f8fae9; }
+.world-hint { display: none; }
+@media (max-width:800px) {
+  .game-hud { padding: 0 15px; }
+  .scene-top { left: 15px; }
+  .season-card { left: 15px; }
+  .scene-toolbar { bottom: 20px; }
+}

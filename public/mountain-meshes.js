@@ -1,0 +1,96 @@
+import * as THREE from './vendor/three.module.js';
+import { WORLD, terrainHeight } from './world-layout.js';
+import { BRIDGES, bridgeHeight, islandContains, isTrail, RIVER_Y, riverHalfWidth, riverX } from './mountain-terrain.js';
+
+function surface(points, uv, indices, material, name) {
+  const shape = new THREE.BufferGeometry();
+  shape.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
+  shape.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  shape.setIndex(indices);
+  shape.computeVertexNormals();
+  const mesh = new THREE.Mesh(shape, material);
+  mesh.name = name;
+  mesh.matrixAutoUpdate = false;
+  return mesh;
+}
+
+export function buildGround(grass, path, stone) {
+  const ground = [];
+  for (let sector = 0; sector < 4; sector++) for (const trail of [false, true]) {
+    const points = [], uv = [], indices = [];
+    for (let x = -WORLD.islandWidth; x < WORLD.islandWidth; x += 2) for (let z = -WORLD.islandDepth; z < WORLD.islandDepth; z += 2) {
+      if (2 * Number(x >= 0) + Number(z >= 0) !== sector) continue;
+      if (!islandContains(x + 1, z + 1) || isTrail(x + 1, z + 1) !== trail) continue;
+      const first = points.length / 3;
+      for (const [dx, dz] of [[0, 0], [2, 0], [0, 2], [2, 2]]) {
+        points.push(x + dx, terrainHeight(x + dx, z + dz), z + dz);
+        uv.push(dx / 2, dz / 2);
+      }
+      indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
+    }
+    ground.push(surface(points, uv, indices, trail ? path : grass, `terrain-${sector}-${trail ? 'path' : 'meadow'}`));
+  }
+  const points = [], uv = [], indices = [];
+  for (const center of BRIDGES) {
+    for (let i = 0; i < 12; i++) {
+      const a = riverX(center) - 6.6 + i * 1.1, b = a + 1.1;
+      const first = points.length / 3;
+      for (const [x, z, u, v] of [[a, center - 2.6, 0, 0], [b, center - 2.6, 1, 0], [a, center + 2.6, 0, 1], [b, center + 2.6, 1, 1]]) {
+        points.push(x, bridgeHeight(x, center) ?? .22, z);
+        uv.push(u, v);
+      }
+      indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
+    }
+  }
+  ground.push(surface(points, uv, indices, stone, 'arched-stone-bridges'));
+  for (const mesh of ground) mesh.receiveShadow = true;
+  return ground;
+}
+
+export function buildFlowingWater() {
+  const time = { value: 0 }, sky = { value: new THREE.Color('#b9d8d6') }, detail = { value: 1 };
+  const material = new THREE.MeshLambertMaterial({ color: '#68aeb1', side: THREE.DoubleSide, emissive: '#3b6c75', emissiveIntensity: .27 });
+  const animateSurface = shader => {
+    Object.assign(shader.uniforms, { flowTime: time, reflectedSky: sky, rippleDetail: detail });
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 flowUv;')
+      .replace('#include <uv_vertex>', '#include <uv_vertex>\nflowUv = uv;');
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>',
+      '#include <common>\nvarying vec2 flowUv; uniform float flowTime, rippleDetail; uniform vec3 reflectedSky;')
+      .replace('#include <opaque_fragment>', `
+        float wave = sin(flowUv.y * 132.0 - flowTime * 2.9 + sin(flowUv.x * 14.0) * 1.4);
+        float rip = smoothstep(.64, 1.0, wave) * rippleDetail;
+        float foam = smoothstep(.9, 1.0, abs(flowUv.x * 2.0 - 1.0));
+        float shine = pow(1.0 - abs(sin(flowUv.y * 3.14159)), 2.0);
+        outgoingLight = mix(outgoingLight, reflectedSky, clamp(.16 + rip * .38 + shine * .25 + foam * .12, 0.0, .8));
+        #include <opaque_fragment>
+      `);
+  };
+  material.onBeforeCompile = animateSurface;
+  const points = [], uv = [], indices = [];
+  for (let row = 0; row <= 46; row++) {
+    const z = -46 + row * 2;
+    for (const side of [-1, 1]) {
+      points.push(riverX(z) + side * (riverHalfWidth(z) + .45), RIVER_Y, z);
+      uv.push((side + 1) / 2, row / 46);
+    }
+    if (row < 46) {
+      const i = row * 2;
+      indices.push(i, i + 2, i + 1, i + 1, i + 2, i + 3);
+    }
+  }
+  const river = surface(points, uv, indices, material, 'mountain-river');
+  const fall = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 6.7), material);
+  fall.name = 'mountain-waterfall';
+  fall.rotation.z = Math.PI;
+  fall.position.set(riverX(-42), 3.02, -42);
+  return {
+    objects: [river, fall],
+    reflect(surfaceMaterial) { surfaceMaterial.onBeforeCompile = animateSurface; },
+    setSeason(season) { material.color.set(season.water); },
+    update(t, color, quality) {
+      time.value = t;
+      sky.value.copy(color);
+      detail.value = quality === 'low' ? .4 : 1;
+    }
+  };
+}

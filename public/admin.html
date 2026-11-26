@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.js"></script>
+  <title>游戏数据 · 天外天</title>
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="/"><img src="/assets/mark.svg" alt="" width="36" height="36">天外天<span>管理后台</span></a>
+    <a href="/" class="back">返回大厅 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <div class="page-heading">
+      <h1>玩家活动</h1>
+      <div id="controls" class="controls" hidden>
+        <label>统计范围 <select id="days"><option value="1">今天</option><option value="7" selected>近 7 天</option><option value="30">近 30 天</option></select></label>
+        <button id="refresh" type="button">刷新数据</button>
+      </div>
+    </div>
+    <p class="status" id="status" role="status">正在读取数据…</p>
+    <a id="sign-in" class="login" href="/login?next=admin" hidden>登录管理账号</a>
+    <div id="dashboard" hidden>
+      <section class="summary" aria-label="活动概况">
+        <article><h2>当前在线</h2><strong id="online-count">0</strong><p id="online-devices"></p></article>
+        <article><h2>登录次数</h2><strong id="login-count">0</strong><p>含注册后的首次登录</p></article>
+        <article><h2>登录账号</h2><strong id="unique-count">0</strong><p>同一账号只计一次</p></article>
+        <article><h2>移动端登录</h2><strong id="mobile-count">0</strong><p id="mobile-share"></p></article>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><h2>登录趋势</h2><ul class="legend" aria-label="设备图例"><li class="mobile">移动端</li><li class="desktop">桌面端</li><li class="unknown">未知设备</li></ul></div>
+        <div id="trend" class="trend"></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><h2>当前在线玩家</h2><small>已连接游戏世界</small></div>
+        <div class="table-scroll"><table><thead><tr><th>账号</th><th>角色</th><th>所在场景</th><th>设备</th><th>进入时间</th></tr></thead><tbody id="online"></tbody></table></div>
+      </section>
+      <section class="panel">
+        <div class="section-heading"><h2>最近登录</h2><small>所选范围内最新 100 条</small></div>
+        <div class="table-scroll"><table><thead><tr><th>账号</th><th>显示名称</th><th>设备</th><th>方式</th><th>登录时间</th></tr></thead><tbody id="logins"></tbody></table></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,161 @@
+import * as THREE from './vendor/three.module.js';
+import { WISH_GROVE } from './wish-grove.js';
+import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
+
+export function buildWishLandscape() {
+  const root = new THREE.Group();
+  const cube = new THREE.BoxGeometry();
+  const blockMaterial = new THREE.MeshLambertMaterial({ color: '#ffffff', flatShading: true });
+  const matrix = new THREE.Matrix4();
+  const color = new THREE.Color();
+  const pieces = [], blossoms = [];
+  const block = (tint, x, y, z, w, h, d) => pieces.push({ tint, x, y, z, w, h, d });
+  const { tree } = WISH_GROVE;
+  const pinks = ['#d36e98', '#eb95b2', '#f5afc6', '#ffc9d5', '#f7dbe2'];
+  const tags = ['#ad3448', '#e25a69', '#ca5f83', '#f6bd64', '#fff0d0'];
+  const fraction = value => value - Math.floor(value);
+  const timber = new THREE.MeshLambertMaterial({ color: '#77505a' });
+  const wood = new THREE.CylinderGeometry(1, 1, 1, 7);
+  const up = new THREE.Vector3(0, 1, 0);
+  function branch(from, to, width) {
+    const direction = new THREE.Vector3().subVectors(to, from);
+    const bough = new THREE.Mesh(wood, timber);
+    bough.position.copy(from).lerp(to, .5);
+    bough.quaternion.setFromUnitVectors(up, direction.clone().normalize());
+    bough.scale.set(width, direction.length() + .24, width);
+    root.add(bough);
+  }
+  block('#84936f', 0, -.31, -2.5, 36, .60, 41);
+  block('#5d6862', 0, -1.46, -2.5, 36, 1.7, 41);
+  for (let z = 16; z >= -3; z -= 1.6) {
+    block('#d4c1ab', 0, .014, z, 4.1, .026, 1.5);
+  }
+  const plaza = new THREE.Mesh(new THREE.RingGeometry(3.65, 4.8, 20).rotateX(-Math.PI / 2),
+    new THREE.MeshLambertMaterial({ color: '#b69b98' }));
+  plaza.position.set(tree.x, .012, tree.z);
+  root.add(plaza);
+  for (const x of [-3, 3]) {
+    block('#79575d', x, 1.85, 12, .52, 3.7, .52);
+    block('#c5ae98', x, .22, 12, .88, .44, .88);
+    block('#79575d', x * .8, 3.25, 12, 1.4, .12, .15);
+    block('#ffd697', x * .6, 2.91, 12, .54, .65, .54);
+  }
+  block('#79575d', 0, 3.7, 12, 7.4, .36, .62);
+  const gateRoof = new THREE.Mesh(createEaveGeometry(), new THREE.MeshLambertMaterial({ color: '#506c65', flatShading: true }));
+  gateRoof.position.set(0, 3.94, 12);
+  gateRoof.scale.set(8.2, 1.43, 2.4);
+  root.add(gateRoof);
+  for (let i = 0; i < 112; i++) {
+    const x = -16.5 + 33 * fraction(i * .618), z = -21 + 38 * fraction(i * .412);
+    if (Math.abs(x) < 2.4 || Math.hypot(x, z - tree.z) < 4.9) continue;
+    block(i % 3 ? '#cd9aab' : '#95a17b', x, .10, z, .2 + i % 4 * .09, .17, .32);
+  }
+  branch(new THREE.Vector3(0, 0, tree.z), new THREE.Vector3(-.5, 7.6, tree.z), 1.34);
+  branch(new THREE.Vector3(-.5, 6.8, tree.z), new THREE.Vector3(.65, 12.5, tree.z - .6), .94);
+  const boughs = [];
+  for (let i = 0; i < 11; i++) {
+    const angle = i * Math.PI * 2 / 11;
+    const dx = Math.cos(angle), dz = Math.sin(angle);
+    const length = 5.6 + i % 3 * 1.05;
+    const y = 5.6 + i % 4 * .94;
+    const from = new THREE.Vector3(-.3, y, tree.z);
+    const tip = new THREE.Vector3(dx * length, y + 2.5, tree.z + dz * length);
+    branch(from, tip, .36 + (i % 3) * .05);
+    boughs.push({ from, tip });
+    for (let j = 0; j < 12; j++) {
+      const u = fraction(j * .618 + i * .13) - .5;
+      const v = fraction(j * .754 + i * .26) - .5;
+      const size = 1.85 + (j % 5) * .32;
+      blossoms.push({ tint: pinks[(i + j) % pinks.length], x: tip.x + u * 4.4,
+        y: tip.y + 1.75 + Math.cos(j * 2.7) * 1.28,
+        z: tip.z + v * 4.1, w: size, h: 1.12 + (j % 4) * .32, d: size * .95 });
+    }
+  }
+  for (let i = 0; i < 27; i++) {
+    const angle = i * 2.4, radius = (i % 6) * .62;
+    blossoms.push({ tint: pinks[i % pinks.length], x: Math.cos(angle) * radius, y: 12.4 + Math.cos(i) * 1.7,
+      z: tree.z + Math.sin(angle) * radius, w: 2.35, h: 1.65, d: 2.23 });
+  }
+  for (const [shape, items] of [[cube, pieces], [createCanopyGeometry(), blossoms]]) {
+    const mesh = new THREE.InstancedMesh(shape, blockMaterial, items.length);
+    items.forEach(({ tint, x, y, z, w, h, d }, index) => {
+      mesh.setMatrixAt(index, matrix.makeScale(w, h, d).setPosition(x, y, z));
+      mesh.setColorAt(index, color.set(tint));
+    });
+    root.add(mesh);
+  }
+
+  let ornaments, distantTags, capacity = 0, previousCount = 0, distant = false;
+  const anchor = new THREE.Vector3();
+  const ornamentBounds = new THREE.Box3();
+  for (const { from, tip } of boughs) ornamentBounds.expandByPoint(from).expandByPoint(tip);
+  ornamentBounds.min.add(new THREE.Vector3(-.2, -2.7, -.1));
+  ornamentBounds.max.add(new THREE.Vector3(.2, 0, .1));
+  const ornamentSphere = ornamentBounds.getBoundingSphere(new THREE.Sphere());
+  function setWishCount(count) {
+    if (count === previousCount) return;
+    if (count > capacity) {
+      capacity = Math.max(32, 2 ** Math.ceil(Math.log2(count)));
+      if (ornaments) {
+        root.remove(ornaments, distantTags);
+        ornaments.dispose();
+        distantTags.dispose();
+      }
+      ornaments = new THREE.InstancedMesh(cube, blockMaterial, capacity * 3);
+      ornaments.name = 'wish-ornaments';
+      distantTags = new THREE.InstancedMesh(cube, blockMaterial, capacity);
+      distantTags.name = 'distant-wish-tags';
+      for (const batch of [ornaments, distantTags]) {
+        batch.boundingSphere = ornamentSphere;
+        batch.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      }
+      ornaments.visible = !distant;
+      distantTags.visible = distant;
+      root.add(ornaments, distantTags);
+      previousCount = 0;
+    }
+    for (let i = previousCount; i < count; i++) {
+      const bough = boughs[i % boughs.length];
+      const along = .42 + .52 * fraction(Math.floor(i / boughs.length) * .618 + i * .137);
+      anchor.copy(bough.from).lerp(bough.tip, along);
+      const length = .48 + fraction(i * .381) * 1.5;
+      const cordEnd = anchor.y - length;
+      ornaments.setMatrixAt(i * 3, matrix.makeScale(.035, length, .035).setPosition(anchor.x, anchor.y - length / 2, anchor.z));
+      ornaments.setColorAt(i * 3, color.set('#b66560'));
+      ornaments.setMatrixAt(i * 3 + 1, matrix.makeScale(.35, .68, .075).setPosition(anchor.x, cordEnd - .32, anchor.z));
+      distantTags.setMatrixAt(i, matrix);
+      color.set(tags[i % tags.length]);
+      ornaments.setColorAt(i * 3 + 1, color);
+      distantTags.setColorAt(i, color);
+      ornaments.setMatrixAt(i * 3 + 2, matrix.makeScale(.23, .026, .082).setPosition(anchor.x, cordEnd - .49, anchor.z));
+      ornaments.setColorAt(i * 3 + 2, color.set('#fff1ba'));
+    }
+    for (const [batch, perWish] of [[ornaments, 3], [distantTags, 1]]) {
+      batch.count = count * perWish;
+      if (count <= previousCount) continue;
+      if (!previousCount) batch.instanceColor.setUsage(THREE.DynamicDrawUsage);
+      for (const attribute of [batch.instanceMatrix, batch.instanceColor]) {
+        const stride = perWish * attribute.itemSize;
+        attribute.addUpdateRange(previousCount * stride, (count - previousCount) * stride);
+        attribute.needsUpdate = true;
+      }
+    }
+    previousCount = count;
+  }
+  const treeCenter = new THREE.Vector3(tree.x ?? 0, 10, tree.z);
+  function updateDetail(camera, quality) {
+    const switchDistance = quality === 'low' ? 23 : quality === 'medium' ? 33 : 48;
+    const limit = switchDistance + (distant ? -3 : 3);
+    distant = camera.distanceToSquared(treeCenter) > limit * limit;
+    if (!ornaments) return;
+    ornaments.visible = !distant;
+    distantTags.visible = distant;
+  }
+  return {
+    root, setWishCount, updateDetail, setSeason() {}, occluders: [], clouds: [], water: [],
+    landmarks: [
+      { type: 'wish-tree', name: '许愿树', x: 0, y: 7.5, z: -1 },
+      { type: 'wish-exit', name: '返回主世界', x: 0, y: 4.55, z: 12 }
+    ]
+  };
+}

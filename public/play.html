@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#dce8ce"><meta name="description" content="天外天，一处可以独处，也可以相遇的像素 3D 庭院。">
+  <title>天外天 · 山间世界</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/mark.svg"><link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/voxel.css">
+  <link rel="stylesheet" href="/game.css">
+  <link rel="stylesheet" href="/world-map.css">
+  <link rel="stylesheet" href="/calm-trial.css"><link rel="stylesheet" href="/illustrated-ui.css">
+  <link rel="modulepreload" href="/app.js">
+  <link rel="modulepreload" href="/avatar-icon.js">
+  <link rel="modulepreload" href="/navigation.js">
+  <link rel="modulepreload" href="/world-layout.js">
+  <link rel="modulepreload" href="/seasons.js">
+  <link rel="modulepreload" href="/break-hall.js">
+  <link rel="modulepreload" href="/calm-trial.js">
+  <link rel="modulepreload" href="/vendor/three.core.js">
+  <link rel="modulepreload" href="/vendor/three.module.js">
+  <link rel="modulepreload" href="/world3d.js">
+  <link rel="modulepreload" href="/voxel-world.js">
+  <link rel="modulepreload" href="/vendor/addons/controls/OrbitControls.js">
+  <link rel="modulepreload" href="/vendor/addons/geometries/RoundedBoxGeometry.js">
+</head>
+<body class="ui-world">
+  <header class="game-hud">
+    <a class="game-brand" href="/"><img src="/assets/mark.svg" alt=""><strong>天外天</strong></a>
+    <nav class="game-nav" aria-label="游戏导航">
+      <a id="scene-exit" class="panel-close" href="/play.html" aria-label="返回主世界" title="返回主世界" hidden>×</a>
+      <details id="game-menu">
+        <summary>菜单</summary>
+        <div class="game-menu-panel">
+          <div class="panel-heading"><div id="game-character-name">正在进入世界…</div><button class="panel-close" id="game-menu-close" type="button" aria-label="关闭菜单">×</button></div>
+          <div class="game-menu-group">
+            <button id="begin-visit" type="button" data-open="visit">选一处歇脚</button>
+            <a href="/characters">我的角色</a><a href="/settings">个人设置</a>
+            <button id="invite-button" type="button">邀友同游</button>
+            <button id="messages-toggle" class="inbox-command" type="button">消息</button><button id="social-toggle" type="button" aria-controls="social-panel" aria-expanded="false">同游与聊天</button><button id="sound-toggle" type="button">环境音 · 关闭</button>
+          </div>
+          <div class="game-menu-group">
+            <button id="portrait-button" disabled>人物近景</button><button id="quality-button" disabled>画质 · 精致</button>
+            <button id="locate-player" disabled>回到角色</button><button id="depth-preview" type="button" disabled>透视演示</button><button id="overview-world" disabled>全景</button><button id="enable-3d" type="button" hidden>重试 3D</button>
+          </div>
+          <div class="game-menu-group"><a href="/">返回大厅</a></div>
+          <label class="ambience-control">环境音量 <input id="ambience-volume" type="range" min="0" max="1" step=".05" value=".6"></label>
+          <div id="render-status" role="status">等待进入庭院…</div>
+        </div>
+      </details>
+    </nav>
+  </header>
+  <button class="game-panel-toggle" id="calm-guide-toggle" type="button" aria-controls="calm-trial-guide" aria-expanded="false" hidden>展开静心堂</button>
+  <section id="calm-trial-guide" hidden aria-labelledby="trial-title">
+    <div class="panel-heading"><h2 id="trial-title">静心堂</h2><button class="panel-close" id="calm-guide-close" type="button" aria-label="关闭静心堂面板">×</button></div>
+    <p id="trial-progress" aria-live="polite">正在打开山门…</p>
+    <div class="trial-controls">
+      <button id="trial-walk" type="button" disabled>沿路去静心堂</button>
+      <button id="trial-invite" type="button" disabled>邀请朋友</button>
+      <div id="trial-seats" hidden>
+        <button data-trial-seat="west" type="button">坐左席</button>
+        <button data-trial-seat="east" type="button">坐右席</button>
+      </div>
+      <button id="trial-stand" type="button" hidden>起身</button>
+      <button id="trial-sound" type="button" aria-pressed="false" hidden>开启风声</button>
+      <button id="hall-breathe" type="button" hidden>呼吸练习</button>
+    </div>
+  </section>
+  <div id="break-hall-shortcuts" class="trial-controls" hidden>
+    <button id="break-hall-toggle" type="button" aria-controls="break-hall-guide" aria-expanded="false">选座</button>
+    <button id="break-hall-reset-view" type="button" disabled>重置视角</button>
+    <button id="break-hall-exit" type="button">返回主世界</button>
+  </div>
+  <button id="wish-grove-toggle" class="game-panel-toggle" type="button" aria-controls="wish-grove-shortcuts" aria-expanded="false" hidden>展开许愿树</button>
+  <section id="wish-grove-shortcuts" hidden aria-label="许愿树庭院">
+    <div class="wish-grove-title panel-heading"><strong>许愿树</strong><span id="wish-grove-count" aria-live="polite">正在读取心愿…</span><button id="wish-grove-close" class="panel-close" type="button" aria-label="关闭许愿树面板">×</button></div>
+    <div class="trial-controls">
+      <button type="button" id="wish-grove-open">挂心愿 · 看心愿</button>
+      <button type="button" id="wish-grove-exit">返回主世界</button>
+    </div>
+  </section>
+  <section id="break-hall-guide" hidden aria-labelledby="break-hall-title">
+    <div class="panel-heading"><h2 id="break-hall-title">商K · 摸鱼厅</h2><button class="panel-close" id="break-hall-close" type="button" aria-label="关闭选座面板">×</button></div>
+    <p id="break-hall-progress">正在进入内场…</p>
+    <p class="break-stage-label">手头的事先搁一搁，听晚棠唱一曲。</p>
+    <div class="trial-controls break-hall-actions">
+      <button id="break-hall-music" type="button" aria-pressed="false">听晚棠演唱</button>
+      <button id="break-hall-fullscreen" type="button" hidden>全屏</button>
+    </div>
+    <label for="break-hall-section">座位区</label>
+    <select id="break-hall-section">
+      <option value="0">前排 · 1–4 排</option>
+      <option value="1">中排 · 5–8 排</option>
+      <option value="2">后排 · 9–12 排</option>
+    </select>
+    <div class="trial-controls" id="break-hall-seats" aria-label="当前可选座位"></div>
+    <button class="secondary" id="break-hall-stand" type="button" hidden>起身</button>
+  </section>
+  <button class="game-panel-toggle" id="functions-toggle" type="button" aria-controls="game-functions" aria-expanded="false">庭院手记</button>
+  <section class="season-card" aria-label="当前季节"><span id="season-symbol">✿</span><div><strong id="season-title">山间四时</strong><small id="season-weather">正在与山间时间同步…</small><small id="season-clock">北京时间 · 每 6 小时一季</small></div></section>
+  <button class="world-map-toggle" id="world-map-toggle" aria-expanded="false">山间地图 · M</button>
+  <aside class="world-map-panel" id="world-map-panel" hidden><div class="map-title panel-heading"><h2>天外天 · 山间地图</h2><button class="panel-close" id="world-map-close" type="button" aria-label="关闭地图">×</button></div><p>点击地点，自动沿路前往。到达后打开模块。</p><div id="world-map-drawing"></div><div class="map-landmarks" id="map-landmarks"></div><small class="map-note">可探索区域 96 × 72 · 右键拖动平移视角</small></aside>
+  <aside class="game-functions" id="game-functions" hidden><div class="panel-heading"><h2>庭院手记</h2><button class="panel-close" id="functions-close" type="button" aria-label="关闭庭院手记">×</button></div><div class="game-functions-grid"><button data-open="visit">选一处歇脚</button><button data-open="mood">观心台</button><button data-open="wish">许愿树</button><button data-open="letter">时间信箱</button><button data-open="library">藏书楼</button><button data-open="release">放下池</button><button data-open="listen">忘忧阁</button><button data-open="home">我的记录</button></div></aside>
+  <span class="game-tools-note">拖动视角 · 滚轮缩放 · 方向键移动</span>
+  <aside class="sidebar">
+    <a class="brand" href="/" aria-label="天外天首页"><img src="/assets/mark.svg" alt=""><span>天外天<small>BEYOND THE SKY</small></span></a>
+    <div class="side-caption">云纹作印 · 心安为庭</div>
+    <nav aria-label="庭院导航">
+      <button class="nav-item active" data-open="world"><span>⌂</span>山间庭院<small>此刻</small></button>
+      <button class="nav-item" data-open="avatar"><span>♙</span>我的人物</button>
+      <div class="nav-divider">在这里，慢一点</div>
+      <button class="nav-item" data-open="mood"><span>☾</span>观心台</button>
+      <button class="nav-item" data-open="wish"><span>♧</span>许愿树</button>
+      <button class="nav-item" data-open="letter"><span>✉</span>时间信箱</button>
+      <button class="nav-item" data-open="library"><span>▤</span>藏书楼</button>
+      <button class="nav-item" data-open="release"><span>❧</span>放下池</button>
+      <button class="nav-item" data-open="listen"><span>☏</span>忘忧阁</button>
+    </nav>
+    <button class="private-card" data-open="home"><span>我的小院</span><p>把日子，过成自己的风景。</p><i>☘</i></button>
+    <div class="side-bottom"><span class="season-dot"></span>山间初夏 <span>·</span> 宜相遇</div>
+  </aside>
+  <main>
+    <section class="page-heading"><div><div class="eyebrow">BEYOND THE SKY · CLOUD & JADE</div><h1>山路还长，今日可以慢走。</h1><p>过了山门，沿石径往里走。见到喜欢的地方，就停一会儿。</p></div><div class="weather"><span>☀</span><div>竹风 · 日暖<small>青瓷色的风，正经过庭院</small></div></div></section>
+    <section class="courtyard" aria-label="可交互的山间庭院">
+      <div class="scene-top"><span class="location-pill"><span class="live-dot"></span><b id="room-label">天外天 · 主世界</b><span class="pill-divider"></span><span id="online-count">尚未入院</span></span></div>
+      <div class="world" id="world" tabindex="0" aria-label="点击庭院地面移动人物，方向键也可移动">
+        <div id="world-surface" class="world-surface">
+          <div class="trial-route-fallback" aria-label="静心堂路线简图"><span>静心堂</span><span>山门</span></div>
+          <div id="break-floor-fallback" class="break-floor-fallback" aria-hidden="true"><span>舞台 · 晚棠</span></div>
+          <div class="wish-grove-fallback" aria-hidden="true"></div>
+          <img class="world-art" src="/assets/courtyard.svg" alt="云海环绕的青瓦庭院，樱花、听雨亭与许愿树静立山间" draggable="false">
+          <button class="place place-wish" data-open="wish"><i>♧</i>许愿树</button><button class="place place-calm" type="button"><i>≈</i>静心堂</button><button class="place place-book" data-open="library"><i>▤</i>藏书楼</button>
+          <div id="people-layer"></div><div id="destination" hidden></div>
+          <div class="scene-poem">山里起了风，<br>石阶上落了几片叶。</div>
+        </div>
+      </div>
+      <div class="world-hint"><span>✧</span><span id="world-hint-text">拖动环顾 · 滚轮缩放 · 点击草地漫步 · 点击地标探索</span></div>
+      <div id="graphics-notice" class="graphics-notice panel-heading" hidden><span role="status"></span><button id="graphics-retry" class="secondary" type="button" hidden>重试</button><button id="graphics-close" class="panel-close" type="button" aria-label="关闭图形提示">×</button></div>
+      <div class="scene-toolbar"><button data-action="wave"><span>♧</span>打招呼</button><button data-action="sit"><span>☾</span>坐一会</button><button data-action="tea"><span>♨</span>喝咖啡</button></div>
+      <div id="entry-overlay" class="entry-overlay"><div class="entry-card"><span class="entry-symbol">✧</span><div><strong>正在为你推开山门…</strong><p>首次进入可能需要片刻加载。</p></div><button class="primary" id="entry-retry" type="button" hidden>重新连接</button><a class="primary" id="entry-back" href="/characters">返回角色选择</a><a class="panel-close" id="entry-close" href="/characters" aria-label="退出入场" title="退出入场">×</a></div></div>
+    </section>
+    <section class="under-world"><article class="mood-card"><div class="card-heading"><div><span class="eyebrow">A MOMENT FOR YOURSELF</span><h2>今天，心里是什么天气？</h2></div><span class="little-sun">☀</span></div><div class="mood-options" id="quick-moods"><button data-mood="晴朗"><span>☀</span>晴朗</button><button data-mood="平静"><span>☁</span>平静</button><button data-mood="低落"><span>☂</span>低落</button><button data-mood="有点累"><span>☾</span>有点累</button><button data-mood="说不清"><span>✧</span>说不清</button></div><div class="card-foot">不必总是晴天，每一种心情都值得被安放。<button data-open="mood">写一笔心情</button></div></article><article class="daily-card"><span class="eyebrow">山间一笺</span><div class="quote-mark">“</div><blockquote>行到水穷处，<br>坐看云起时。</blockquote><div class="quote-source">王维 ·《终南别业》</div><span class="branch">❧</span></article></section>
+    <footer>一方小天地，容得下每一种心情。<span>天外天 · 初见</span></footer>
+  </main>
+  <aside class="rightbar" id="social-panel" aria-labelledby="social-title" hidden><div class="companions-header panel-heading"><h2 id="social-title">此间同游</h2><span id="people-badge">0</span><button class="panel-close" id="social-close" type="button" aria-label="关闭同游与聊天">×</button></div><p class="muted intro-text">相逢不必言语，同坐便是陪伴。</p><div id="people-list" class="people-list"><div class="empty-people">庭院很安静<br><small>入院后，就能看见同游的人。</small></div></div><div class="room-note"><span>✧</span><p>分享同游链接，邀请朋友来这里相遇。</p></div><div class="chat-heading"><h2>庭院闲话</h2><span>公共</span></div><div id="chat-list" class="chat-list" role="log" aria-live="polite"><div class="chat-welcome"><span>❧</span><p>山中相逢，先道一声好。<br>有话就说，坐一会儿也好。</p></div></div><form id="chat-form"><label class="sr-only" for="chat-input">庭院消息</label><div class="chat-input-wrap"><input id="chat-input" placeholder="轻轻说一句…" maxlength="160" autocomplete="off" disabled><button type="submit" aria-label="发送消息" disabled>发送</button></div><small>友善交流，让每一次相遇都温柔。</small></form><div class="connection"><span id="connection-dot"></span><span id="connection-label">还未进入庭院</span></div></aside>
+  <dialog id="modal"><div class="modal-head panel-heading"><span id="modal-eyebrow">天外天 · 片刻自在</span><button id="close-modal" class="panel-close" type="button" aria-label="关闭弹窗">×</button></div><div id="modal-body"></div></dialog>
+  <aside id="performance-monitor" aria-label="性能监控" hidden>
+    <div class="performance-heading panel-heading"><strong>性能监控 · F8</strong><button class="panel-close" type="button" aria-label="关闭性能监控">×</button></div>
+    <dl>
+      <dt>FPS</dt><dd data-metric="fps">—</dd>
+      <dt>帧间隔</dt><dd data-metric="frame">—</dd>
+      <dt>帧间隔 P95</dt><dd data-metric="p95">—</dd>
+      <dt>主线程帧处理</dt><dd data-metric="cpu">—</dd>
+      <dt>CPU 渲染提交</dt><dd data-metric="submit">—</dd>
+      <dt>Draw Calls</dt><dd data-metric="calls">—</dd>
+      <dt>三角面</dt><dd data-metric="triangles">—</dd>
+      <dt>渲染比例</dt><dd data-metric="scale">—</dd>
+      <dt>网络 RTT</dt><dd data-metric="network">—</dd>
+      <dt>最近操作 RTT</dt><dd data-metric="action">—</dd>
+      <dt>慢帧 ≥50 ms</dt><dd data-metric="drops">—</dd>
+      <dt>GPU 渲染</dt><dd data-metric="gpu">—</dd>
+      <dt>模型 / 几何 / 材质 / 纹理</dt><dd data-metric="resources">—</dd>
+      <dt>可见区块</dt><dd data-metric="chunks">—</dd>
+      <dt>活跃 NPC</dt><dd data-metric="npc">—</dd>
+      <dt>可见动物</dt><dd data-metric="wildlife">—</dd>
+      <dt>NPC 动画</dt><dd data-metric="ai">—</dd>
+      <dt>路径模拟</dt><dd data-metric="physics">—</dd>
+      <dt>画质</dt><dd data-metric="quality">—</dd>
+      <dt>JS 堆</dt><dd data-metric="heap">—</dd>
+      <dt>场景至首帧</dt><dd data-metric="scene">—</dd>
+      <dt>同步事件</dt><dd data-metric="messages">—</dd>
+    </dl>
+    <fieldset class="performance-systems">
+      <legend>性能诊断</legend>
+      <label><input type="checkbox" data-system="shadows" checked>阴影</label>
+      <label><input type="checkbox" data-system="particles" checked>粒子</label>
+      <label><input type="checkbox" data-system="water" checked>水面</label>
+      <label><input type="checkbox" data-system="npc" checked>NPC</label>
+      <label><input type="checkbox" data-system="ecology" checked>动物</label>
+      <label><input type="checkbox" data-system="post" checked>后处理</label>
+    </fieldset>
+    <details id="ecology-dev" hidden>
+      <summary>生态调试</summary>
+      <label>密度 <input id="ecology-density" type="range" min=".1" max="1" step=".1" value="1"></label>
+      <label>天气 <select id="ecology-weather"><option value="">随世界</option><option value="clear">晴</option><option value="rain">雨</option><option value="snow">雪</option></select></label>
+      <label>时段 <select id="ecology-period"><option value="">随世界</option><option value="morning">晨</option><option value="noon">昼</option><option value="evening">夜</option></select></label>
+      <label><input id="ecology-ranges" type="checkbox">路线和活动区</label>
+      <div id="ecology-types"></div>
+      <p id="ecology-states"></p>
+    </details>
+  </aside>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
