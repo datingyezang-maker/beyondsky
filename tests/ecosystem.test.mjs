@@ -4,10 +4,10 @@ import { once } from 'node:events';
 import * as THREE from '../public/vendor/three.module.js';
 import { createEcosystem } from '../public/ecosystem.js';
 import { residents, residentStateAt } from '../public/ecology-config.js';
-import { terrainHeight, mainGroundHeight, LANDMARKS } from '../public/world-layout.js';
+import { terrainHeight, mainGroundHeight, LANDMARKS, STREET_PROPS } from '../public/world-layout.js';
 import { BRIDGES, isTrail, riverX } from '../public/mountain-terrain.js';
 import { canMoveStraight, findPath, nearestWalkable, toNetwork, walkable } from '../public/navigation.js';
-import { seasonAt } from '../public/seasons.js';
+import { seasonAt, seasonById } from '../public/seasons.js';
 import { buildLargeLandscape } from '../public/large-landscape.js';
 import { createApp } from '../server.mjs';
 
@@ -33,6 +33,24 @@ test('terrain, pickable surfaces and navigation agree at the lake and stone brid
   assert.deepEqual(path.at(-1), goal);
   assert.ok(path.every((point, index) => canMoveStraight(path[index - 1] ?? origin, point)));
   for (const { entrance } of LANDMARKS) assert.ok(walkable(entrance.x, entrance.z));
+});
+
+test('market models occupy the existing street obstacles and change tree detail', () => {
+  const world = buildLargeLandscape(seasonById('autumn'));
+  world.root.updateMatrixWorld(true);
+  for (const prop of STREET_PROPS) {
+    assert.equal(walkable(prop.x, prop.z), false);
+    const ray = new THREE.Raycaster(new THREE.Vector3(prop.x, 30, prop.z), new THREE.Vector3(0, -1, 0));
+    assert.ok(ray.intersectObject(world.root, true).some(({ point }) => point.y > terrainHeight(prop.x, prop.z) + 1));
+  }
+  const leaves = world.root.getObjectByName('ginkgo-leaves');
+  const count = leaves.count;
+  world.updateDetail(new THREE.Vector3(100, 30, 100), 'high');
+  assert.ok(leaves.count < count);
+  world.setSeason(seasonById('winter'));
+  assert.equal(leaves.visible, false);
+  world.setSeason(seasonById('spring'));
+  assert.equal(leaves.visible, true);
 });
 
 test('all scenes have running ecology and shared resident timelines', () => {

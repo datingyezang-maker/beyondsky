@@ -1,11 +1,12 @@
 import { addReadingGallery, addTeaHouse, firedTileTexture } from './song-gallery.js';
 import * as THREE from './vendor/three.module.js';
 import { buildLanternPools } from './lantern-light.js';
-import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, terrainHeight } from './world-layout.js';
+import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, STREET_PROPS, terrainHeight } from './world-layout.js';
 import { buildGround, buildFlowingWater } from './mountain-meshes.js';
 import { BRIDGES, riverX, riverBlocks, islandContains, isTrail } from './mountain-terrain.js';
 import { seasonAt } from './seasons.js';
 import { pixelTexture } from './pixel-texture.js';
+import { addStreetShop, addStreetTree } from './street-scenery.js';
 import { addLandmarkDetails } from './landmark-details.js';
 import { calmSeats } from './calm-trial.js';
 import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
@@ -161,6 +162,12 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
     put('glow', x, 2.2, z, .55, .7, .55);
     put('roof', x, 2.65, z, .8, .12, .8);
   }
+  const streetTrees = [];
+  for (const prop of STREET_PROPS) {
+    const y = terrainHeight(prop.x, prop.z);
+    if (prop.kind === 'ginkgo') streetTrees.push(addStreetTree(root, prop, y));
+    else addStreetShop(put, prop, y);
+  }
   for (const { x, z, height, pink } of COURTYARD_TREES) tree(x, z, height, pink);
   // Fields in the four outer corners make the seasons visible at a glance.
   for (let i = 0; i < 114; i++) {
@@ -288,6 +295,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   }
   function updateSeasonDetails(season) {
     flow.setSeason(season);
+    for (const tree of streetTrees) tree.setSeason(season);
     wm.color.set(season.water);
     wm.opacity = season.snow ? .95 : .82;
     summerPlants.forEach(plant => { plant.visible = season.id === 'summer'; });
@@ -304,5 +312,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   }
   updateSeasonDetails(initialSeason);
   water.push(...flow.objects);
-  return{root,ground,updateWater: flow.update,updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateChunks,activeChunks: () => visibleRidgeChunks};
+  return{root,ground,updateWater: flow.update,updateWind: time => { breeze.value = time; },occluders,clouds,water,landmarks:LANDMARKS,wishLights:[],setSeason,setNight,materials,summerPlants,snowCaps,updateDetail(camera, quality) {
+    for (const tree of streetTrees) tree.updateDetail(camera, quality);
+  },updateChunks,activeChunks: () => visibleRidgeChunks};
 }
