@@ -1,4 +1,4 @@
-import { addReadingGallery, firedTileTexture } from './song-gallery.js';
+import { addReadingGallery, addTeaHouse, firedTileTexture } from './song-gallery.js';
 import * as THREE from './vendor/three.module.js';
 import { buildLanternPools } from './lantern-light.js';
 import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, terrainHeight } from './world-layout.js';
@@ -129,7 +129,8 @@ export function buildLargeLandscape(initialSeason = seasonAt(), art = null) {
   for(const l of LANDMARKS){
     if (art && ['house','library','post','home'].includes(l.kind)) continue;
     if (l.kind === 'library') addReadingGallery(put, roof, l);
-    else if (['house','post','home'].includes(l.kind)) house(l);
+    else if (l.kind === 'house') addTeaHouse(put, roof, l);
+    else if (['post','home'].includes(l.kind)) house(l);
     else if(l.kind==='pavilion')pavilion(l);
     else if(l.kind==='breakHall')breakEntrance(l);
     else if(l.kind==='tree'){tree(l.x,l.z,6,true);for(let dx=-3;dx<=3;dx++)put('stone',l.x+dx,-.02,l.z+3,1,.12,1);}

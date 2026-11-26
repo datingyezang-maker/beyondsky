@@ -68,3 +68,58 @@ export function addReadingGallery(put, roof, { x, z }) {
   }
   roof(x, 6.63, z, 12.3, 9.3);
 }
+export function addTeaHouse(put, roof, { x, z }) {
+  const piece = (material, dx, y, dz, width, height, depth) =>
+    put(material, x + dx, y, z + dz, width, height, depth);
+
+  piece('stone', 0, .16, 0, 10.8, .32, 7.8);
+  for (const deck of [.38, 3.43]) {
+    piece('wood', 0, deck, 0, 10.3, .22, 7.45);
+    piece('wall', 0, deck + 1.42, -3.35, 9.8, 2.8, .18);
+    for (const side of [-1, 1]) {
+      piece('wall', side * 4.84, deck + 1.42, -1.58, .18, 2.8, 3.5);
+      for (const depth of [-3.4, -.4, 3.45]) {
+        piece('trunk', side * 4.9, deck + 1.53, depth, .25, 3.05, .25);
+      }
+      piece('trunk', side * 4.9, deck + 2.92, 0, .24, .25, 7.1);
+    }
+    for (const depth of [-3.45, 3.45]) {
+      piece('trunk', 0, deck + 2.92, depth, 10.2, .29, .28);
+    }
+    for (const bay of [-3.26, 0, 3.26]) {
+      piece('wood', bay, deck + 2.49, 3.42, 2.84, .48, .11);
+      for (let strip = 0; strip < 7; strip++) {
+        piece('sand', bay, deck + 2.28 + strip * .065, 3.49, 2.8, .025, .035);
+      }
+      for (const offset of [-1.63, 1.63]) {
+        if (bay !== 0) piece('trunk', bay + offset, deck + 1.53, 3.45, .21, 3.05, .22);
+      }
+      piece('wood', bay, deck + .79, .35, 1.34, .14, .8);
+      for (const leg of [-.46, .46]) {
+        piece('trunk', bay + leg, deck + .4, .35, .12, .72, .54);
+      }
+    }
+    for (const dx of [-3.25, 3.25]) {
+      piece('glow', dx, deck + 1.96, 3.68, .34, .48, .33);
+      for (const lift of [1.69, 2.23]) piece('trunk', dx, deck + lift, 3.68, .39, .07, .38);
+    }
+  }
+  for (const height of [3.66, 4.25]) {
+    piece('trunk', 0, height, 3.55, 9.8, .11, .13);
+    for (const side of [-1, 1]) piece('trunk', side * 4.87, height, 1.65, .13, .11, 3.8);
+  }
+  for (let i = -13; i <= 13; i++) {
+    piece('wood', i * .36, 3.94, 3.55, .075, .59, .08);
+    if (i < 13) piece('wood', i * .36 + .18, 3.96, 3.55, .36, .075, .08);
+  }
+  for (const side of [-1, 1]) {
+    for (let i = 0; i < 10; i++) piece('wood', side * 4.87, 3.94, i * .36, .08, .59, .075);
+  }
+  for (let step = 0; step < 15; step++) {
+    const top = .22 * (step + 1);
+    piece('wood', 4.07, top - .09, 3.05 - step * .25, 1.12, .18, .31);
+    if (step % 3 === 0) piece('trunk', 3.51, top + .35, 3.05 - step * .25, .1, .71, .1);
+  }
+  piece('lacquer', 0, 3.06, 3.64, 1.66, .45, .12);
+  roof(x, 6.44, z, 12.35, 9.35);
+}

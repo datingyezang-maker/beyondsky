@@ -1,4 +1,3 @@
-import { loadStreetArt, paintedResident } from './painted-street.js';
 import { daylightAt } from './daylight.js';
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
@@ -43,29 +42,34 @@ function addLights(scene, shadows = true) {
   scene.add(ambient, sun);
   return { ambient, sun };
 }
-export async function initWorld({ container, onMove, onPerson, onWildlife, onReady, onPlace, onContextLost, onInputFrame, monitor, initialTime = Date.now(), initialSeason, usePaintedStreet = true, onTravelStatus, overlayOpen = () => false, calmTrial = false, breakHall = false, wishGrove = false, initialQuality, compact = false }) {
+export async function initWorld({ container, onMove, onPerson, onWildlife, onReady, onPlace, onContextLost, onInputFrame, monitor, initialTime = Date.now(), initialSeason, onTravelStatus, overlayOpen = () => false, calmTrial = false, breakHall = false, wishGrove = false, initialQuality, compact = false }) {
   const loadStarted = performance.now();
   const interior = calmTrial || breakHall || wishGrove;
   let currentSeason = initialSeason || seasonAt(initialTime), followPlayer = true;
   let worldTimeOffset = initialTime - Date.now();
-  const venue = wishGrove ? 'wish' : calmTrial ? 'calm' : breakHall ? 'break' : 'world';
-  const venueArt = usePaintedStreet ? await loadStreetArt(venue) : null;
-  const streetArt = interior ? null : venueArt;
-  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(venueArt,currentSeason)
-    : breakHall ? (await venueModules.break()).buildBreakLandscape(venueArt)
-      : calmTrial ? (await venueModules.calm()).buildCalmLandscape(currentSeason,venueArt)
-        : (await venueModules.world()).buildLargeLandscape(currentSeason, streetArt);
+  const landscape = wishGrove ? (await venueModules.wish()).buildWishLandscape(null, currentSeason)
+    : breakHall ? (await venueModules.break()).buildBreakLandscape()
+      : calmTrial ? (await venueModules.calm()).buildCalmLandscape(currentSeason)
+        : (await venueModules.world()).buildLargeLandscape(currentSeason);
+  if (!interior) {
+    try {
+      const { loadBridgeMasonry } = await import('./bridge-masonry.js');
+      await loadBridgeMasonry(landscape.root, landscape.ground);
+    } catch (error) {
+      console.warn('石桥外观资源加载失败', error);
+    }
+  }
   let quality = qualityLevels.includes(initialQuality) ? initialQuality : (compact ? 'auto' : 'high');
   const detail = () => quality === 'auto' ? (compact ? 'medium' : 'high') : quality === 'ultra' ? 'high' : quality;
   const diagnostic = name => monitor?.enabled(name) !== false;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(currentSeason.sky); scene.fog = new THREE.Fog(currentSeason.fog, 48, 155);
-  const ecology = createEcosystem(breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world', streetArt);
+  const ecology = createEcosystem(breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world');
   scene.add(ecology.root);
   scene.matrixAutoUpdate = false;
   const renderer = makeRenderer(false, compact, !interior); renderer.domElement.className = 'world-canvas'; renderer.domElement.setAttribute('aria-label', '拖动旋转，双指缩放或滚轮缩放，点击地面移动'); container.prepend(renderer.domElement);
   renderer.info.autoReset = false;
   let ink = detail() === 'high' ? createInkPass(renderer, !interior) : null;
-  const camera = streetArt ? new THREE.OrthographicCamera(-15,15,15,-15,.1,280) : new THREE.PerspectiveCamera(43, 1, .1, 280);
+  const camera = new THREE.OrthographicCamera(-15, 15, 15, -15, .1, 280);
   camera.position.set(24, 22, 29);
   const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, .8, 0); controls.enableDamping = true; controls.enablePan = true; controls.minDistance = 5; controls.maxDistance = 170; controls.minPolarAngle = .18; controls.maxPolarAngle = Math.PI * .47;
   controls.minZoom = .32;
@@ -343,8 +347,6 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     if (breakHall && raycaster.ray.intersectsBox(landscape.exitBounds)) return travel('break-exit');
     if (wishTreeBounds && raycaster.ray.intersectsBox(wishTreeBounds)) return travel('wish-tree');
     if (!interior && !nearCalmHall(actors.get(selfId)?.model.position, false) && raycaster.ray.intersectsBox(hallBounds)) return travel('calm');
-    const destination = landscape.destination?.(raycaster);
-    if (destination) return travel(destination);
     const point = landscape.ground ? raycaster.intersectObjects(landscape.ground, false)[0]?.point
       : raycaster.ray.intersectPlane(plane, new THREE.Vector3());
     if (landscape.ground && point && Math.hypot((point.x + 30) / 7.2, (point.z - 23) / 5.7) < 1) {
@@ -525,12 +527,6 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
         actor.poseHeight = position.y;
         actor.pose = pose;
       }
-      if (actor.painting) {
-        const painted = !portraitMode && !actor.seat && (!pose || pose === 'idle' || pose === 'walk');
-        actor.painting.body.visible = painted;
-        actor.articulated.visible = !painted;
-        if (painted) actor.painting.pose(actor.model.rotation.y,camera,walking,t,currentSeason.solar?.night);
-      }
       actor.wasWalking = walking;
       hasMotion ||= animated;
       const floor = interior ? 0 : mainGroundHeight(position);
@@ -661,7 +657,6 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     const waterEnabled = diagnostic('water');
     for (const surface of landscape.water) surface.visible = waterEnabled;
     if (waterEnabled) landscape.updateWater?.(t, scene.background, detail());
-    landscape.faceStreet?.(camera);
     landscape.updateWind?.(t);
     if (waterEnabled && !currentSeason.snow && landscape.water.length) landscape.water[0].material.opacity = .82 + Math.sin(t * .8) * .04;
     const ecologyStart = measuring ? performance.now() : 0;
@@ -788,7 +783,6 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     const actor = actors.get(id);
     if (!actor) return;
     scene.remove(actor.model, actor.shadow);
-    if (actor.painting) actor.painting.body.material.map = null;
     disposeObject(actor.model, sharedActorGeometry);
     actors.delete(id);
   }
@@ -812,26 +806,8 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       model.position.set(target.x, .04, target.z);
       model.userData.personId = person.id;
       const setSilhouette = sceneryVisibility && person.id === selfId ? addOccludedAvatarSilhouette(model) : null;
-      let painting, articulated;
-      if (streetArt) {
-        articulated = new THREE.Group();
-        articulated.add(...model.children.slice());
-        model.add(articulated);
-        const clothes = avatar?.style === 'short' ? 'rust' : 'jade';
-        painting = paintedResident(streetArt,clothes+'-front',clothes+'-back',2.40 / model.scale.y);
-        painting.body.material.userData.outfit = avatar?.outfit;
-        painting.body.material.onBeforeCompile = shader => {
-          shader.uniforms.clothColor = {value:new THREE.Color(avatar?.outfit || '#829185')};
-          shader.fragmentShader = shader.fragmentShader.replace('#include <common>','#include <common>\nuniform vec3 clothColor;')
-            .replace('#include <map_fragment>', `#include <map_fragment>
-              float cloth = smoothstep(.17,.33,vMapUv.x)*(1.-smoothstep(.76,.93,vMapUv.x))
-                * smoothstep(.04,.16,vMapUv.y)*(1.-smoothstep(.60,.75,vMapUv.y));
-              diffuseColor.rgb = mix(diffuseColor.rgb,clothColor*dot(diffuseColor.rgb,vec3(.3,.6,.1))*2.3,cloth*.72);`);
-        };
-        model.add(painting.body);
-      }
       scene.add(model);
-      actor = { model, avatar, painting, articulated, setSilhouette, shadow: addContactShadow(model), path: [],
+      actor = { model, avatar, setSilhouette, shadow: addContactShadow(model), path: [],
         target, action: person.action, seat, poseHeight: .04, floor: interior ? 0 : mainGroundHeight(target) };
       actors.set(person.id, actor);
     } else if (Math.hypot(actor.target.x - target.x, actor.target.z - target.z) > .00001 || actor.seat !== seat) {
@@ -897,7 +873,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       return quality;
     },
     setHero(a) { scene.remove(hero); disposeObject(hero, sharedActorGeometry); hero = createCharacter(a, avatarGeometry); hero.traverse(object => { object.castShadow = false; }); hero.scale.setScalar(1.4); hero.position.set(0, .04, 1); hero.visible = !selfId; scene.add(hero); },
-    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); Object.values(venueArt || {}).forEach(map => map.dispose()); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
+    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
   };
 }
 export function createPortrait(container, appearance) {

@@ -13,6 +13,7 @@ const page = `<!doctype html><meta name="viewport" content="width=device-width, 
 import {initWorld} from '/voxel-world.js';
 import {LANDMARKS} from '/world-layout.js';
 import {toNetwork} from '/navigation.js';
+import {riverX} from '/mountain-terrain.js';
 import {seasonAt,seasonById} from '/seasons.js';
 const q=new URLSearchParams(location.search);
 const initialTime=Date.parse('2026-11-26T'+q.get('hour')+':00:00+08:00');
@@ -31,7 +32,8 @@ const monitor=q.has('profile') ? {
 const view=q.get('view');
 const world=await initWorld({container:document.querySelector('main'),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove',calmTrial:view==='calm-trial',usePaintedStreet:!q.has('baseline'),initialQuality:'high'});
 if(q.has('street')) world.sync([{id:'preview-player',...toNetwork(-28,-13),action:'idle',avatar:{style:'short',outfit:'#527a85'}}],'preview-player');
-if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6,-3,.86);}
+if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
+else if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6,-3,.86);}
 else if(view==='break-hall') world.frameAt(0,2,-12,.93);
 else if(view==='calm-trial') world.frameAt(0,2,-26,1);
 else if(view){const l=LANDMARKS.find(l=>l.type===view);world.frameAt(l.x,3.2,l.z,.62);}
@@ -111,7 +113,7 @@ try {
   const venues=process.argv.includes('--venues');
   const views=venues?['listen','library','home','letter','calm','mood','release','wish','break','wish-grove','calm-trial','break-hall']:[''];
   for(const view of live ? [] : views) for(const season of matrix ? ['spring','summer','autumn','winter'] : ['autumn']) for(const hour of matrix ? ['06','09','12','15','18','21','02'] : venues ? ['15'] : ['14','21']) {
-    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--baseline')?'&baseline=1':'');
+    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'')+(process.argv.includes('--baseline')?'&baseline=1':'');
     await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+query});
     let ready=false;
     for(let i=0;i<(process.argv.includes('--soak')?1200:200) && !ready;i++){await delay(300);ready=(await call('Runtime.evaluate',{expression:'window.ready===true && location.search==='+JSON.stringify(query)})).result.value;}
@@ -127,5 +129,10 @@ try {
   ws?.close(); child.kill(); server.closeAllConnections(); server.close();
   if(child.exitCode===null && child.signalCode===null) await once(child,'exit');
   if(testData) await rm(testData,{recursive:true,force:true});
-  await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:250});
+  try {
+    await rm(profile,{recursive:true,force:true,maxRetries:5,retryDelay:250});
+  } catch (error) {
+    if (error.code !== 'EBUSY' && error.code !== 'EPERM') throw error;
+    console.warn('Browser still holds its temporary profile:', profile);
+  }
 }

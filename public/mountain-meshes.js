@@ -17,29 +17,36 @@ function surface(points, uv, indices, material, name) {
 export function buildGround(grass, path, stone, painted = false) {
   const ground = [];
   for (let sector = 0; sector < 4; sector++) for (const trail of [false, true]) {
-    const points = [], uv = [], indices = [];
+    const points = [], uv = [], indices = [], normals = [];
     for (let x = -WORLD.islandWidth; x < WORLD.islandWidth; x += 2) for (let z = -WORLD.islandDepth; z < WORLD.islandDepth; z += 2) {
       if (2 * Number(x >= 0) + Number(z >= 0) !== sector) continue;
       if (!islandContains(x + 1, z + 1) || (isTrail(x + 1, z + 1) || (painted && ((x+30)/14)**2 + ((z+20)/11)**2 < 1)) !== trail) continue;
       const first = points.length / 3;
       for (const [dx, dz] of [[0, 0], [2, 0], [0, 2], [2, 2]]) {
-        points.push(x + dx, terrainHeight(x + dx, z + dz), z + dz);
+        const px = x + dx, pz = z + dz;
+        points.push(px, terrainHeight(px, pz), pz);
+        // Neighbouring chunks and materials sample the same surface gradient.
+        const nx = terrainHeight(px - .5, pz) - terrainHeight(px + .5, pz);
+        const nz = terrainHeight(px, pz - .5) - terrainHeight(px, pz + .5);
+        const length = Math.hypot(nx, 1, nz);
+        normals.push(nx / length, 1 / length, nz / length);
         if (painted) uv.push((x + dx) / 7, (z + dz) / 7);
         else uv.push(dx / 2, dz / 2);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }
-    ground.push(surface(points, uv, indices, trail ? path : grass, `terrain-${sector}-${trail ? 'path' : 'meadow'}`));
+    const mesh = surface(points, uv, indices, trail ? path : grass, `terrain-${sector}-${trail ? 'path' : 'meadow'}`);
+    mesh.geometry.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+    ground.push(mesh);
   }
   const points = [], uv = [], indices = [];
   for (const center of BRIDGES) {
     for (let i = 0; i < 12; i++) {
       const a = riverX(center) - 6.6 + i * 1.1, b = a + 1.1;
       const first = points.length / 3;
-      for (const [x, z, u, v] of [[a, center - 2.6, 0, 0], [b, center - 2.6, 1, 0], [a, center + 2.6, 0, 1], [b, center + 2.6, 1, 1]]) {
+      for (const [x, z] of [[a, center - 2.6], [b, center - 2.6], [a, center + 2.6], [b, center + 2.6]]) {
         points.push(x, bridgeHeight(x, center) ?? .22, z);
-        if (painted) uv.push((x-riverX(center))/6, (z-center)/6);
-        else uv.push(u, v);
+        uv.push((x - riverX(center)) / 3.3, (z - center) / 3.3);
       }
       indices.push(first, first + 2, first + 1, first + 1, first + 2, first + 3);
     }

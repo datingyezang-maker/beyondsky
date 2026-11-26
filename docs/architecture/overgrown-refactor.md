@@ -45,3 +45,18 @@ npm run benchmark
 ```
 
 首个引擎对照采用同一套优化后的桥体、街区及角色 GLB。当前采用 Three.js 运行基线，Babylon.js 对照和正式选型待做。样板之后再扩展正式角色绑定、跨楼层碰撞与寻路、所有功能场景和环境变体。生产部署独立验收。
+
+## 主世界石桥样板
+
+- 原创拱体由 `tools/blender/build_bridge.py` 生成，运行资源为 `public/assets/models/limestone-bridge.glb`。每座桥 288 个三角面，GLB 共 16,780 字节。四座桥共享模型几何与材质，石板图作为桥面材质。
+- 主世界通过 GLTFLoader 装入模型，桥面与既有桥位、高度、拾取和寻路继续使用原来的地形数据。模型加载失败时仍保留可通行桥面。地面法线按相同高度函数计算，使相邻片区在同一顶点使用相同坡面法线。
+- [日景](../../art-review/bridge-3d/gallery-autumn-14.png)与[夜景](../../art-review/bridge-3d/gallery-autumn-21.png)为无界面 Edge 的实际场景截图。固定桥位各测 120 帧，平均约 54.5 与 60.0 FPS，P95 均约 16.8 ms。此前基线采用茶楼机位，数据用于验收此版本，不能归因为性能变化。
+- 已完成服务器 GLB 返回、Three.js 解析、模型尺寸与桥面范围的回归检查。该版仍可看见河岸和道路硬边，桥栏、场景植被和角色仍使用旧网格。
+
+生成与验收命令
+
+```powershell
+& $env:BLENDER_EXE --background --factory-startup --python-exit-code 1 --python tools/blender/build_bridge.py -- public/assets/models/limestone-bridge.glb
+npm run assets:validate -- public/assets/models/limestone-bridge.glb
+node scripts/capture-gallery.mjs art-review/bridge-3d --bridge --profile
+```

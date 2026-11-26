@@ -26,7 +26,7 @@ const maxPollWait = 4000;
 const maxCachedAssets = 24;
 const maxCachedAssetSize = 2 * 1024 * 1024;
 const compress = promisify(gzip);
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon' };
+const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.ico': 'image/x-icon' };
 const portalBackground = 'assets/mountain-gate-pixel-v1.jpg';
 Object.assign(mime, { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream' });
 const portalBackgroundPages = new Set(['/', '/login', '/index.html', '/portal.html']);
