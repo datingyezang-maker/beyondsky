@@ -2,7 +2,7 @@ import { addReadingGallery, addTeaHouse, firedTileTexture } from './song-gallery
 import * as THREE from './vendor/three.module.js';
 import { buildLanternPools } from './lantern-light.js';
 import { WORLD, LANDMARKS, BREAK_STEPS, ENTRANCE_LAMPS, COURTYARD_BENCHES, COURTYARD_LAMPS, COURTYARD_TREES, CALM_TABLE, HOME_FENCES, MAILBOXES, MOOD_RAIL, STREET_PROPS, terrainHeight } from './world-layout.js';
-import { buildGround, buildFlowingWater } from './mountain-meshes.js';
+import { buildGround, buildFlowingWater, buildIslandSkirt } from './mountain-meshes.js';
 import { BRIDGES, riverX, riverBlocks, islandContains, isTrail } from './mountain-terrain.js';
 import { seasonAt } from './seasons.js';
 import { pixelTexture } from './pixel-texture.js';
@@ -52,13 +52,7 @@ export function buildLargeLandscape(initialSeason = seasonAt()) {
   root.add(...ground);
   const flow = buildFlowingWater();
   root.add(...flow.objects);
-  for (let i = 0; i < 72; i++) {
-    const angle = i * Math.PI / 36;
-    const x = Math.cos(angle) * 55, z = Math.sin(angle) * 43;
-    if (!islandContains(x, z) || Math.abs(x - riverX(z)) < 5) continue;
-    const top = terrainHeight(x, z) - .2;
-    put('darkstone', x, (top - 5.5) / 2, z, 4.2, top + 5.5, 4.25, -angle);
-  }
+  root.add(buildIslandSkirt());
   for (const z of BRIDGES) {
     const x = riverX(z);
     for (const side of [-1, 1]) for (let j = -5; j <= 5; j += 2) {

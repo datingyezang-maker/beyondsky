@@ -15,6 +15,17 @@ test('terrain, pickable surfaces and navigation agree at the lake and stone brid
   const world = buildLargeLandscape();
   world.root.updateMatrixWorld(true);
   assert.ok(terrainHeight(47, -35) > 6);
+  const skirt = world.root.getObjectByName('island-bedrock');
+  const edge = new THREE.Raycaster(new THREE.Vector3(-63, -2.5, 0), new THREE.Vector3(1, 0, 0));
+  assert.ok(edge.intersectObject(skirt).length > 0, 'the west wall is visible from outside the island');
+  const points = skirt.geometry.getAttribute('position');
+  let westSeam = false;
+  for (let i = 0; i < points.count; i++) {
+    if (points.getX(i) === -58 && points.getZ(i) === 0) {
+      westSeam = Math.abs(points.getY(i) - terrainHeight(-58, 0)) < 1e-5;
+    }
+  }
+  assert.ok(westSeam, 'the rocky wall meets the original walking surface');
   assert.equal(walkable(riverX(-6), -6), false);
   assert.equal(walkable(-30, 23), false);
   for (const z of BRIDGES) {

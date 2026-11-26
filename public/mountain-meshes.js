@@ -60,6 +60,58 @@ function groundBlend(grass, pathMap) {
   });
 }
 
+export function buildIslandSkirt() {
+  const positions = [], indices = [], colors = [];
+  const earth = new THREE.Color('#847456');
+  const rock = new THREE.Color('#4d514b');
+  const tint = new THREE.Color();
+  const { islandWidth, islandDepth } = WORLD;
+  const hasCell = (x, z) => x >= -islandWidth && x < islandWidth
+    && z >= -islandDepth && z < islandDepth && islandContains(x + 1, z + 1);
+  const vertices = new Map();
+  function vertex(x, z, row) {
+    const key = `${x},${z},${row}`;
+    if (vertices.has(key)) return vertices.get(key);
+    const index = positions.length / 3;
+    vertices.set(key, index);
+    const surfaceY = terrainHeight(x, z);
+    const shoulder = .38 + .21 * Math.sin(x * 1.24 + z * .76);
+    const offset = row === 0 ? 0 : row === 1 ? shoulder : 1.45 - shoulder * .55;
+    const y = row === 0 ? surfaceY : row === 1 ? surfaceY - 1.0 - shoulder : -5.6;
+    const nx = (x / islandWidth) ** 3 / islandWidth;
+    const nz = (z / islandDepth) ** 3 / islandDepth;
+    const length = Math.hypot(nx, nz);
+    positions.push(x + nx / length * offset, y, z + nz / length * offset);
+    tint.copy(earth).lerp(rock, row / 2).multiplyScalar(.92 + shoulder * .21);
+    colors.push(tint.r, tint.g, tint.b);
+    return index;
+  }
+  function edge(ax, az, bx, bz) {
+    for (let row = 0; row < 2; row++) {
+      const a = vertex(ax, az, row), b = vertex(bx, bz, row);
+      const c = vertex(ax, az, row + 1), d = vertex(bx, bz, row + 1);
+      indices.push(a, c, b, b, c, d);
+    }
+  }
+  for (let x = -islandWidth; x < islandWidth; x += 2) for (let z = -islandDepth; z < islandDepth; z += 2) {
+    if (!hasCell(x, z)) continue;
+    if (!hasCell(x - 2, z)) edge(x, z, x, z + 2);
+    if (!hasCell(x + 2, z)) edge(x + 2, z + 2, x + 2, z);
+    if (!hasCell(x, z - 2)) edge(x + 2, z, x, z);
+    if (!hasCell(x, z + 2)) edge(x, z + 2, x + 2, z + 2);
+  }
+  const shape = new THREE.BufferGeometry();
+  shape.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  shape.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  shape.setIndex(indices);
+  shape.computeVertexNormals();
+  const material = new THREE.MeshLambertMaterial({ vertexColors: true });
+  const skirt = new THREE.Mesh(shape, material);
+  skirt.name = 'island-bedrock';
+  skirt.receiveShadow = true;
+  return skirt;
+}
+
 export function buildGround(grass, pathMap, stone) {
   const ground = [];
   groundBlend(grass, pathMap);
