@@ -1,0 +1,41 @@
+{
+  "asset": "overgrown-raccoon-refined.glb",
+  "views": [
+    {
+      "angle": 17.4,
+      "assetLoadMs": 1222.5999999940395,
+      "frame": 1,
+      "calls": 41,
+      "triangles": 860149,
+      "points": 0,
+      "lines": 0
+    },
+    {
+      "angle": 90,
+      "assetLoadMs": 1271.5,
+      "frame": 1,
+      "calls": 41,
+      "triangles": 860149,
+      "points": 0,
+      "lines": 0
+    },
+    {
+      "angle": 180,
+      "assetLoadMs": 1118.7999999970198,
+      "frame": 1,
+      "calls": 41,
+      "triangles": 860149,
+      "points": 0,
+      "lines": 0
+    },
+    {
+      "angle": 270,
+      "assetLoadMs": 1501.7999999970198,
+      "frame": 1,
+      "calls": 41,
+      "triangles": 860149,
+      "points": 0,
+      "lines": 0
+    }
+  ]
+}

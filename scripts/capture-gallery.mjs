@@ -9,6 +9,55 @@ import { once } from 'node:events';
 const root = process.env.BEYOND_CAPTURE_PUBLIC || fileURLToPath(new URL('../public/', import.meta.url));
 const output = path.resolve(process.argv[2] || 'art-review');
 const browser = process.env.BROWSER_EXE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
+const characterGlb = process.argv.find(arg => arg.startsWith('--character-glb='))?.slice(16);
+const threeAddons = new URL('../node_modules/three/examples/jsm/', import.meta.url);
+const characterPage = `<!doctype html><style>*{margin:0}canvas{display:block;width:100vw;height:100vh}</style><script type="module">
+import * as THREE from '/vendor/three.module.js';
+import { GLTFLoader } from '/vendor/addons/loaders/GLTFLoader.js';
+import { DRACOLoader } from '/capture-draco/DRACOLoader.js';
+const draco = new DRACOLoader().setDecoderPath('/capture-draco/');
+const started = performance.now();
+const { scene: character } = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/capture-character.glb');
+const assetLoadMs = performance.now() - started;
+draco.dispose();
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x454944);
+scene.add(character);
+character.updateMatrixWorld(true);
+const body = character.getObjectByName('GEO-raccoon-body');
+const center = new THREE.Box3().setFromObject(body).getCenter(new THREE.Vector3());
+const forward = new THREE.Vector3();
+for (const side of ['L', 'R']) {
+  const eye = character.getObjectByName(THREE.PropertyBinding.sanitizeNodeName('GEO-raccoon-eye.' + side));
+  forward.add(new THREE.Box3().setFromObject(eye).getCenter(new THREE.Vector3()));
+}
+forward.multiplyScalar(.5).sub(center).setY(0).normalize();
+const up = new THREE.Vector3(0, 1, 0);
+const side = new THREE.Vector3().crossVectors(up, forward);
+const height = new THREE.Box3().setFromObject(body).getSize(new THREE.Vector3()).y;
+const angle = Number(new URLSearchParams(location.search).get('angle')) * Math.PI / 180;
+const direction = forward.clone().multiplyScalar(Math.cos(angle)).addScaledVector(side, Math.sin(angle));
+const aspect = innerWidth / innerHeight;
+const d = height * .8;
+const camera = new THREE.OrthographicCamera(-d * aspect, d * aspect, d, -d, .01, 100);
+camera.position.copy(center).addScaledVector(direction, height * 3.14).addScaledVector(up, height * .43);
+camera.lookAt(center);
+scene.add(new THREE.HemisphereLight(0xfff6e9, 0xb4bacd, 1.5));
+for (const [along, across, lift, intensity] of [[1,1,1.7,2.2], [1,-1,.6,.8], [-1,.3,1.2,1.1]]) {
+  const light = new THREE.DirectionalLight(0xffffff, intensity);
+  light.position.copy(center).addScaledVector(forward, along).addScaledVector(side, across).addScaledVector(up, lift);
+  light.target.position.copy(center);
+  scene.add(light, light.target);
+}
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+document.body.append(renderer.domElement);
+renderer.render(scene, camera);
+window.characterPreviewStats = {assetLoadMs, ...renderer.info.render};
+window.ready = true;
+</script>`;
 const page = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{margin:0}main{height:100vh}canvas{width:100%;height:100%;display:block}.landmark-layer,button{display:none}</style><main></main><script type="module">
 import {initWorld} from '/voxel-world.js';
 import {LANDMARKS} from '/world-layout.js';
@@ -59,10 +108,30 @@ if(monitor){
 window.ready=true;
 </script>`;
 const live = process.argv.includes('--live');
+if (live && characterGlb) throw Error('Select either live game capture or a character GLB preview');
 const testData = live ? await mkdtemp(path.join(tmpdir(),'beyond-game-qa-')) : null;
 const server = live ? (await import('../server.mjs')).createApp({dataDir:testData}) : http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  if (url.pathname === '/') return res.end(page);
+  if (url.pathname === '/') { res.setHeader('Content-Type', 'text/html'); return res.end(characterGlb ? characterPage : page); }
+  if (url.pathname === '/capture-character.glb' && characterGlb) {
+    try { res.setHeader('Content-Type', 'model/gltf-binary'); res.end(await readFile(characterGlb)); }
+    catch { res.writeHead(404).end(); }
+    return;
+  }
+  if (characterGlb && url.pathname === '/capture-draco/DRACOLoader.js') {
+    try {
+      const loader = await readFile(new URL('loaders/DRACOLoader.js', threeAddons), 'utf8');
+      res.setHeader('Content-Type', 'text/javascript');
+      return res.end(loader.replace(/from ['"]three['"]/g, "from '/vendor/three.module.js'"));
+    } catch { return res.writeHead(404).end(); }
+  }
+  if (characterGlb && /^\/capture-draco\/(draco_decoder\.(js|wasm)|draco_wasm_wrapper\.js)$/.test(url.pathname)) {
+    try {
+      const file = await readFile(new URL('libs/draco/gltf/' + path.basename(url.pathname), threeAddons));
+      res.setHeader('Content-Type', url.pathname.endsWith('.wasm') ? 'application/wasm' : 'text/javascript');
+      return res.end(file);
+    } catch { return res.writeHead(404).end(); }
+  }
   const file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
   if (!file.startsWith(path.resolve(root) + path.sep)) { res.writeHead(403).end(); return; }
   try { const bytes = await readFile(file); res.setHeader('Content-Type', file.endsWith('.js') ? 'text/javascript' : 'application/octet-stream'); res.end(bytes); }
@@ -87,8 +156,28 @@ try {
   function call(method,params={}) {return new Promise((resolve,reject)=>{const key=++id;const timer=setTimeout(()=>{pending.delete(key);reject(Error(method+' timed out'));},30000);pending.set(key,m=>{clearTimeout(timer);m.error?reject(Error(m.error.message)):resolve(m.result);});ws.send(JSON.stringify({id:key,method,params}));});}
   await call('Runtime.enable');
   const mobile=process.argv.includes('--mobile');
-  await call('Emulation.setDeviceMetricsOverride',mobile?{width:390,height:844,deviceScaleFactor:2,mobile:true}:{width:1280,height:800,deviceScaleFactor:1,mobile:false});
+  const metrics = characterGlb ? {width:640,height:640,deviceScaleFactor:1,mobile:false}
+    : mobile ? {width:390,height:844,deviceScaleFactor:2,mobile:true} : {width:1280,height:800,deviceScaleFactor:1,mobile:false};
+  await call('Emulation.setDeviceMetricsOverride', metrics);
   await mkdir(output,{recursive:true});
+  if (characterGlb) {
+    const views = [];
+    for (const angle of [17.4, 90, 180, 270]) {
+      await call('Page.navigate', {url:'http://127.0.0.1:'+server.address().port+'/?angle='+angle});
+      let ready = false;
+      for (let attempt = 0; attempt < 120 && !ready; attempt++) {
+        await delay(250);
+        const {result} = await call('Runtime.evaluate', {expression:`window.ready === true && location.search === '?angle=${angle}'`});
+        ready = result.value;
+      }
+      if (!ready) throw Error('Character preview did not render at ' + angle + ' degrees');
+      const {result} = await call('Runtime.evaluate', {expression:'window.characterPreviewStats',returnByValue:true});
+      views.push({angle, ...result.value});
+      const {data} = await call('Page.captureScreenshot', {format:'png'});
+      await writeFile(path.join(output, 'raccoon-' + angle + '.png'), Buffer.from(data, 'base64'));
+    }
+    await writeFile(path.join(output, 'preview-results.json'), JSON.stringify({asset:path.basename(characterGlb), views}, null, 2) + '\n');
+  }
   if (live) {
     const base='http://127.0.0.1:'+server.address().port;
     const registration = await fetch(base+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'street_review',password:'Local-art-review-only-2026'})});
@@ -165,7 +254,7 @@ try {
   if (requestedHours?.some(hour => !/^(?:[01]\d|2[0-3])$/.test(hour))) throw Error('Invalid capture hours');
   const hours = requestedHours ?? (matrix ? ['06','09','12','15','18','21','02']
     : venues || selectedView ? ['15'] : ['14','21']);
-  for(const view of live ? [] : views) for(const season of seasons) for(const hour of hours) {
+  for(const view of live || characterGlb ? [] : views) for(const season of seasons) for(const hour of hours) {
     const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'');
     await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+query});
     let ready=false;

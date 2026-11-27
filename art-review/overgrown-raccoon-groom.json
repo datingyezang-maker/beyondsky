@@ -1,0 +1,34 @@
+{
+  "source": "overgrown-raccoon.blend",
+  "output": "overgrown-raccoon-game-groom.blend",
+  "groom": {
+    "GEO-raccoon-fur_body": {
+      "source_strands": 15893,
+      "retained_strands": 3974,
+      "color_min": 0.0,
+      "color_max": 0.8148468136787415,
+      "source_normals": 286128
+    },
+    "GEO-raccoon-fur_ears": {
+      "source_strands": 1005,
+      "retained_strands": 502,
+      "color_min": 0.0,
+      "color_max": 0.4072403013706207,
+      "source_normals": 36144
+    },
+    "GEO-raccoon-fur_paws": {
+      "source_strands": 9107,
+      "retained_strands": 2276,
+      "color_min": 0.0,
+      "color_max": 0.16826942563056946,
+      "source_normals": 163872
+    },
+    "GEO-raccoon-fur_face": {
+      "source_strands": 1439,
+      "retained_strands": 719,
+      "color_min": 0.0,
+      "color_max": 0.8069524765014648,
+      "source_normals": 51768
+    }
+  }
+}

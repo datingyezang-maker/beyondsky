@@ -9,7 +9,9 @@
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
 | DONE | 从官方 OVERGROWN 原始工程提取浣熊与刺猬 | 独立工程、对象依赖报告、源文件校验值及基线 GLB 校验 |
-| DOING | 浣熊与刺猬原版毛发、材质转换和源网格补绑 | 浣熊验证了非零 `DEF-*` 权重。原版近景与适配前后对照待验收 |
+| DONE | 浣熊原着色颜色烘焙与浏览器 GLB 四视角试验 | 保留原始三维毛束和源法线，嵌入眼睛与法线贴图，验证 Draco 解码 |
+| DOING | 浣熊原版毛发色调、毛束密度和源网格补绑 | 浏览器近景偏暗，毛束边缘较硬。已测得肩肘腕、髋膝脚及尾巴权重中心 |
+| TODO | 刺猬原版毛发、刺、帽子材质转换及源网格补绑 | 依赖、非零权重和原版参考已核对 |
 | TODO | 官方角色正式接入玩家与全场景 NPC | 等待正式 GLB 和动作，复用角色选择及联机同步 |
 | TODO | OVERGROWN 环境资源的提取、减面与材质适配 | 角色和环境各自维护来源及校验 |
 | TODO | 批量增量导出、贴图与 LOD、模型索引、授权校验 | Three.js 与 Babylon.js 同资产实测 |
@@ -149,3 +151,6 @@ Blender 5.3 后台只读追加 `CH-raccoon` 和 `CH-hedgehog`。独立工程 `ar
 - [全源文件骨骼权重检查](./art-review/overgrown-rig-weights.json)证实，浣熊有 232 个实际使用的 `DEF-*` 权重组，刺猬有 203 个。源文件中的相机骨架与另一套 167 骨骼骨架均无任何同名权重组。刺猬身体 22,629 个顶点中有 6,046 个使用原权重，身体毛发网格的 200,401 个顶点均有原权重。后续绑定需利用源权重分布补建变形骨架，并检查未加权的身体顶点。
 - Cycles 用源工程材质和中性布光完成 [浣熊](./art-review/overgrown-source/raccoon.png) 与 [刺猬](./art-review/overgrown-source/hedgehog.png) 近景，保留开屏姿态。Eevee 试渲在解码 OpenEXR 时内存分配失败。后续需与浏览器内的正式角色作同机位比较。`npm test` 通过 44 项，MySQL 集成跳过。
 - 浣熊身体源着色引用 `raccoon-base_color`、`raccoon-normal`、`raccoon-shading_id`，虹膜单独使用 `raccoon-eyes`。背包源色来自着色节点，`satchel-shading_id` 提供分区，`satchel-normal` 提供法线。毛发着色还依赖 `surface_normal`、`spline_parameter`、`spline_uv` 等属性，单独套身体 PNG 会丢失毛发细节。
+- `tools/blender/prepare_overgrown_raccoon.py` 从独立源工程生成派生工程，在分区内保留 7,471 束原本的三维毛束，用 Cycles 烘焙源水粉材质的基础色，写入原始毛发法线。原版四组共 27,444 束，脸和耳的保留比例高于身体和四肢。[烘焙报告](./art-review/overgrown-raccoon-groom.json)
+- 试验 GLB `runtime/asset-preview/overgrown-raccoon-refined.glb` 共 8,107,312 字节、862,453 三角面。嵌入原始虹膜、身体颜色、身体法线及背包法线。使用 `npm run assets:build -- <派生工程> CH-raccoon <导出.glb> --draco --webp` 导出。Edge 通过 `node scripts/capture-gallery.mjs <截图目录> --character-glb=<导出.glb>` 实际解码，四角度每帧记录 41 次绘制与 860,149 个已提交三角面。隔离预览结果不用于判定游戏帧率。[浏览器四视角及数据](./art-review/overgrown-raccoon-webgl)
+- 在中性布光下，[Blender 原版背面](./art-review/overgrown-source/raccoon-rear.png)与[浏览器背面](./art-review/overgrown-raccoon-webgl/raccoon-180.png)均可看到尾巴和背包，浏览器仍偏暗且毛束轮廓更硬。正式模型需要继续改善近景并创建 NPC 用 LOD，随后验收蒙皮、动作和实际游戏替换。

@@ -10,6 +10,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("collection")
     parser.add_argument("output", type=Path)
+    parser.add_argument("--draco", action="store_true", help="Compress geometry for clients with a Draco decoder")
+    parser.add_argument("--webp", action="store_true", help="Use WebP textures for browsers")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     collection = bpy.data.collections.get(args.collection)
     if not collection or not any(obj.type == "MESH" for obj in collection.all_objects):
@@ -28,6 +30,12 @@ def main():
         collection=collection.name,
         export_cameras=False,
         export_lights=False,
+        export_draco_mesh_compression_enable=args.draco,
+        export_draco_position_quantization=16,
+        export_draco_normal_quantization=12,
+        export_draco_texcoord_quantization=16,
+        export_image_format="WEBP" if args.webp else "AUTO",
+        export_image_quality=95 if args.webp else 75,
     )
     if "FINISHED" not in status or not args.output.is_file():
         raise RuntimeError("GLB export failed")
