@@ -9,7 +9,7 @@
 | DONE | 三份文档归档及 README 链接更新 | c202467，本地 HTTP 启动验证 |
 | DONE | 第一阶段首批资源清理与本地验证 | 移除两张无用旧图，构建与语法检查通过，44 项测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md) |
 | DONE | 首批清理同步至 GitHub 开发分支 | `072e764` 已推送至 `origin/codex/overgrown-3d-world` |
-| DOING | 主世界春季正午手绘街区样板 | 茶楼立面、桃花、原版浣熊与日光已实拍。地面、草地和近远景层次仍需深化 |
+| DOING | 主世界春季正午手绘街区样板 | 茶楼、桃花、原版浣熊、铺地过渡和三维草竹已实拍，人物统一与空间层次仍需深化 |
 | TODO | 前端、后端、模型、源素材、测试与部署目录整理 | 按启动入口逐步迁移 |
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
@@ -152,6 +152,8 @@
 - 春雾按北京时间日光曲线渐入渐出，已修正季节时间分段在正午预览中误触发晨雾的情况。原版角色沿用纹理和顶点色，材质额外接收少量随场景变化的天空及地面补光。
 - Edge 同机位采集春季 [改造前](./art-review/phase-one-market/before-spring-noon.png)、[清晨](./art-review/phase-one-market/gallery-spring-06.png)、[正午](./art-review/phase-one-market/gallery-spring-12.png) 和 [夜晚](./art-review/phase-one-market/gallery-spring-21.png)。改造前使用当时的预览角色，改造后等待官方浣熊 GLB 加载。照片用于样板迭代，草地、铺地过渡和远景仍未验收。
 - 同机 Edge 每组采集 120 帧，桌面正午 P95 为 16.8 ms，移动视口正午 P95 为 16.7 ms。该记录用于同机比较，普通手机实机、完整首载传输量与多人性能仍待验证。[桌面指标](./art-review/phase-one-market/performance-spring-12.json) · [移动视口指标](./art-review/phase-one-market/mobile/performance-spring-12.json)。`npm test` 45 项通过，MySQL 集成跳过。
+- 将主世界草地换为 128×128 分层笔触纹理。沿原有路径增加宽度起伏的暖土过渡，保留原地形高程与通行逻辑。样板街区布置 120 丛贴合地表的三维草叶，随风摆动，远处减量，冬季隐藏。竹坡使用弯曲细茎和叶片，两棵主景树的木构合成一个批次，夏季原批次及三角面预算测试继续通过。
+- 春季正午同机位 Edge 复拍保留官方浣熊。120 帧的回调间隔 P95 为 16.8 ms，最后一帧为 126 次绘制和约 95.3 万三角面。启动时的 GPU 样本出现异常尖峰，尚需用实际设备复测。当前 NPC 外观与远景仍未达到样板最终验收。[最新实拍](./art-review/phase-one-meadow/gallery-spring-12.png) · [测量记录](./art-review/phase-one-meadow/performance-spring-12.json)
 
 ## Blender Studio 原版角色接入
 

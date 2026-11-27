@@ -1,11 +1,81 @@
 import * as THREE from './vendor/three.module.js';
 import { buildTreeWood, createLeafSpray } from './tree-geometry.js';
+import { terrainHeight } from './world-layout.js';
+import { trailDistance } from './mountain-terrain.js';
+import { walkable } from './navigation.js';
 
 const palettes = {
   spring: ['#6c854c', '#90a261', '#adb576'],
   summer: ['#4f6845', '#6e874b', '#889c5a'],
   autumn: ['#9f6937', '#bf863e', '#d5a64f'],
 };
+
+export function addMarketGrass(root, breeze) {
+  const positions = [], indices = [], colors = [];
+  for (let blade = 0; blade < 4; blade++) {
+    const offset = positions.length / 3;
+    const heading = blade * 2.4, x = Math.cos(heading), z = Math.sin(heading);
+    const height = .62 + blade % 3 * .14;
+    positions.push(x * .05 - z * .07, 0, z * .05 + x * .07,
+      x * .05 + z * .07, 0, z * .05 - x * .07,
+      x * .16 - z * .041, height * .58, z * .16 + x * .041,
+      x * .16 + z * .041, height * .58, z * .16 - x * .041,
+      x * .29, height, z * .29);
+    indices.push(offset, offset + 2, offset + 1, offset + 1, offset + 2, offset + 3, offset + 2, offset + 4, offset + 3);
+    for (const tint of [.74, .76, .88, .92, 1]) colors.push(tint, tint, tint * .97);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  const patches = [[-36, -11, 3.8], [-39, -20, 3.6], [-34, -29, 3.6], [-23, -28, 3.8], [-21, -19, 3.6]];
+  const placements = [];
+  for (let i = 0; i < 66; i++) for (const [patch, [cx, cz, radius]] of patches.entries()) {
+    const angle = i * 2.4 + patch * 1.7;
+    const spread = radius * Math.sqrt((i + .4) / 66);
+    const x = cx + Math.cos(angle) * spread;
+    const z = cz + Math.sin(angle) * spread * .67;
+    if (!walkable(x, z) || trailDistance(x, z) < .4) continue;
+    const y = terrainHeight(x, z);
+    if (y < -.16) continue;
+    placements.push({x, y, z, angle, scale: .32 + .21 * (.5 + .5 * Math.sin(i * 11 + patch))});
+  }
+  const material = new THREE.MeshLambertMaterial({side: THREE.DoubleSide, vertexColors: true});
+  material.onBeforeCompile = shader => {
+    shader.uniforms.meadowWind = breeze;
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform float meadowWind;')
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+        transformed.x += sin(meadowWind * 2.4 + instanceMatrix[3].x * .83 + instanceMatrix[3].z * .69)
+          * position.y * position.y * .17;`);
+  };
+  const mesh = new THREE.InstancedMesh(geometry, material, placements.length);
+  mesh.name = 'market-meadow';
+  const transform = new THREE.Object3D(), tint = new THREE.Color(), tips = new THREE.Color('#d9e2aa');
+  placements.forEach(({x, y, z, angle, scale}, index) => {
+    transform.position.set(x, y - .018, z);
+    transform.rotation.y = angle;
+    transform.scale.setScalar(scale);
+    transform.updateMatrix();
+    mesh.setMatrixAt(index, transform.matrix);
+  });
+  mesh.computeBoundingSphere();
+  mesh.receiveShadow = true;
+  root.add(mesh);
+  return {
+    setSeason({ id }) {
+      const palette = palettes[id];
+      mesh.visible = Boolean(palette);
+      if (!palette) return;
+      placements.forEach((_, i) => mesh.setColorAt(i, tint.set(palette[i % palette.length]).lerp(tips, .23)));
+      mesh.instanceColor.needsUpdate = true;
+    },
+    updateDetail(camera, quality) {
+      const distant = quality === 'low' || camera.distanceToSquared(mesh.boundingSphere.center) > 55 ** 2;
+      mesh.count = distant ? Math.floor(placements.length * .46) : placements.length;
+    }
+  };
+}
 
 export function addStreetTree(root, { x, z, height, kind }, groundY) {
   const peach = kind === 'peach';
@@ -30,9 +100,9 @@ export function addStreetTree(root, { x, z, height, kind }, groundY) {
       [dx * .83, y + .14, dz * .83], [dx, y + .19, dz]], .016, .0027));
     clusters.push(new THREE.Vector3(dx, y + .19, dz));
   }
-  const wood = buildTreeWood(paths);
-  wood.name = 'ginkgo-wood';
-  wood.castShadow = wood.receiveShadow = true;
+  const wood = buildTreeWood(paths, {sides:8, rings:8});
+  tree.updateMatrix();
+  wood.geometry.applyMatrix4(tree.matrix);
   const foliage = new THREE.InstancedMesh(createLeafSpray(),
     new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), clusters.length * 20);
   foliage.name = peach ? 'peach-leaves' : 'ginkgo-leaves';
@@ -51,7 +121,7 @@ export function addStreetTree(root, { x, z, height, kind }, groundY) {
     }
   });
   foliage.computeBoundingSphere();
-  tree.add(wood, foliage);
+  tree.add(foliage);
   let flowers;
   if (peach) {
     const petal = new THREE.SphereGeometry(.5, 5, 3);
@@ -99,7 +169,7 @@ export function addStreetTree(root, { x, z, height, kind }, groundY) {
     foliage.count = clusters.length * (distant ? 8 : 20);
     if (flowers) flowers.count = distant ? flowers.instanceMatrix.count / 2 : flowers.instanceMatrix.count;
   }
-  return { setSeason, updateDetail };
+  return { wood, setSeason, updateDetail };
 }
 
 function stallAwning(width, depth) {

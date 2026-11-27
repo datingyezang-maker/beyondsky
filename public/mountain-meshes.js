@@ -17,6 +17,48 @@ function surface(points, uv, indices, material, name) {
 
 const pavingRepeat = .36;
 
+export function meadowTexture(palette) {
+  const size = 128, pixels = new Uint8Array(size * size * 4);
+  const colors = palette.map(value => new THREE.Color(value));
+  const color = new THREE.Color();
+  function brush(u, v, columns, rows) {
+    const x = u * columns, y = v * rows;
+    const i = Math.floor(x), j = Math.floor(y);
+    const grain = (a, b) => {
+      let hash = Math.imul((a + columns) % columns + 11, 1597334677)
+        ^ Math.imul((b + rows) % rows + 19, 3812015801);
+      hash = Math.imul(hash ^ hash >>> 16, 2246822507);
+      hash = Math.imul(hash ^ hash >>> 13, 3266489909);
+      return ((hash ^ hash >>> 16) >>> 0) / 4294967295;
+    };
+    const sx = THREE.MathUtils.smoothstep(x - i, 0, 1), sy = THREE.MathUtils.smoothstep(y - j, 0, 1);
+    const near = THREE.MathUtils.lerp(grain(i, j), grain(i + 1, j), sx);
+    const far = THREE.MathUtils.lerp(grain(i, j + 1), grain(i + 1, j + 1), sx);
+    return THREE.MathUtils.lerp(near, far, sy);
+  }
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size, v = y / size;
+    const patches = brush(u, v, 5, 7);
+    const marks = .55 * brush(u + (patches - .5) * .10, v, 27, 18)
+      + .45 * brush(u, v - (patches - .5) * .085, 15, 33);
+    color.copy(colors[0]).lerp(colors[2], .68 * (1 - patches));
+    color.lerp(colors[1], .46 * patches).lerp(colors[3], .24 * marks ** 2);
+    color.multiplyScalar(.93 + .12 * marks);
+    const index = (y * size + x) * 4;
+    pixels[index] = color.r * 255;
+    pixels[index + 1] = color.g * 255;
+    pixels[index + 2] = color.b * 255;
+    pixels[index + 3] = 255;
+  }
+  const map = new THREE.DataTexture(pixels, size, size);
+  map.wrapS = map.wrapT = THREE.RepeatWrapping;
+  map.magFilter = THREE.LinearFilter;
+  map.minFilter = THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
+  return map;
+}
+
 function groundBlend(grass, pathMap) {
   const width = 384, height = 320;
   const pixels = new Uint8Array(width * height * 4);
@@ -27,12 +69,14 @@ function groundBlend(grass, pathMap) {
     const riverCenter = riverX(z), riverWidth = riverHalfWidth(z);
     for (let column = 0; column < width; column++) {
       const x = WORLD.islandWidth * (2 * (column + .5) / width - 1);
-      const variation = .23 * Math.sin(x * 4.6 + z * 5.3) + .10 * Math.cos(x * 10 - z * 9);
+      const variation = .24 * Math.sin(x * 2.6 + z * 1.9)
+        + .18 * Math.sin(x * 4.6 + z * 5.3) + .09 * Math.cos(x * 10 - z * 9);
       const distance = trailDistance(x, z) + variation;
       const bank = Math.abs(x - riverCenter) - riverWidth;
       const offset = (row * width + column) * 4;
       pixels[offset] = Math.round(255 * (1 - smooth(distance, -.7, .55)));
       pixels[offset + 1] = Math.round(255 * (1 - smooth(bank + variation, -.3, 2.1)));
+      pixels[offset + 2] = Math.round(255 * (1 - smooth(distance, .10, 1.65)));
     }
   }
   const mask = new THREE.DataTexture(pixels, width, height);
@@ -49,10 +93,12 @@ function groundBlend(grass, pathMap) {
         uniform sampler2D roadMap;
         uniform vec3 bankTint;`)
       .replace('#include <map_fragment>', `
-        vec2 groundWeights = texture2D(groundMask, vMapUv).rg;
+        vec3 groundWeights = texture2D(groundMask, vMapUv).rgb;
         vec2 groundMetres = vMapUv * vec2(${WORLD.islandWidth * 2}.0, ${WORLD.islandDepth * 2}.0);
-        vec3 meadow = texture2D(map, groundMetres * .33).rgb;
+        vec3 meadow = texture2D(map, groundMetres * .23).rgb;
         vec3 paving = texture2D(roadMap, groundMetres * ${pavingRepeat}).rgb;
+        vec3 shoulder = mix(meadow, bankTint, 0.32);
+        meadow = mix(meadow, shoulder, groundWeights.b * (1.0 - groundWeights.r));
         vec3 riverbank = mix(meadow * .74, bankTint, .55);
         diffuseColor.rgb *= mix(mix(meadow, riverbank, groundWeights.g), paving,
           groundWeights.r * (1.0 - groundWeights.g * .85));`);

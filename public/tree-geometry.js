@@ -1,12 +1,11 @@
 import * as THREE from './vendor/three.module.js';
 
 // Tapered, gently twisted sections share one buffer for the whole tree.
-export function buildTreeWood(paths) {
+export function buildTreeWood(paths, {sides = 9, rings = 10} = {}) {
   const positions = [], colors = [], indices = [];
   const tangent = new THREE.Vector3(), radial = new THREE.Vector3(), side = new THREE.Vector3();
   const bark = new THREE.Color('#664e3b');
   const shade = new THREE.Color();
-  const sides = 9, rings = 10;
   paths.forEach(({ curve, radius, endRadius }, branch) => {
     const frames = curve.computeFrenetFrames(rings, false);
     const first = positions.length / 3;
@@ -66,6 +65,46 @@ export function createLeafSpray() {
   }
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
+export function createBambooGeometry() {
+  const positions = [], colors = [], uv = [], indices = [];
+  const green = new THREE.Color('#aabc86'), stem = new THREE.Color('#adbb92');
+  function vertex(x, y, z, tint) {
+    positions.push(x, y, z);
+    colors.push(tint.r, tint.g, tint.b);
+    uv.push(x * 2 + .5, y + .5);
+  }
+  for (let row = 0; row < 4; row++) {
+    const y = row / 3 - .5;
+    for (let side = 0; side < 4; side++) {
+      const angle = Math.PI * (side * .5 + .25);
+      const radius = .045 - row * .008;
+      vertex(Math.cos(angle) * radius + row ** 2 * .014, y, Math.sin(angle) * radius, stem);
+      if (row === 3) continue;
+      const a = row * 4 + side, b = row * 4 + (side + 1) % 4;
+      indices.push(a, a + 4, b, b, a + 4, b + 4);
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    const angle = i * 2.4;
+    const length = .25 + i % 3 * .11;
+    const dx = Math.cos(angle) * length, dz = Math.sin(angle) * length;
+    const x = i < 3 ? .058 : .10, y = i < 3 ? .11 : .33;
+    const start = positions.length / 3;
+    vertex(x, y, 0, stem);
+    vertex(x + dx * .55 - dz * .13, y + .049, dz * .55 + dx * .13, green);
+    vertex(x + dx * .55 + dz * .13, y + .039, dz * .55 - dx * .13, green);
+    vertex(x + dx, y + .026 + i % 2 * .038, dz, green);
+    indices.push(start, start + 1, start + 2, start + 1, start + 3, start + 2);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   geometry.setIndex(indices);
   geometry.computeVertexNormals();
   return geometry;

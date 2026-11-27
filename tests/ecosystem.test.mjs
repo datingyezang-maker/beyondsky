@@ -130,12 +130,25 @@ test('market models occupy the existing street obstacles and change tree detail'
   assert.ok(cloth.castShadow);
   const leaves = world.root.getObjectByName('ginkgo-leaves');
   const blossoms = world.root.getObjectByName('market-peach-blossoms');
+  const meadow = world.root.getObjectByName('market-meadow');
+  assert.ok(meadow.count > 70);
+  assert.equal(world.materials.grassSurface.map.image.width, 128);
+  const originalMeadowCount = meadow.count;
+  const transform = new THREE.Matrix4(), tuft = new THREE.Vector3();
+  for (let i = 0; i < meadow.count; i++) {
+    meadow.getMatrixAt(i, transform);
+    tuft.setFromMatrixPosition(transform);
+    assert.equal(walkable(tuft.x, tuft.z), true);
+    assert.ok(Math.abs(tuft.y + .018 - terrainHeight(tuft.x, tuft.z)) < .001);
+  }
   assert.equal(blossoms.visible, false);
   const count = leaves.count;
   world.updateDetail(new THREE.Vector3(100, 30, 100), 'high');
   assert.ok(leaves.count < count);
+  assert.ok(meadow.count < originalMeadowCount);
   world.setSeason(seasonById('winter'));
   assert.equal(leaves.visible, false);
+  assert.equal(meadow.visible, false);
   world.setSeason(seasonById('spring'));
   assert.equal(leaves.visible, true);
   assert.equal(blossoms.visible, true);
