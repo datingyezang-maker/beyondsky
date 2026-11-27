@@ -29,7 +29,7 @@ const maxCachedAssetSize = 2 * 1024 * 1024;
 const compress = promisify(gzip);
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.jpg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.glb': 'model/gltf-binary', '.ico': 'image/x-icon' };
 const portalBackground = 'assets/mountain-gate-pixel-v1.jpg';
-Object.assign(mime, { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream' });
+Object.assign(mime, { '.gltf': 'model/gltf+json', '.glb': 'model/gltf-binary', '.bin': 'application/octet-stream', '.wasm': 'application/wasm', '.txt': 'text/plain; charset=utf-8' });
 const portalBackgroundPages = new Set(['/', '/login', '/index.html', '/portal.html']);
 const publicPerson = ({ token, stream, sync, lastAction, lastChat, lastWish, lastPondFeed, accountId, characterId, roomKey, activity, ...person }) => ({ ...person, chatId: characterId || person.id });
 const eventPacket = (event, data) => `event: ${event}\ndata: ${JSON.stringify(data)}\n\n`;
@@ -244,7 +244,7 @@ export function createApp({ dataDir = path.resolve('data'), allowGuests = false,
           }
         }
         const guestName = trial ? (activeRoom.people.size ? '同游来客' : '山间来客') : '山间来客';
-        const p = { id: randomUUID(), token: randomBytes(24).toString('hex'), accountId: user?.id, characterId: character?.id, name: character?.name || (trial ? guestName : String(data.name || guestName).trim().slice(0, 12) || guestName), room: roomName, roomKey, trial, breakHall, seatId: null, seatedAt: null, avatar: appearance(character?.avatar || (trial ? { outfit: activeRoom.people.size ? '#a37978' : '#709d99' } : data.avatar)), ...spawn, action: 'idle', lastAction: 0, stream: null,
+        const p = { id: randomUUID(), token: randomBytes(24).toString('hex'), accountId: user?.id, characterId: character?.id, name: character?.name || (trial ? guestName : String(data.name || guestName).trim().slice(0, 12) || guestName), room: roomName, roomKey, trial, breakHall, seatId: null, seatedAt: null, avatar: appearance(character?.avatar || (trial ? { species: 'raccoon', outfit: activeRoom.people.size ? '#a37978' : '#709d99' } : data.avatar)), ...spawn, action: 'idle', lastAction: 0, stream: null,
           sync: { cursor: 0, events: [], timer: null, connected: false, wake: null } };
         p.wishGrove = wishGrove;
         p.activity = { username: user?.username ?? null, device: deviceType(req.headers, data.touchScreen), joinedAt: Date.now() };

@@ -225,11 +225,12 @@ try {
     await writeFile(path.join(output, 'preview-results.json'), JSON.stringify({asset:path.basename(characterGlb), views}, null, 2) + '\n');
   }
   if (live) {
+    const official = process.argv.includes('--official-raccoon');
     const base='http://127.0.0.1:'+server.address().port;
     const registration = await fetch(base+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'street_review',password:'Local-art-review-only-2026'})});
     if(!registration.ok) throw Error('Test registration failed: '+registration.status);
     const cookie=registration.headers.get('set-cookie').split(';')[0];
-    const role=await fetch(base+'/api/characters',{method:'POST',headers:{'Content-Type':'application/json',cookie},body:JSON.stringify({name:'溪亭',avatar:{style:'short',outfit:'#527a85'}})});
+    const role=await fetch(base+'/api/characters',{method:'POST',headers:{'Content-Type':'application/json',cookie},body:JSON.stringify({name:'溪亭',avatar:{style:'short',outfit:'#527a85',...(official ? {species:'raccoon'} : {})}})});
     if(!role.ok) throw Error('Test character failed: '+role.status);
     const split=cookie.indexOf('=');
     await call('Network.setCookie',{url:base,name:cookie.slice(0,split),value:cookie.slice(split+1)});
@@ -265,14 +266,17 @@ try {
       if (!saved) throw Error('Rabbit appearance was not persisted by the editor');
     }
     const passed=[];
-    const liveVenues = editSpecies ? [['world','']] : [['world',''],['wish','?venue=wish'],['break','?venue=break'],['calm','?trial=calm']];
+    let walkingDetected = false;
+    const liveVenues = editSpecies ? [['world','']] : [['world',''],['wish','?venue=wish'],['break','?venue=break'],['calm','?trial=calm&room=overgrown-review']];
     for (const [venue,suffix] of liveVenues) {
       await call('Page.navigate',{url:base+'/play.html'+suffix});
       let ready=false;
-      for(let i=0;i<120&&!ready;i++){await delay(250);ready=await evaluate("document.body.classList.contains('is-3d') && location.search==="+JSON.stringify(suffix));}
+      const readyExpression = "document.body.classList.contains('is-3d') && location.search==="+JSON.stringify(suffix)
+        + (official ? " && Boolean(document.querySelector('canvas[data-player-model=overgrown-raccoon][data-player-pose=Idle]'))" : '');
+      for(let i=0;i<120&&!ready;i++){await delay(250);ready=await evaluate(readyExpression);}
       if(!ready) throw Error('Game entry failed for '+venue);
       if(venue==='world'){
-        if (editSpecies) await evaluate("document.querySelector('#visit-dismiss')?.click()");
+        if (editSpecies || official) await evaluate("document.querySelector('#visit-dismiss')?.click()");
         await call('Input.dispatchKeyEvent',{type:'keyDown',key:'F8',code:'F8',windowsVirtualKeyCode:119});
         await call('Input.dispatchKeyEvent',{type:'keyUp',key:'F8',code:'F8',windowsVirtualKeyCode:119});
         await evaluate("document.querySelector('#ecology-dev').open=true; for(const [id,value] of [['ecology-season','autumn'],['ecology-hour','15']]){const el=document.getElementById(id);el.value=value;el.dispatchEvent(new Event('change'));}document.querySelector('#preview-teahouse').click()");
@@ -280,16 +284,39 @@ try {
         if(!await evaluate("document.querySelector('#season-title').textContent.includes('秋')")) throw Error('Season preview did not apply');
         await evaluate("document.querySelector('#immersive-view').click()");
         if(!await evaluate("document.body.classList.contains('immersive')")) throw Error('Immersive mode failed');
-        if (editSpecies) {
+        if (editSpecies || official) {
           await evaluate("document.querySelector('#visit-dismiss')?.click(); document.querySelector('#portrait-button').click()");
           await delay(500);
+        }
+        if (official) {
+          await evaluate("document.activeElement?.blur()");
+          for (const [key, code] of [['s', 83], ['a', 65], ['w', 87], ['d', 68]]) {
+            const keyCode = 'Key' + key.toUpperCase();
+            await call('Input.dispatchKeyEvent', {type:'keyDown',key,code:keyCode,windowsVirtualKeyCode:code});
+            for (let attempt = 0; attempt < 12 && !walkingDetected; attempt++) {
+              await delay(100);
+              walkingDetected = await evaluate("Boolean(document.querySelector('canvas[data-player-pose=Walk]'))");
+            }
+            await delay(walkingDetected ? 750 : 0);
+            await call('Input.dispatchKeyEvent', {type:'keyUp',key,code:keyCode,windowsVirtualKeyCode:code});
+            if (walkingDetected) break;
+          }
+          if (!walkingDetected) throw Error('Keyboard input did not activate the official raccoon walking animation');
+          await evaluate("document.querySelector('#locate-player').click(); document.querySelector('#portrait-button').click()");
+          await delay(450);
         }
       }
       const {data}=await call('Page.captureScreenshot',{format:'png'});
       await writeFile(path.join(output,'play-'+venue+'.png'),Buffer.from(data,'base64'));
+      if (official && venue === 'world') {
+        await evaluate("const hour=document.querySelector('#ecology-hour'); hour.value='21'; hour.dispatchEvent(new Event('change'))");
+        await delay(3000);
+        const night = await call('Page.captureScreenshot', {format:'png'});
+        await writeFile(path.join(output,'play-world-night.png'),Buffer.from(night.data,'base64'));
+      }
       passed.push(venue);
     }
-    await writeFile(path.join(output,'live-results.json'),JSON.stringify({registration:true,character:true,webglEntries:passed,...(editSpecies ? { editorSpecies: 'rabbit' } : {}),seasonPreview:true,immersive:true},null,2));
+    await writeFile(path.join(output,'live-results.json'),JSON.stringify({registration:true,character:true,webglEntries:passed,...(editSpecies ? { editorSpecies: 'rabbit' } : {}),...(official ? {playerModel:'overgrown-raccoon',walkingDetected} : {}),seasonPreview:true,immersive:true},null,2));
   }
   const matrix=process.argv.includes('--matrix');
   const venues=process.argv.includes('--venues');

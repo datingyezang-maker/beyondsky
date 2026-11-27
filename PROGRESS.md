@@ -13,7 +13,8 @@
 | DONE | 浣熊源网格补绑与八个动作的独立浏览器验证 | 22 根骨骼，26 个蒙皮网格，八个动作均实际带动顶点 |
 | DOING | 浣熊原版毛发色调、毛束密度和游戏动作适配 | 浏览器近景偏暗，毛束边缘较硬。待验证场景中动作切换、落脚和性能 |
 | TODO | 刺猬原版毛发、刺、帽子材质转换及源网格补绑 | 依赖、非零权重和原版参考已核对 |
-| TODO | 官方角色正式接入玩家与全场景 NPC | 等待正式 GLB 和动作，复用角色选择及联机同步 |
+| DONE | 原版浣熊接入共用玩家渲染入口 | 角色编辑默认选择浣熊，四种实机入口加载同一 GLB，主世界键盘行走和日夜近景 |
+| TODO | 官方角色接入全场景 NPC 与刺猬玩家选项 | 玩家浣熊已接入。待刺猬材质、骨骼及 NPC 用细节层级 |
 | TODO | OVERGROWN 环境资源的提取、减面与材质适配 | 角色和环境各自维护来源及校验 |
 | TODO | 批量增量导出、贴图与 LOD、模型索引、授权校验 | Three.js 与 Babylon.js 同资产实测 |
 | DONE | 主世界四桥实时石拱和坡面法线 | 3f8b2ce，日夜截图及 GLB 回归 |
@@ -158,3 +159,5 @@ Blender 5.3 后台只读追加 `CH-raccoon` 和 `CH-hedgehog`。独立工程 `ar
 - `tools/blender/rig_overgrown_raccoon.py` 从浣熊源顶点权重的分布估计关节中心，构建 22 根骨骼。从同一原版身体的 5,896 个加权顶点补齐其余 16,601 个身体顶点。保留的毛束映射各自的源权重，眼睛、牙齿及背包组件共用对应骨骼。导出以脚底为原点，按 1,133 个原身体脚底样本计算动作关键帧的接地高度。原工程 SHA-256 复查一致。[补绑报告](./art-review/overgrown-raccoon-rig.json)
 - `runtime/asset-preview/overgrown-raccoon-grounded.glb` 为试验文件，8,438,476 字节、860,149 三角面、26 个蒙皮网格、1 套骨骼蒙皮。`assets:validate` 使用 `--require-animation` 逐个确认 Idle、Walk、Run、Turn、Sit、StandUp、Greeting 和 Talk，并校验蒙皮关节和权重属性。场景中的移动、碰撞、座位高度和多人动作联动仍待实测。
 - Edge 通过 `node scripts/capture-gallery.mjs art-review/overgrown-raccoon-motion --character-glb=runtime/asset-preview/overgrown-raccoon-grounded.glb --animate-character` 逐个播放动作并测量实际顶点位置。九张视图都检测到蒙皮变形。非跑步采样姿势的身体最低点距根原点约 0.0035–0.0038 模型单位，跑步腾空采样约 0.0356。左肘原毛束改为跟随前臂骨骼，侧视确认贴回肘部。[动作截图及数据](./art-review/overgrown-raccoon-motion)
+- `public/assets/models/overgrown-raccoon.glb` 已通过共用玩家加载器接入。新建角色默认选浣熊，现有角色可在外观页切换，原外观 JSON 存储角色选择。运行时共用几何与纹理，每位玩家各自持有骨架和动作播放器。Draco 解码和模型文件均由本地服务器提供。
+- 隔离账号的 Edge 实机验证覆盖主世界、许愿树庭院、商K·摸鱼厅与静心堂试玩。主世界按键触发行走并保存同机位日夜近景。账号回归检验另一个玩家可见浣熊外形标识，重启后可读。实际画面里的浣熊仍偏暗，游戏中端到端的多人画面、移动端性能、喝咖啡专用动作、NPC LOD 和全场景验收仍待继续。[四入口与日夜实拍](./art-review/overgrown-raccoon-game)

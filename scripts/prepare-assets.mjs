@@ -18,6 +18,12 @@ async function collect(relative) {
   await writeFile(output, source.replace(/(from\s*|import\s*)['"]three['"]/g, `$1'${threeImport}'`));
   for (const match of source.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)) if (match[1].startsWith('.')) await collect(path.normalize(path.join(path.dirname(relative), match[1])));
 }
-for (const name of ['controls/OrbitControls.js', 'geometries/RoundedBoxGeometry.js', 'loaders/GLTFLoader.js']) await collect(name);
+for (const name of ['controls/OrbitControls.js', 'geometries/RoundedBoxGeometry.js', 'loaders/GLTFLoader.js', 'loaders/DRACOLoader.js', 'utils/SkeletonUtils.js']) await collect(name);
+const draco = path.join(dest, 'draco');
+await mkdir(draco, { recursive: true });
+for (const file of ['draco_decoder.js', 'draco_decoder.wasm', 'draco_wasm_wrapper.js']) {
+  await copyFile(path.join(base, 'examples/jsm/libs/draco/gltf', file), path.join(draco, file));
+}
+await copyFile(new URL('../tools/blender/DRACO-LICENSE.txt', import.meta.url), path.join(draco, 'LICENSE.txt'));
 console.log(`3D resources ready (${visited.size} local modules).`);
 

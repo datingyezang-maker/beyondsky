@@ -4,7 +4,7 @@ export const animalCoats = {
 };
 
 export function normalizeAvatarSpecies(value) {
-  return typeof value === 'string' && Object.hasOwn(animalCoats, value) ? value : 'human';
+  return typeof value === 'string' && (value === 'raccoon' || Object.hasOwn(animalCoats, value)) ? value : 'human';
 }
 
 export function addAnimalHead(piece, head, species, coat, color) {

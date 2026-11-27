@@ -2,6 +2,7 @@ import { daylightAt } from './daylight.js';
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
 import { createChibiCharacter as createCharacter, createChibiGeometry, poseCharacter } from './chibi-character.js';
+import { createOvergrownRaccoon } from './overgrown-character.js';
 import { toWorld, toNetwork, walkable, findPath, nearestWalkable, canMoveStraight, advanceRoute, WALK_SPEED } from './navigation.js';
 import { WORLD, LANDMARKS, mainGroundHeight, terrainHeight } from './world-layout.js';
 import { islandContains } from './mountain-terrain.js';
@@ -527,13 +528,17 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       else if (actor.seat) actor.model.rotation.y = actor.seat.yaw;
       const pose = walking ? 'idle' : actor.action;
       const animated = walking || pose === 'wave' || pose === 'tea';
-      if (animated || actor.pose !== pose || actor.wasWalking) {
+      if (actor.figure) {
+        const action = walking ? 'Walk' : actor.seat || pose === 'sit' ? 'Sit' : pose === 'wave' ? 'Greeting' : pose === 'tea' ? 'Talk' : 'Idle';
+        if (actor.model.visible) actor.figure.update(action, dt);
+        if (id === selfId && renderer.domElement.dataset.playerPose !== action) renderer.domElement.dataset.playerPose = action;
+      } else if (animated || actor.pose !== pose || actor.wasWalking) {
         poseCharacter(actor.model, pose, walking, t);
         actor.poseHeight = position.y;
         actor.pose = pose;
       }
       actor.wasWalking = walking;
-      hasMotion ||= animated;
+      hasMotion ||= animated || Boolean(actor.figure && actor.model.visible);
       const floor = interior ? 0 : mainGroundHeight(position);
       actor.floor = Math.abs(floor - actor.floor) < .003 ? floor
         : actor.floor + (floor - actor.floor) * floorBlend;
@@ -607,7 +612,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
           cutawayPlayer.copy(player.model.position);
           cutawayPlayerId = player.model.id;
           cutawaySeason = currentSeason.id;
-          player.setSilhouette(sceneryVisibility.isObscured(camera.position, player.model.position));
+          player.setSilhouette?.(sceneryVisibility.isObscured(camera.position, player.model.position));
         }
       } else {
         if (breakHall) landscape.updateCutaway(camera.position);
@@ -789,13 +794,18 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     const actor = actors.get(id);
     if (!actor) return;
     scene.remove(actor.model, actor.shadow);
-    disposeObject(actor.model, sharedActorGeometry);
+    if (id === selfId) {
+      delete renderer.domElement.dataset.playerModel;
+      delete renderer.domElement.dataset.playerPose;
+    }
+    if (actor.figure) actor.figure.dispose();
+    else disposeObject(actor.model, sharedActorGeometry);
     actors.delete(id);
   }
   function syncPlayer(person) {
     let actor = actors.get(person.id);
     const avatar = person.avatar;
-    if (actor && ['hair', 'outfit', 'skin', 'style', 'accessory'].some(key => actor.avatar?.[key] !== avatar?.[key])) {
+    if (actor && ['species', 'hair', 'outfit', 'skin', 'style', 'accessory'].some(key => actor.avatar?.[key] !== avatar?.[key])) {
       removePlayer(person.id);
       actor = null;
     }
@@ -816,6 +826,24 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       actor = { model, avatar, setSilhouette, shadow: addContactShadow(model), path: [],
         target, action: person.action, seat, poseHeight: .04, floor: interior ? 0 : mainGroundHeight(target) };
       actors.set(person.id, actor);
+      if (avatar?.species === 'raccoon') {
+        const entry = actor;
+        void createOvergrownRaccoon().then(figure => {
+          if (disposed || actors.get(person.id) !== entry) { figure.dispose(); return; }
+          const current = entry.model;
+          figure.model.position.copy(current.position);
+          figure.model.quaternion.copy(current.quaternion);
+          figure.model.userData.personId = person.id;
+          scene.remove(current);
+          disposeObject(current, sharedActorGeometry);
+          scene.add(figure.model);
+          entry.model = figure.model;
+          entry.figure = figure;
+          entry.poseHeight = 0;
+          entry.setSilhouette = sceneryVisibility && person.id === selfId ? addOccludedAvatarSilhouette(figure.model) : null;
+          if (person.id === selfId) renderer.domElement.dataset.playerModel = 'overgrown-raccoon';
+        }).catch(error => console.warn('OVERGROWN raccoon asset failed', error));
+      }
     } else if (Math.hypot(actor.target.x - target.x, actor.target.z - target.z) > .00001 || actor.seat !== seat) {
       const start = actor.model.position;
       if (breakHall) {
@@ -879,7 +907,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       return quality;
     },
     setHero(a) { scene.remove(hero); disposeObject(hero, sharedActorGeometry); hero = createCharacter(a, avatarGeometry); hero.traverse(object => { object.castShadow = false; }); hero.scale.setScalar(1.4); hero.position.set(0, .04, 1); hero.visible = !selfId; scene.add(hero); },
-    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
+    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); for (const [id, actor] of actors) if (actor.figure) removePlayer(id); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
   };
 }
 export function createPortrait(container, appearance) {
@@ -887,15 +915,24 @@ export function createPortrait(container, appearance) {
   const renderer = makeRenderer(true), model = createCharacter(appearance); scene.add(model); addLights(scene, false);
   container.classList.add('has-portrait'); container.prepend(renderer.domElement); const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 1.1, 0); controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1;
   const observer = new ResizeObserver(() => { const w = container.clientWidth, h = Math.max(200, container.clientHeight - 28); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setDrawingBufferSize(w, h, .86); }); observer.observe(container);
-  let active = true, frameId, last = performance.now();
+  let active = true, frameId, last = performance.now(), figure;
+  if (appearance?.species === 'raccoon') {
+    void createOvergrownRaccoon().then(loaded => {
+      if (!active) { loaded.dispose(); return; }
+      figure = loaded;
+      scene.remove(model);
+      scene.add(figure.model);
+    }).catch(error => console.warn('OVERGROWN raccoon portrait failed', error));
+  }
   function draw(now) {
     frameId = requestAnimationFrame(draw);
     const delta = Math.min(.08, (now - last) / 1000);
     last = now;
     if (document.hidden || !container.isConnected) return;
     controls.update(delta);
+    figure?.update('Idle', delta);
     renderer.render(scene, camera);
   }
   frameId = requestAnimationFrame(draw);
-  return () => { if (!active) return; active = false; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); disposeObject(model); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); container.classList.remove('has-portrait'); };
+  return () => { if (!active) return; active = false; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); figure?.dispose(); disposeObject(model); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); container.classList.remove('has-portrait'); };
 }

@@ -8,8 +8,8 @@ test('all 3D module dependencies are available locally, without a CDN', async ()
   async function visit(file) {
     if (seen.has(file)) return;
     seen.add(file); await access(file);
-    const code = (await readFile(file, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '');
-    for (const match of code.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g)) {
+    const code = (await readFile(file, 'utf8')).replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
+    for (const match of code.matchAll(/^\s*(?:import\s+(?:[^;]*?\bfrom\s+)?|export\s+(?:\*|\{[^}]*\})\s*from\s*)['"]([^'"]+)['"]/gm)) {
       const name = match[1];
       assert.ok(name.startsWith('.'), `unresolved browser import ${name} in ${file}`);
       await visit(path.resolve(path.dirname(file), name));

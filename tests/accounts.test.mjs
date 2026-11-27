@@ -21,13 +21,15 @@ test('accounts persist; roles belong to users; sessions, settings and password r
     assert.equal((await call('/api/characters/' + roleId, { name: 'Stolen' }, bob.cookie)).status, 404);
     const edited = await call('/api/characters/' + roleId, { avatar: { species: 'fox', outfit: '#709d99' } }, alice.cookie);
     assert.equal(edited.body.character.avatar.species, 'fox');
+    const official = await call('/api/characters/' + roleId, { avatar: { species: 'raccoon', outfit: '#709d99' } }, alice.cookie);
+    assert.equal(official.body.character.avatar.species, 'raccoon');
     assert.equal((await call('/api/join', { characterId: roleId }, bob.cookie)).status, 409);
     const joined = await call('/api/join', { name: 'Spoofed', avatar: { outfit: '#ff0000' } }, alice.cookie); assert.equal(joined.body.self.name, 'Alice'); assert.equal(joined.body.self.avatar.outfit, '#709d99');
-    assert.equal(joined.body.self.avatar.species, 'fox');
+    assert.equal(joined.body.self.avatar.species, 'raccoon');
     const bobRole = await call('/api/characters', { name: 'Bob', avatar: { species: ['rabbit'] } }, bob.cookie);
     assert.equal(bobRole.body.character.avatar.species, 'human');
     const bobJoined = await call('/api/join', {}, bob.cookie);
-    assert.equal(bobJoined.body.people.find(person => person.name === 'Alice').avatar.species, 'fox');
+    assert.equal(bobJoined.body.people.find(person => person.name === 'Alice').avatar.species, 'raccoon');
     await call('/api/leave', {}, bob.cookie, { Authorization: 'Bearer ' + bobJoined.body.token });
     assert.equal((await call('/api/action', { type: 'emote', action: 'wave' }, bob.cookie, { Authorization: 'Bearer ' + joined.body.token })).status, 401);
     await call('/api/leave', {}, alice.cookie, { Authorization: 'Bearer ' + joined.body.token });
@@ -43,7 +45,7 @@ test('accounts persist; roles belong to users; sessions, settings and password r
     server.closeAllConnections(); await new Promise(r => server.close(r)); await start();
     assert.equal((await call('/api/account', undefined, changed.cookie)).status, 401);
     const rejoined = await call('/api/login', { username: 'alice_test', password: 'new-strong-password' }); assert.equal(rejoined.status, 200); assert.equal(rejoined.body.user.characters.length, 3); assert.equal(rejoined.body.user.settings.quality, 'low');
-    assert.equal(rejoined.body.user.characters.find(role => role.id === roleId).avatar.species, 'fox');
+    assert.equal(rejoined.body.user.characters.find(role => role.id === roleId).avatar.species, 'raccoon');
     await call('/api/logout', {}, rejoined.cookie); assert.equal((await call('/api/account', undefined, rejoined.cookie)).status, 401);
     const portal = await fetch(base + '/characters'); assert.equal(portal.status, 200); assert.match(await portal.text(), /portal.js/);
     const game = await fetch(base + '/play.html'); assert.equal(game.status, 200); assert.match(await game.text(), /game.css/);
