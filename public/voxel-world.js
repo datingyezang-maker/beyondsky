@@ -26,8 +26,9 @@ const venueModules = {
 
 
 function disposeObject(root, sharedGeometry) {
-  const geometries = new Set(), materials = new Set(), textures = new Set();
-  root.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && !sharedGeometry?.has(o.geometry)) geometries.add(o.geometry); for (const m of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) { materials.add(m); if (m.map) textures.add(m.map); } });
+  const geometries = new Set(), materials = new Set(), textures = new Set(), skeletons = new Set();
+  root.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.isSkinnedMesh) skeletons.add(o.skeleton); if (o.geometry && !sharedGeometry?.has(o.geometry)) geometries.add(o.geometry); for (const m of o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []) { materials.add(m); if (m.map) textures.add(m.map); } });
+  skeletons.forEach(skeleton => skeleton.dispose());
   geometries.forEach(g => g.dispose()); materials.forEach(m => m.dispose()); textures.forEach(t => t.dispose());
 }
 function makeRenderer(alpha = false, compact = false, stencil = false) {

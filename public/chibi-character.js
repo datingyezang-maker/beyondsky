@@ -11,10 +11,20 @@ export function createChibiGeometry() {
     points.setXYZ(i, x * taper, y, z * taper);
   }
   cloth.computeVertexNormals();
+  const skirt = cloth.clone().scale(.344, .587, .392).translate(0, -.277, .019);
+  const skirtPoints = skirt.getAttribute('position');
+  const indices = [], weights = [];
+  for (let i = 0; i < skirtPoints.count; i++) {
+    const kneeWeight = 1 - THREE.MathUtils.smoothstep(skirtPoints.getY(i), -.46, -.23);
+    indices.push(0, 1, 0, 0);
+    weights.push(1 - kneeWeight, kneeWeight, 0, 0);
+  }
+  skirt.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(indices, 4));
+  skirt.setAttribute('skinWeight', new THREE.Float32BufferAttribute(weights, 4));
   return {
     oval: new THREE.SphereGeometry(.5, 12, 8),
     soft: new RoundedBoxGeometry(1, 1, 1, 2, .31),
-    cloth
+    cloth, skirt
   };
 }
 
@@ -36,16 +46,32 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
     if (!batches.has(shape)) batches.set(shape, []);
     batches.get(shape).push({ tint, x, y, z, w, h, d, tilt });
   }
-  const legs = [], arms = [];
+  const legs = [], knees = [], arms = [];
+  const skirtMaterial = new THREE.MeshLambertMaterial({ color: cloth });
   for (const side of [-1, 1]) {
     const leg = new THREE.Group();
     leg.position.set(side * .158, .84, 0);
     root.add(leg);
     legs.push(leg);
-    piece(leg, color('#363c3b'), 0, -.42, 0, .182, .56, .215);
-    piece(leg, cloth, side * .015, -.277, .019, .344, .587, .392, 'cloth');
-    piece(leg, color('#614a3e'), 0, -.747, .068, .257, .148, .39);
-    piece(leg, color('#ad7751'), 0, -.713, .119, .228, .075, .282);
+    piece(leg, color('#363c3b'), 0, -.166, 0, .185, .32, .219);
+    const hip = new THREE.Bone(), knee = new THREE.Bone();
+    hip.name = 'robe-hip';
+    knee.name = 'robe-knee';
+    knee.position.y = -.31;
+    hip.add(knee);
+    knees.push(knee);
+    const hem = new THREE.SkinnedMesh(shapes.skirt, skirtMaterial);
+    hem.name = 'skinned-robe-panel';
+    hem.add(hip);
+    hem.bind(new THREE.Skeleton([hip, knee]));
+    hem.computeBoundingSphere();
+    hem.boundingSphere.radius += .22;
+    hem.receiveShadow = true;
+    leg.add(hem);
+
+    piece(knee, color('#363c3b'), 0, -.204, 0, .174, .41, .202);
+    piece(knee, color('#614a3e'), 0, -.437, .068, .257, .148, .39);
+    piece(knee, color('#ad7751'), 0, -.403, .119, .228, .075, .282);
 
     const arm = new THREE.Group();
     arm.position.set(side * .366, 1.54, 0);
@@ -127,14 +153,16 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
       group.add(mesh);
     }
   }
-  root.userData = { arms, legs, head, coffeeCup, appearance: JSON.stringify(a) };
+  root.userData = { arms, legs, knees, head, coffeeCup, appearance: JSON.stringify(a) };
   return root;
 }
 
 export function poseCharacter(model, action, walking, time, seated = action === 'sit') {
-  const { arms, legs, coffeeCup } = model.userData;
+  const { arms, legs, knees, coffeeCup } = model.userData;
   legs.forEach((leg, index) => {
-    leg.rotation.x = seated ? -Math.PI / 2 : walking ? Math.sin(time * 9 + index * Math.PI) * .55 : 0;
+    const stride = Math.sin(time * 9 + index * Math.PI);
+    leg.rotation.x = seated ? -Math.PI / 2 : walking ? stride * .55 : 0;
+    knees[index].rotation.x = seated ? .59 : walking ? Math.max(0, -stride) * .47 : 0;
   });
   arms.forEach((arm, index) => {
     arm.rotation.set(walking ? Math.sin(time * 9 + index * Math.PI) * -.4 : 0, 0, 0);

@@ -85,9 +85,34 @@ test('avatar options preserve jointed limbs, scaled facial features, outfit drap
     const head = avatar.userData.head;
     assert.ok(head.children.some(mesh => mesh.geometry.type === 'SphereGeometry'));
     assert.ok(head.scale.x < .7);
-    assert.ok(avatar.userData.legs.every(leg => leg.children.some(mesh => mesh.geometry.type === 'CylinderGeometry')));
+    assert.ok(avatar.userData.legs.every(leg => leg.children.some(mesh => mesh.isSkinnedMesh)));
     avatar.traverse(n => { if (n.isMesh) assert.ok([...n.geometry.attributes.position.array].every(Number.isFinite)); });
   }
+});
+
+test('robe skinning bends the hem at the knee while keeping the waist attached', () => {
+  const avatar = createCharacter();
+  const hem = avatar.userData.legs[0].getObjectByName('skinned-robe-panel');
+  const points = hem.geometry.getAttribute('position');
+  let lower = 0, upper = 0;
+  for (let i = 1; i < points.count; i++) {
+    if (points.getY(i) < points.getY(lower)) lower = i;
+    if (points.getY(i) > points.getY(upper)) upper = i;
+  }
+  avatar.updateMatrixWorld(true);
+  const before = hem.getVertexPosition(lower, new THREE.Vector3());
+  const waist = hem.getVertexPosition(upper, new THREE.Vector3());
+  poseCharacter(avatar, 'idle', true, Math.PI / 6);
+  avatar.updateMatrixWorld(true);
+  assert.ok(hem.getVertexPosition(lower, new THREE.Vector3()).distanceTo(before) > .08);
+  assert.ok(hem.getVertexPosition(upper, new THREE.Vector3()).distanceTo(waist) < 1e-6);
+  poseCharacter(avatar, 'sit', false, 0);
+  assert.ok(avatar.userData.knees[0].rotation.x > 0);
+  const show = addOccludedAvatarSilhouette(avatar);
+  show(true);
+  const outline = hem.parent.children.find(child => child.isSkinnedMesh && child !== hem);
+  assert.equal(outline.skeleton, hem.skeleton);
+  assert.equal(outline.visible, true);
 });
 
 test('greeting swings along the front axis and coffee follows one hand only while drinking', () => {

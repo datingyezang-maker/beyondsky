@@ -85,7 +85,7 @@ export function createSceneryVisibility(meshes) {
 export function addOccludedAvatarSilhouette(model) {
   const ghosts = [];
   const opaqueParts = [];
-  model.traverse(object => { if (object.isInstancedMesh) opaqueParts.push(object); });
+  model.traverse(object => { if (object.isInstancedMesh || object.isSkinnedMesh) opaqueParts.push(object); });
   const material = new THREE.MeshBasicMaterial({
     color: '#fff0c9', transparent: true, opacity: .48, depthWrite: false, depthFunc: THREE.GreaterDepth,
     stencilWrite: true, stencilRef: 1, stencilFunc: THREE.NotEqualStencilFunc, stencilZPass: THREE.ReplaceStencilOp
@@ -93,8 +93,15 @@ export function addOccludedAvatarSilhouette(model) {
   for (const part of opaqueParts) {
     part.renderOrder = 1;
     Object.assign(part.material, { stencilWrite: true, stencilRef: 1, stencilZPass: THREE.ReplaceStencilOp });
-    const silhouette = new THREE.InstancedMesh(part.geometry, material, part.count);
-    silhouette.instanceMatrix.copy(part.instanceMatrix);
+    const silhouette = part.isSkinnedMesh ? new THREE.SkinnedMesh(part.geometry, material)
+      : new THREE.InstancedMesh(part.geometry, material, part.count);
+    if (part.isSkinnedMesh) {
+      silhouette.bind(part.skeleton, part.bindMatrix);
+      silhouette.boundingSphere = part.boundingSphere;
+      silhouette.position.copy(part.position);
+      silhouette.quaternion.copy(part.quaternion);
+      silhouette.scale.copy(part.scale);
+    } else silhouette.instanceMatrix.copy(part.instanceMatrix);
     silhouette.renderOrder = 2;
     silhouette.visible = false;
     silhouette.raycast = () => {};
