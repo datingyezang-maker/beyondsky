@@ -124,10 +124,20 @@ test('market models occupy the existing street obstacles and change tree detail'
     assert.ok(ray.intersectObject(world.root, true).some(({ point }) => point.y > terrainHeight(prop.x, prop.z) + 1));
   }
   const cloth = world.root.getObjectByName('market-stall-awning');
-  cloth.geometry.computeBoundingBox();
-  const { min, max } = cloth.geometry.boundingBox;
-  assert.ok(max.y - min.y > .5, 'the fabric has a pitched ridge and hanging valance');
+  const [awning, baskets] = cloth.geometry.groups;
+  const { position } = cloth.geometry.attributes;
+  function heightRange({start, count}) {
+    const heights = Array.from({length:count}, (_, i) => position.getY(cloth.geometry.index.getX(start + i)));
+    return [Math.min(...heights), Math.max(...heights)];
+  }
+  const [hem, ridge] = heightRange(awning);
+  const [, fruitTop] = heightRange(baskets);
+  assert.ok(ridge - hem > .5, 'the fabric has a pitched ridge and hanging valance');
+  assert.ok(fruitTop < hem, 'the baskets are below the awning');
   assert.ok(cloth.castShadow);
+  const tiles = world.materials.eaves.map.image;
+  const roofLine = (tiles.width * 120) * 4;
+  assert.notDeepEqual(tiles.data.slice(roofLine, roofLine + 64), tiles.data.slice(roofLine + 64, roofLine + 128));
   const leaves = world.root.getObjectByName('ginkgo-leaves');
   const blossoms = world.root.getObjectByName('market-peach-blossoms');
   const meadow = world.root.getObjectByName('market-meadow');

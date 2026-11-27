@@ -6,23 +6,32 @@ const tilePixels = new Map();
 function paintTiles(snow) {
   const width = 512, height = 512;
   const pixels = new Uint8Array(width * height * 4);
-  const base = snow ? [211, 216, 211] : [84, 80, 76];
+  const base = snow ? [215, 220, 217] : [98, 92, 85];
+  const columns = 32, courses = 11;
+  const variation = new Float32Array(2 * columns * (courses + 1));
+  for (let i = 0, seed = 7199; i < variation.length; i++) {
+    seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+    variation[i] = ((seed >>> 20) / 4095 - .5) * 14;
+  }
   for (let y = 0; y < height; y++) {
     const slope = Math.abs((y + .5) / height - .5) * 2;
-    for (let x = 0; x < 16; x++) {
-      const channel = (x + .5) / width * 32;
+    const face = Number(y >= height / 2);
+    for (let x = 0; x < width; x++) {
+      const channel = (x + .5) / width * columns;
+      const column = Math.floor(channel);
       const across = channel % 1;
-      const lip = (slope * 10 + .16 * Math.sin(Math.PI * across)) % 1;
-      const rib = Math.cos(2 * Math.PI * across);
-      const clay = Math.sin(Math.floor(slope * 10) * 71);
-      const tone = 9 * rib + 4 * clay + 11 * Math.exp(-((across - .13) ** 2) / .006)
-        - 19 * Math.exp(-lip * 18) + 9 * lip ** 12;
+      const row = slope * courses + .10 * Math.sin(Math.PI * across) + .09 * Math.sin(column * 2.1);
+      const course = Math.max(0, Math.floor(row));
+      const lip = row - Math.floor(row);
+      const tile = variation[(face * (courses + 1) + course) * columns + column];
+      const ribs = 5.2 * Math.cos(2 * Math.PI * (across - .12));
+      const seam = -11 * Math.exp(-lip * 19) + 9 * lip ** 14;
+      const brush = Math.sin(x * .17 + .6 * Math.cos(y * .08)) * Math.sin(y * .25) * 2.6;
+      const tone = ribs + seam + tile * (snow ? .48 : 1) + brush;
       const offset = (y * width + x) * 4;
       for (let i = 0; i < 3; i++) pixels[offset + i] = base[i] + tone;
       pixels[offset + 3] = 255;
     }
-    const row = y * width * 4;
-    for (let length = 64; length < width * 4; length *= 2) pixels.copyWithin(row + length, row, row + length);
   }
   return pixels;
 }

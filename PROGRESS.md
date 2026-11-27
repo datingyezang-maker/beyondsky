@@ -9,7 +9,8 @@
 | DONE | 三份文档归档及 README 链接更新 | c202467，本地 HTTP 启动验证 |
 | DONE | 第一阶段首批资源清理与本地验证 | 移除两张无用旧图，构建与语法检查通过，44 项测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md) |
 | DONE | 首批清理同步至 GitHub 开发分支 | `072e764` 已推送至 `origin/codex/overgrown-3d-world` |
-| DOING | 主世界春季正午手绘街区样板 | 茶楼、桃花、原版玩家与居民、铺地过渡和三维草竹已实拍，远景、屋瓦与街边道具仍需深化 |
+| DOING | 主世界春季正午手绘街区样板 | 茶楼、桃花、原版玩家与居民、铺地、三维草竹及新屋瓦和摊位已实拍，远景与整体美术仍待验收 |
+| DOING | 第二批图片用途核查及清理 | 核对旧画廊、街区预览和废弃平面素材的使用及验收记录 |
 | TODO | 前端、后端、模型、源素材、测试与部署目录整理 | 按启动入口逐步迁移 |
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
@@ -157,6 +158,8 @@
 - 主世界七位居民接入从原版角色网格生成的两种低面数 GLB，沿用原身份、路线、交互和场景生命周期。茶坊伙计、纸铺掌柜、果商在春季样板同屏确认加载。两份 GLB 分别为 16.08 万和 19.18 万三角面，保留原毛发、配饰及八个动作。主世界远端玩家和移动视口复用低面数资源，桌面本地玩家保留高细节版，子场景沿用现有加载方式。
 - 春季样板 Edge 桌面视口测得资源传输 17,902,917 字节，移动视口 9,405,385 字节。各从新浏览器会话采集 120 帧。最后一帧分别绘制约 147.0 万和 56.5 万三角面，居民可见数量也随视口变化。当前数据为同机浏览器样板对照，普通手机实机性能待验证。[桌面](./art-review/phase-one-residents/gallery-spring-12.png) · [桌面测量](./art-review/phase-one-residents/performance-spring-12.json) · [移动视口](./art-review/phase-one-residents/mobile/gallery-spring-12.png) · [移动视口测量](./art-review/phase-one-residents/mobile/performance-spring-12.json)
 - 暂存中的居民子场景改动继续保留。隔离账号实机回归确认主世界键盘行走及主世界、许愿树庭院、商K·摸鱼厅、静心堂试玩均可进入。自动测试 46 项通过，MySQL 集成跳过。[入口回归](./art-review/phase-one-residents/live-results.json)
+- 茶楼屋面改用整面生成的青灰瓦纹，瓦片色调和搭接边缘按位置变化。果摊加入三只立体果篮和二十一枚果实，纸铺补齐柜台支撑、纸垛与牌匾。沿用原碰撞边界。回归检查瓦纹的重复周期及果篮、棚面的相对高度。`npm run lint` 和 `npm test` 通过，46 项通过，MySQL 集成跳过。
+- 本机 Edge 春季正午实拍确认官方玩家与三位居民同屏。采集 120 帧，P95 为 16.8 ms，末帧有 172 次绘制和 1,470,710 个三角面，本次资源传输量为 18,098,836 字节。[街区实拍](./art-review/phase-one-market-details/gallery-spring-12.png) · [果摊近景](./art-review/phase-one-market-details/market-detail-spring-12.png) · [测量记录](./art-review/phase-one-market-details/performance-spring-12.json)
 
 ## Blender Studio 原版角色接入
 

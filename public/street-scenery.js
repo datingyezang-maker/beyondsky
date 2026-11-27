@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import { mergeGeometries } from './vendor/addons/utils/BufferGeometryUtils.js';
 import { buildTreeWood, createLeafSpray } from './tree-geometry.js';
 import { terrainHeight } from './world-layout.js';
 import { trailDistance } from './mountain-terrain.js';
@@ -209,6 +210,55 @@ function stallAwning(width, depth) {
   return cloth;
 }
 
+function marketBasketGeometry(width, depth, eave) {
+  const positions = [], colors = [], indices = [];
+  const cane = ['#856244', '#ab814e', '#d0a569'].map(hex => new THREE.Color(hex));
+  const fruit = ['#c57351', '#d5ab4b', '#819458'].map(hex => new THREE.Color(hex));
+  const tone = new THREE.Color();
+  function vertex(x, y, z, color) {
+    positions.push(x, y - eave, z + depth * .23);
+    colors.push(color.r, color.g, color.b);
+  }
+  const sides = 8;
+  for (let basket = 0; basket < 3; basket++) {
+    const x = (basket - 1) * width * .244;
+    const first = positions.length / 3;
+    for (let ring = 0; ring < 3; ring++) for (let side = 0; side < sides; side++) {
+      const angle = side * Math.PI * 2 / sides;
+      const radius = [.21, .31, .3][ring];
+      tone.copy(cane[ring]).multiplyScalar(side % 2 ? .87 : 1);
+      vertex(x + Math.cos(angle) * radius, [1.16, 1.27, 1.31][ring], Math.sin(angle) * radius * .79, tone);
+      if (ring < 2) {
+        const a = first + ring * sides + side, b = first + ring * sides + (side + 1) % sides;
+        indices.push(a, a + sides, b, b, a + sides, b + sides);
+      }
+    }
+    // Place six pieces round the rim and one slightly higher in the middle.
+    for (let i = 0; i < 7; i++) {
+      const angle = i * Math.PI / 3 + basket * .27;
+      const radius = i === 6 ? 0 : .17;
+      const fx = x + Math.cos(angle) * radius, fz = Math.sin(angle) * radius * .8;
+      const fy = i === 6 ? 1.41 : 1.34;
+      const width = .092 + i % 3 * .008;
+      const start = positions.length / 3;
+      for (const [dx, dy, dz] of [[1,0,0], [0,0,1], [-1,0,0], [0,0,-1], [0,1,0], [0,-1,0]]) {
+        tone.copy(fruit[basket]).multiplyScalar(.9 + .12 * dy + .05 * Math.sin(i * 1.8));
+        vertex(fx + dx * width, fy + dy * width * .94, fz + dz * width, tone);
+      }
+      for (let side = 0; side < 4; side++) {
+        const a = start + side, b = start + (side + 1) % 4;
+        indices.push(a, start + 4, b, b, start + 5, a);
+      }
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geometry.setIndex(indices);
+  geometry.computeVertexNormals();
+  return geometry;
+}
+
 export function addStreetShop(root, put, prop, groundY) {
   const { x, z, width: w, depth: d, kind } = prop;
   const piece = (material, dx, y, dz, width, height, depth) =>
@@ -228,14 +278,12 @@ export function addStreetShop(root, put, prop, groundY) {
   piece('trunk', 0, 1.09, d * .23, w * .88, .13, d * .36);
   if (stall) {
     const cloth = stallAwning(w + .42, d + .48);
+    const fabric = cloth.geometry, baskets = marketBasketGeometry(w, d, eave);
+    cloth.geometry = mergeGeometries([fabric, baskets], true);
+    fabric.dispose();
+    baskets.dispose();
     cloth.position.set(x, groundY + eave, z);
     root.add(cloth);
-    for (let i = -1; i <= 1; i++) {
-      piece('sand', i * w * .24, 1.2, d * .23, .59, .13, .45);
-      for (let j = -1; j <= 1; j++) {
-        piece(i === 0 ? 'lacquer' : 'dirt', i * w * .24 + j * .13, 1.34, d * .23, .13, .14, .16);
-      }
-    }
   } else {
     piece('wall', 0, 1.64, -d * .45, w * .93, 2.96, .17);
     for (const side of [-1, 1]) {
@@ -248,7 +296,14 @@ export function addStreetShop(root, put, prop, groundY) {
       }
     }
     piece('eaves', 0, eave, 0, w + 1.35, 1.35, d + 1.25);
-    piece('slate', 0, eave + .95, 0, w, .11, .18);
-    piece('lacquer', 0, 2.75, d / 2, 1.3, .38, .12);
+    piece('wood', 0, eave + .95, 0, w, .11, .18);
+    for (const side of [-1, 1]) {
+      piece('wood', side * w * .42, .92, d * .24, .11, 1.12, .14);
+      piece('sand', side * w * .34, 1.15, d * .24, .77, .085, .49);
+      piece('sand', side * w * .34, 1.23, d * .23, .67, .078, .42);
+      piece('lacquer', side * w * .34, 1.27, d * .23, .09, .019, .44);
+    }
+    piece('wood', 0, 2.75, d / 2, 1.44, .43, .11);
+    piece('lacquer', 0, 2.75, d / 2 + .07, 1.24, .31, .04);
   }
 }

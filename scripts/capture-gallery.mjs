@@ -124,6 +124,7 @@ const world=await initWorld({container:document.querySelector('main'),onMove:(x,
 if(q.has('street')) world.sync([capturePlayer],capturePlayer.id);
 if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
 else if(view==='character'||view==='character-walk') world.frameAt(-28,1.5,-13,.27);
+else if(view==='market-detail') world.frameAt(-37,1.55,-14,.31);
 else if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6.8,-3,.98);}
 else if(view==='ridge-overview') world.overview();
 else if(view==='insect-flight') world.frameAt(4,1,-6,.45);
