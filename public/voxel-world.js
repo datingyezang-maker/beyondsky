@@ -67,7 +67,8 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
   const detail = () => quality === 'auto' ? (compact ? 'medium' : 'high') : quality === 'ultra' ? 'high' : quality;
   const diagnostic = name => monitor?.enabled(name) !== false;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(currentSeason.sky); scene.fog = new THREE.Fog(currentSeason.fog, 48, 155);
-  const ecology = createEcosystem(breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world');
+  const ecology = createEcosystem(breakHall ? 'break' : wishGrove ? 'wish' : calmTrial ? 'calm' : 'world',
+    interior ? undefined : species => createOvergrownCharacter(species, {lowDetail:true}));
   scene.add(ecology.root);
   scene.matrixAutoUpdate = false;
   const renderer = makeRenderer(false, compact, !interior); renderer.domElement.className = 'world-canvas'; renderer.domElement.setAttribute('aria-label', '拖动旋转，双指缩放或滚轮缩放，点击地面移动'); container.prepend(renderer.domElement);
@@ -688,6 +689,10 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       activeWildlife = ecosystem.visible;
       activeResidents = ecosystem.npc;
       ecologyDetails = ecosystem;
+      const visibleResidents = ecosystem.originalResidents.join(',');
+      if (renderer.domElement.dataset.originalResidents !== visibleResidents) {
+        renderer.domElement.dataset.originalResidents = visibleResidents;
+      }
     }
     if (measuring) actorMs += performance.now() - ecologyStart;
     if (breakHall) {
@@ -797,6 +802,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     if (id === selfId) {
       delete renderer.domElement.dataset.playerModel;
       delete renderer.domElement.dataset.playerPose;
+      delete renderer.domElement.dataset.playerDetail;
     }
     if (actor.figure) actor.figure.dispose();
     else disposeObject(actor.model, sharedActorGeometry);
@@ -829,7 +835,8 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       if (hasOvergrownCharacter(avatar?.species)) {
         const entry = actor;
         const species = avatar.species;
-        void createOvergrownCharacter(species).then(figure => {
+        const lowDetail = !interior && (compact || person.id !== selfId);
+        void createOvergrownCharacter(species, {lowDetail}).then(figure => {
           if (disposed || actors.get(person.id) !== entry) { figure.dispose(); return; }
           const current = entry.model;
           figure.model.position.copy(current.position);
@@ -842,7 +849,10 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
           entry.figure = figure;
           entry.poseHeight = 0;
           entry.setSilhouette = sceneryVisibility && person.id === selfId ? addOccludedAvatarSilhouette(figure.model) : null;
-          if (person.id === selfId) renderer.domElement.dataset.playerModel = 'overgrown-' + species;
+          if (person.id === selfId) {
+            renderer.domElement.dataset.playerModel = 'overgrown-' + species;
+            renderer.domElement.dataset.playerDetail = lowDetail ? 'low' : 'full';
+          }
         }).catch(error => console.warn('OVERGROWN character asset failed', error));
       }
     } else if (Math.hypot(actor.target.x - target.x, actor.target.z - target.z) > .00001 || actor.seat !== seat) {
@@ -908,7 +918,7 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       return quality;
     },
     setHero(a) { scene.remove(hero); disposeObject(hero, sharedActorGeometry); hero = createCharacter(a, avatarGeometry); hero.traverse(object => { object.castShadow = false; }); hero.scale.setScalar(1.4); hero.position.set(0, .04, 1); hero.visible = !selfId; scene.add(hero); },
-    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); for (const [id, actor] of actors) if (actor.figure) removePlayer(id); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
+    dispose() { if (disposed) return; disposed = true; cancelAnimationFrame(frameId); observer.disconnect(); controls.dispose(); gpuTimer?.dispose(); sun.shadow.dispose(); ecology.dispose(); for (const [id, actor] of actors) if (actor.figure) removePlayer(id); disposeObject(scene); ink?.dispose(); renderer.dispose(); renderer.forceContextLoss(); renderer.domElement.remove(); landmarkLayer.remove(); }
   };
 }
 export function createPortrait(container, appearance) {

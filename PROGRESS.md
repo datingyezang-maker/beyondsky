@@ -9,7 +9,7 @@
 | DONE | 三份文档归档及 README 链接更新 | c202467，本地 HTTP 启动验证 |
 | DONE | 第一阶段首批资源清理与本地验证 | 移除两张无用旧图，构建与语法检查通过，44 项测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md) |
 | DONE | 首批清理同步至 GitHub 开发分支 | `072e764` 已推送至 `origin/codex/overgrown-3d-world` |
-| DOING | 主世界春季正午手绘街区样板 | 茶楼、桃花、原版浣熊、铺地过渡和三维草竹已实拍，人物统一与空间层次仍需深化 |
+| DOING | 主世界春季正午手绘街区样板 | 茶楼、桃花、原版玩家与居民、铺地过渡和三维草竹已实拍，远景、屋瓦与街边道具仍需深化 |
 | TODO | 前端、后端、模型、源素材、测试与部署目录整理 | 按启动入口逐步迁移 |
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
@@ -154,6 +154,9 @@
 - 同机 Edge 每组采集 120 帧，桌面正午 P95 为 16.8 ms，移动视口正午 P95 为 16.7 ms。该记录用于同机比较，普通手机实机、完整首载传输量与多人性能仍待验证。[桌面指标](./art-review/phase-one-market/performance-spring-12.json) · [移动视口指标](./art-review/phase-one-market/mobile/performance-spring-12.json)。`npm test` 45 项通过，MySQL 集成跳过。
 - 将主世界草地换为 128×128 分层笔触纹理。沿原有路径增加宽度起伏的暖土过渡，保留原地形高程与通行逻辑。样板街区布置 120 丛贴合地表的三维草叶，随风摆动，远处减量，冬季隐藏。竹坡使用弯曲细茎和叶片，两棵主景树的木构合成一个批次，夏季原批次及三角面预算测试继续通过。
 - 春季正午同机位 Edge 复拍保留官方浣熊。120 帧的回调间隔 P95 为 16.8 ms，最后一帧为 126 次绘制和约 95.3 万三角面。启动时的 GPU 样本出现异常尖峰，尚需用实际设备复测。当前 NPC 外观与远景仍未达到样板最终验收。[最新实拍](./art-review/phase-one-meadow/gallery-spring-12.png) · [测量记录](./art-review/phase-one-meadow/performance-spring-12.json)
+- 主世界七位居民接入从原版角色网格生成的两种低面数 GLB，沿用原身份、路线、交互和场景生命周期。茶坊伙计、纸铺掌柜、果商在春季样板同屏确认加载。两份 GLB 分别为 16.08 万和 19.18 万三角面，保留原毛发、配饰及八个动作。主世界远端玩家和移动视口复用低面数资源，桌面本地玩家保留高细节版，子场景沿用现有加载方式。
+- 春季样板 Edge 桌面视口测得资源传输 17,902,917 字节，移动视口 9,405,385 字节。各从新浏览器会话采集 120 帧。最后一帧分别绘制约 147.0 万和 56.5 万三角面，居民可见数量也随视口变化。当前数据为同机浏览器样板对照，普通手机实机性能待验证。[桌面](./art-review/phase-one-residents/gallery-spring-12.png) · [桌面测量](./art-review/phase-one-residents/performance-spring-12.json) · [移动视口](./art-review/phase-one-residents/mobile/gallery-spring-12.png) · [移动视口测量](./art-review/phase-one-residents/mobile/performance-spring-12.json)
+- 暂存中的居民子场景改动继续保留。隔离账号实机回归确认主世界键盘行走及主世界、许愿树庭院、商K·摸鱼厅、静心堂试玩均可进入。自动测试 46 项通过，MySQL 集成跳过。[入口回归](./art-review/phase-one-residents/live-results.json)
 
 ## Blender Studio 原版角色接入
 

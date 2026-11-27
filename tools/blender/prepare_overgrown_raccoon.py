@@ -62,6 +62,7 @@ def retain_strands(obj, stride, strand_sizes=(72,)):
     modifier = obj.modifiers.new("Retain original strands", "NODES")
     modifier.node_group = tree
     bpy.context.view_layer.objects.active = obj
+    bpy.ops.object.modifier_move_to_index(modifier=modifier.name, index=0)
     bpy.ops.object.modifier_apply(modifier=modifier.name)
     obj.data.attributes.remove(obj.data.attributes["game_remove_strand"])
     return {"source_strands": int(np.count_nonzero(sizes > 1)), "retained_strands": int(np.count_nonzero(kept))}

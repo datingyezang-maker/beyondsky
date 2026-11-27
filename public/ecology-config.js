@@ -22,6 +22,11 @@ export const habitat = {
 
 const entrance = key => LANDMARKS.find(place => place.type === key).entrance;
 const point = (x, z) => ({ x, z });
+export const residentModels = Object.freeze({
+  'tea-host': 'raccoon', 'paper-seller': 'hedgehog', 'fruit-seller': 'hedgehog',
+  caretaker: 'raccoon', reader: 'hedgehog', courier: 'raccoon', angler: 'hedgehog',
+});
+
 export const residents = {
   world: [
     { id: 'tea-host', species: 'fox', name: '阿棠', job: '茶坊伙计', character: '爽朗', home: point(-34,-15), work: point(-31,-16), workState: '招呼茶客', line: '茶温正好，进来歇歇脚。' },

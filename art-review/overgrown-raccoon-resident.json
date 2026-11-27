@@ -1,0 +1,117 @@
+{
+  "source": "overgrown-raccoon-grounded.blend",
+  "parts": {
+    "GEO-raccoon-body": {
+      "source_triangles": 28087,
+      "resident_triangles": 11796
+    },
+    "GEO-raccoon-ears": {
+      "source_triangles": 736,
+      "resident_triangles": 736
+    },
+    "GEO-raccoon-eye.L": {
+      "source_triangles": 1152,
+      "resident_triangles": 1152
+    },
+    "GEO-raccoon-eye.R": {
+      "source_triangles": 1152,
+      "resident_triangles": 1152
+    },
+    "GEO-raccoon-highlight.L": {
+      "source_triangles": 124,
+      "resident_triangles": 124
+    },
+    "GEO-raccoon-highlight.R": {
+      "source_triangles": 124,
+      "resident_triangles": 124
+    },
+    "GEO-raccoon-teeth_lower": {
+      "source_triangles": 332,
+      "resident_triangles": 332
+    },
+    "GEO-raccoon-teeth_upper": {
+      "source_triangles": 1008,
+      "resident_triangles": 1008
+    },
+    "GEO-raccoon-tongue": {
+      "source_triangles": 368,
+      "resident_triangles": 368
+    },
+    "GEO-raccoon-satchel_body": {
+      "source_triangles": 768,
+      "resident_triangles": 768
+    },
+    "GEO-raccoon-satchel1": {
+      "source_triangles": 768,
+      "resident_triangles": 768
+    },
+    "GEO-raccoon-satchel_lid": {
+      "source_triangles": 492,
+      "resident_triangles": 492
+    },
+    "GEO-raccoon-knobbie": {
+      "source_triangles": 92,
+      "resident_triangles": 92
+    },
+    "GEO-raccoon-satchel_strappie": {
+      "source_triangles": 264,
+      "resident_triangles": 264
+    },
+    "GEO-raccoon-backknob": {
+      "source_triangles": 92,
+      "resident_triangles": 92
+    },
+    "GEO-raccoon-metal_ring": {
+      "source_triangles": 448,
+      "resident_triangles": 448
+    },
+    "GEO-raccoon-satchel_strap": {
+      "source_triangles": 540,
+      "resident_triangles": 540
+    },
+    "GEO-raccoon-satchel_knot": {
+      "source_triangles": 188,
+      "resident_triangles": 188
+    },
+    "GEO-raccoon-tufts1": {
+      "source_triangles": 896,
+      "resident_triangles": 896
+    },
+    "GEO-raccoon-tufts2": {
+      "source_triangles": 392,
+      "resident_triangles": 392
+    },
+    "GEO-raccoon-tufts3": {
+      "source_triangles": 92,
+      "resident_triangles": 92
+    },
+    "GEO-raccoon-tufts4": {
+      "source_triangles": 224,
+      "resident_triangles": 224
+    },
+    "GEO-raccoon-fur_body": {
+      "source_triangles": 437140,
+      "source_strands": 3974,
+      "retained_strands": 994,
+      "resident_triangles": 69976
+    },
+    "GEO-raccoon-fur_ears": {
+      "source_triangles": 55220,
+      "source_strands": 502,
+      "retained_strands": 168,
+      "resident_triangles": 11826
+    },
+    "GEO-raccoon-fur_paws": {
+      "source_triangles": 250360,
+      "source_strands": 2276,
+      "retained_strands": 569,
+      "resident_triangles": 40057
+    },
+    "GEO-raccoon-fur_face": {
+      "source_triangles": 79090,
+      "source_strands": 719,
+      "retained_strands": 240,
+      "resident_triangles": 16896
+    }
+  }
+}

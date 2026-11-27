@@ -21,23 +21,25 @@ export function hasOvergrownCharacter(species) {
   return Object.hasOwn(heights, species);
 }
 
-function loadCharacter(species) {
-  if (!characters.has(species)) {
-    const modelURL = new URL(`./assets/models/overgrown-${species}.glb`, import.meta.url).href;
+function loadCharacter(species, lowDetail) {
+  const asset = lowDetail ? `${species}-resident` : species;
+  if (!characters.has(asset)) {
+    const modelURL = new URL(`./assets/models/overgrown-${asset}.glb`, import.meta.url).href;
     const draco = new DRACOLoader().setDecoderPath(new URL('./vendor/draco/', import.meta.url).href);
+    if (lowDetail) draco.setWorkerLimit(2);
     const promise = new GLTFLoader().setDRACOLoader(draco).loadAsync(modelURL).then(({scene, animations}) => {
       const bounds = new THREE.Box3().setFromObject(scene);
       return {scene, animations, scale: heights[species] / (bounds.max.y - bounds.min.y)};
     }).finally(() => draco.dispose());
-    characters.set(species, promise);
-    promise.catch(() => { if (characters.get(species) === promise) characters.delete(species); });
+    characters.set(asset, promise);
+    promise.catch(() => { if (characters.get(asset) === promise) characters.delete(asset); });
   }
-  return characters.get(species);
+  return characters.get(asset);
 }
 
-export async function createOvergrownCharacter(species) {
+export async function createOvergrownCharacter(species, {lowDetail = false} = {}) {
   if (!hasOvergrownCharacter(species)) throw new Error('Unknown OVERGROWN character: ' + species);
-  const {scene, animations, scale} = await loadCharacter(species);
+  const {scene, animations, scale} = await loadCharacter(species, lowDetail);
   const model = new THREE.Group();
   const figure = clone(scene);
   figure.scale.setScalar(scale);

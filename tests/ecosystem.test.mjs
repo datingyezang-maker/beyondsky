@@ -226,6 +226,36 @@ test('market fox and rabbit use the shared rig and keep their resident identitie
   assert.equal(people['paper-seller'].userData.tail, undefined);
 });
 
+test('main-world original residents retain their schedules and release their independent rigs', async () => {
+  const figures = [];
+  const system = createEcosystem('world', async species => {
+    const model = new THREE.Group();
+    const figure = { species, model, clips: [], disposed: false,
+      update(clip) { this.clips.push(clip); }, dispose() { this.disposed = true; } };
+    figures.push(figure);
+    return figure;
+  });
+  const camera = new THREE.OrthographicCamera(-17, 17, 13, -13, .1, 100);
+  camera.position.set(-5, 25, 11);
+  camera.lookAt(-29, 3, -18);
+  camera.updateMatrixWorld(true);
+  const now = Date.parse('2026-11-28T12:00:00+08:00');
+  const update = t => system.update(t, .05, now, seasonById('spring'), camera, {x:-29,z:-16}, 'high', true, false);
+  const first = update(0);
+  assert.equal(first.originalResidents.length, 0);
+  await Promise.resolve();
+  const active = update(.05);
+  for (const [id, selected] of [['tea-host','raccoon'], ['paper-seller','hedgehog'], ['fruit-seller','hedgehog']]) {
+    assert.ok(active.originalResidents.includes(id));
+    const figure = figures.find(candidate => candidate.model.parent?.userData.resident.id === id);
+    assert.equal(figure.species, selected);
+    assert.ok(figure.clips.length >= 2);
+    assert.ok(figure.model.parent.children.every(child => child === figure.model || !child.visible));
+  }
+  system.dispose();
+  assert.ok(figures.every(figure => figure.disposed && !figure.model.parent));
+});
+
 test('land animals render articulated models and follow nearby players', () => {
   const system = createEcosystem('world');
   const camera = new THREE.OrthographicCamera(-8, 8, 6, -6, .1, 60);

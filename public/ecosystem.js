@@ -1,7 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { createBirdWing } from './bird-geometry.js';
 import { drawLandAnimal } from './land-animal.js';
-import { habitat, residents, residentPath, residentStateAt } from './ecology-config.js';
+import { habitat, residents, residentModels, residentPath, residentStateAt } from './ecology-config.js';
 import { createChibiCharacter, createChibiGeometry, poseCharacter } from './chibi-character.js';
 import { mainGroundHeight } from './world-layout.js';
 import { canMoveStraight, nearestWalkable, walkable } from './navigation.js';
@@ -23,7 +23,7 @@ const noise = seed => { const n = Math.sin(seed * 127.1) * 43758.5453; return n 
 const turnTo = (current, desired, blend) => current + Math.atan2(Math.sin(desired - current), Math.cos(desired - current)) * blend;
 
 
-export function createEcosystem(sceneKey) {
+export function createEcosystem(sceneKey, loadResident) {
   const root = new THREE.Group();
   const roster = residents[sceneKey];
   const avatarGeometry = createChibiGeometry();
@@ -32,8 +32,25 @@ export function createEcosystem(sceneKey) {
     if (resident.seat) model.scale.setScalar(1.4);
     model.userData.resident = resident;
     root.add(model);
-    return { resident, model, next: {}, initial: true, greetAt: -Infinity, phase: index * 1.71 };
+    return { resident, model, next: {}, initial: true, greetAt: -Infinity, phase: index * 1.71, poseElapsed: 0 };
   });
+  let disposed = false;
+  function mountResident(person, time) {
+    const species = residentModels[person.resident.id];
+    if (!loadResident || !species || person.loading || time < (person.retryAt ?? 0)) return;
+    person.loading = true;
+    void loadResident(species).then(figure => {
+      if (disposed) { figure.dispose(); return; }
+      person.figure = figure;
+      for (const child of person.model.children) child.visible = false;
+      person.model.add(figure.model);
+      figure.update('Idle', 0);
+    }).catch(error => {
+      person.loading = false;
+      person.retryAt = time + 12;
+      if (!disposed) console.warn('OVERGROWN resident asset failed', error);
+    });
+  }
   const entities = habitat[sceneKey].flatMap(([type, count, cx, cz, radius]) => Array.from({ length: count }, (_, i) => {
     const ground = sceneKey === 'world' ? nearestWalkable({ x: cx, z: cz }) : { x: cx, z: cz };
     const aquatic = species[type][0] === 'fish';
@@ -158,6 +175,7 @@ export function createEcosystem(sceneKey) {
     for (const mesh of wildlifeBatches) mesh.count = 0;
     nearby = [];
     let visible = 0, npc = 0, rippleCount = 0;
+    const originalResidents = [];
     for (const person of people) {
       person.model.visible = showNpc;
       if (!showNpc) continue;
@@ -172,16 +190,27 @@ export function createEcosystem(sceneKey) {
       const facing = waving && !next.seated && !next.walking ? yawToPlayer : next.yaw;
       model.rotation.y = person.initial ? facing : turnTo(model.rotation.y, facing, Math.min(1, elapsed * 8));
       person.initial = false;
-      poseCharacter(model, waving ? 'wave' : 'idle', next.walking, waving ? t - person.greetAt : t, next.seated);
+      if (!person.figure) poseCharacter(model, waving ? 'wave' : 'idle', next.walking, waving ? t - person.greetAt : t, next.seated);
       model.position.y += floor(next.x, next.z) - (next.seated ? .11 : 0);
       const turn = yawToPlayer - model.rotation.y;
       const look = interactive ? THREE.MathUtils.clamp(Math.atan2(Math.sin(turn), Math.cos(turn)), -.9, .9) : Math.sin(t * .73 + person.phase) * .14;
-      model.userData.head.rotation.y += (look - model.userData.head.rotation.y) * Math.min(1, elapsed * 7);
-      model.userData.head.rotation.z = Math.sin(t * 1.15 + person.phase) * .035;
-      if (!next.walking && !waving) model.userData.arms[0].rotation.x = Math.sin(t * 1.4 + person.phase) * .05;
+      if (!person.figure) {
+        model.userData.head.rotation.y += (look - model.userData.head.rotation.y) * Math.min(1, elapsed * 7);
+        model.userData.head.rotation.z = Math.sin(t * 1.15 + person.phase) * .035;
+        if (!next.walking && !waving) model.userData.arms[0].rotation.x = Math.sin(t * 1.4 + person.phase) * .05;
+      }
       sphere.center.copy(model.position);
       model.visible = frustum.intersectsSphere(sphere);
       if (model.visible) {
+        if (person.figure) {
+          originalResidents.push(resident.id);
+          person.poseElapsed += elapsed;
+          if (person.poseElapsed >= (range < 12 ? 0 : .1)) {
+            const clip = next.walking ? 'Walk' : waving ? 'Greeting' : next.seated ? 'Sit' : 'Idle';
+            person.figure.update(clip, person.poseElapsed);
+            person.poseElapsed = 0;
+          }
+        } else mountResident(person, t);
         npc++;
         if (interactive)
           nearby.push({ id: resident.id, type: 'npc', name: resident.name, x: next.x, y: model.position.y + 1.5, z: next.z });
@@ -350,10 +379,18 @@ export function createEcosystem(sceneKey) {
       mesh.instanceColor.needsUpdate = true;
     }
     if (rippleCount) ripples.instanceMatrix.needsUpdate = true;
-    return { visible, npc, typeCounts, states, sleeping: entities.length - visible };
+    return { visible, npc, typeCounts, states, sleeping: entities.length - visible, originalResidents };
   }
   return {
     root, update,
+    dispose() {
+      disposed = true;
+      for (const person of people) {
+        if (!person.figure) continue;
+        person.model.remove(person.figure.model);
+        person.figure.dispose();
+      }
+    },
     pick(ray) {
       let found, distance = Infinity;
       for (const item of nearby) {

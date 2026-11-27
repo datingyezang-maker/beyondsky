@@ -1,0 +1,36 @@
+{
+  "samples": 120,
+  "firstFrameMs": 3684,
+  "averageFps": 60.00300015000751,
+  "firstMeasuredFrame": {
+    "dt": 16.599999999998545,
+    "cpu": 4.7000000001862645,
+    "calls": 173,
+    "triangles": 1470054,
+    "models": 192,
+    "textures": 169,
+    "geometries": 150,
+    "heap": 186324736,
+    "gpu": 4.436992
+  },
+  "p95FrameMs": 16.799999999999272,
+  "meanCpuMs": 3.969999999999224,
+  "lastFrame": {
+    "dt": 16.600000000000364,
+    "cpu": 3.5,
+    "calls": 173,
+    "triangles": 1470482,
+    "models": 192,
+    "textures": 169,
+    "geometries": 150,
+    "heap": 187613289,
+    "gpu": 5.131264
+  },
+  "transferredBytes": 17902917,
+  "residentIds": [
+    "tea-host",
+    "paper-seller",
+    "fruit-seller"
+  ],
+  "playerDetail": "full"
+}

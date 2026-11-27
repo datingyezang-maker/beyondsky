@@ -137,6 +137,12 @@ else world.frameAt(35,3,-1,.38);
 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
 if (q.has('street') && q.has('raccoon')) {
   while (!document.querySelector('canvas[data-player-model=overgrown-raccoon]')) await new Promise(requestAnimationFrame);
+  if (q.has('residents')) {
+    const canvas = document.querySelector('canvas.world-canvas');
+    const expected = q.has('mobile') ? ['tea-host', 'paper-seller'] : ['tea-host', 'paper-seller', 'fruit-seller'];
+    while (!expected.every(id => canvas.dataset.originalResidents?.split(',').includes(id))) await new Promise(requestAnimationFrame);
+    window.residentReview = canvas.dataset.originalResidents.split(',');
+  }
   await new Promise(requestAnimationFrame);
   samples.length = 0;
   last = undefined;
@@ -149,7 +155,8 @@ if(monitor){
   while(samples.length<sampleCount+5) await new Promise(requestAnimationFrame);
   const frames=samples.slice(5,sampleCount+5);
   const sorted=frames.map(f=>f.dt).sort((a,b)=>a-b);
-  window.profile={samples:frames.length,firstFrameMs,averageFps:1000*frames.length/frames.reduce((n,f)=>n+f.dt,0),firstMeasuredFrame:frames[0],p95FrameMs:sorted[Math.ceil(frames.length*.95)-1],meanCpuMs:frames.reduce((n,f)=>n+f.cpu,0)/frames.length,lastFrame:frames.at(-1)};
+  const resources = performance.getEntriesByType('resource');
+  window.profile={samples:frames.length,firstFrameMs,averageFps:1000*frames.length/frames.reduce((n,f)=>n+f.dt,0),firstMeasuredFrame:frames[0],p95FrameMs:sorted[Math.ceil(frames.length*.95)-1],meanCpuMs:frames.reduce((n,f)=>n+f.cpu,0)/frames.length,lastFrame:frames.at(-1),transferredBytes:resources.reduce((total,resource)=>total+resource.transferSize,0),residentIds:window.residentReview,playerDetail:document.querySelector('canvas.world-canvas')?.dataset.playerDetail};
 }
 window.ready=true;
 </script>`;
@@ -342,7 +349,7 @@ try {
   const hours = requestedHours ?? (matrix ? ['06','09','12','15','18','21','02']
     : venues || selectedView ? ['15'] : ['14','21']);
   for(const view of live || characterGlb ? [] : views) for(const season of seasons) for(const hour of hours) {
-    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'')+(process.argv.includes('--official-raccoon')?'&raccoon=1':'');
+    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'')+(process.argv.includes('--official-raccoon')?'&raccoon=1':'')+(process.argv.includes('--verify-residents')?'&residents=1':'');
     await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+query});
     let ready=false;
     for(let i=0;i<(process.argv.includes('--soak')?1200:200) && !ready;i++){await delay(300);ready=(await call('Runtime.evaluate',{expression:'window.ready===true && location.search==='+JSON.stringify(query)})).result.value;}

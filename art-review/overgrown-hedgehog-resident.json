@@ -1,0 +1,69 @@
+{
+  "source": "overgrown-hedgehog-grounded.blend",
+  "parts": {
+    "GEO-hhog-fur_body": {
+      "source_triangles": 91872,
+      "source_strands": 1392,
+      "retained_strands": 348,
+      "resident_triangles": 14698
+    },
+    "GEO-hhog-fur_spikes": {
+      "source_triangles": 226074,
+      "source_strands": 3841,
+      "retained_strands": 1281,
+      "resident_triangles": 48314
+    },
+    "GEO-hhog-hat_fuzz": {
+      "source_triangles": 68862,
+      "resident_triangles": 28922
+    },
+    "GEO-hhog-fur_paws": {
+      "source_triangles": 153340,
+      "source_strands": 1394,
+      "retained_strands": 349,
+      "resident_triangles": 24569
+    },
+    "GEO-hhog-fur_face": {
+      "source_triangles": 97680,
+      "source_strands": 888,
+      "retained_strands": 296,
+      "resident_triangles": 20837
+    },
+    "GEO-hhog-tongue": {
+      "source_triangles": 320,
+      "resident_triangles": 320
+    },
+    "GEO-hhog-teeth_upper": {
+      "source_triangles": 832,
+      "resident_triangles": 832
+    },
+    "GEO-hhog-teeth_lower": {
+      "source_triangles": 704,
+      "resident_triangles": 704
+    },
+    "GEO-hhog-eye.L": {
+      "source_triangles": 1216,
+      "resident_triangles": 1216
+    },
+    "GEO-hhog-eye_highlight.L": {
+      "source_triangles": 124,
+      "resident_triangles": 124
+    },
+    "GEO-hhog-eye.R": {
+      "source_triangles": 1216,
+      "resident_triangles": 1216
+    },
+    "GEO-hhog-body": {
+      "source_triangles": 28353,
+      "resident_triangles": 11908
+    },
+    "GEO-hhog-eye_highlight.R": {
+      "source_triangles": 124,
+      "resident_triangles": 124
+    },
+    "GEO-hhog-hat": {
+      "source_triangles": 90432,
+      "resident_triangles": 37980
+    }
+  }
+}
