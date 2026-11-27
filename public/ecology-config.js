@@ -24,9 +24,9 @@ const entrance = key => LANDMARKS.find(place => place.type === key).entrance;
 const point = (x, z) => ({ x, z });
 export const residents = {
   world: [
-    { id: 'tea-host', art: 'server', name: '阿棠', job: '茶坊伙计', character: '爽朗', home: point(-34,-15), work: point(-31,-16), workState: '招呼茶客', line: '茶温正好，进来歇歇脚。' },
+    { id: 'tea-host', species: 'fox', name: '阿棠', job: '茶坊伙计', character: '爽朗', home: point(-34,-15), work: point(-31,-16), workState: '招呼茶客', line: '茶温正好，进来歇歇脚。' },
     { id: 'paper-seller', art: 'scholar', name: '季砚', job: '纸铺掌柜', character: '温和', home: point(-26,-14), work: point(-21,-19), workState: '晾晒新纸', line: '新到的竹纸细密，最宜小楷。' },
-    { id: 'fruit-seller', art: 'jade-front', name: '梨娘', job: '果商', character: '开朗', home: point(-32,-13), work: point(-35,-12), workState: '分拣时果', line: '这一篮是今早刚摘的。' },
+    { id: 'fruit-seller', species: 'rabbit', name: '梨娘', job: '果商', character: '开朗', home: point(-32,-13), work: point(-35,-12), workState: '分拣时果', line: '这一篮是今早刚摘的。' },
     { id: 'caretaker', name: '青岫', job: '庭院照料人', character: '安静', home: entrance('listen'), work: entrance('calm'), workState: '照看竹林', line: '风过竹梢时，石阶也像有了声音。' },
     { id: 'reader', name: '阿砚', job: '藏书人', character: '专注', home: entrance('home'), work: entrance('library'), workState: '整理书卷', line: '藏书楼背风，适合慢慢看完一页。' },
     { id: 'courier', name: '小驿', job: '邮差', character: '爽朗', home: entrance('mood'), work: entrance('letter'), workState: '收信', line: '今天又有人把一封信寄给未来。' },

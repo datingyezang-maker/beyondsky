@@ -28,7 +28,7 @@ export function createEcosystem(sceneKey) {
   const roster = residents[sceneKey];
   const avatarGeometry = createChibiGeometry();
   const people = roster.map((resident, index) => {
-    const model = createChibiCharacter({ outfit: ['#52877d','#a86351','#858dab'][index % 3], hair: '#493944', style: index % 2 ? 'long' : 'short' }, avatarGeometry);
+    const model = createChibiCharacter({ outfit: ['#52877d','#a86351','#858dab'][index % 3], hair: '#493944', style: index % 2 ? 'long' : 'short', species: resident.species }, avatarGeometry);
     if (resident.seat) model.scale.setScalar(1.4);
     model.userData.resident = resident;
     root.add(model);

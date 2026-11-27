@@ -195,6 +195,21 @@ test('break hall host stays seated while turning toward a greeting and waving', 
   assert.notEqual(model.userData.head.rotation.y, 0);
 });
 
+test('market fox and rabbit use the shared rig and keep their resident identities', () => {
+  const system = createEcosystem('world');
+  const people = Object.fromEntries(system.root.children
+    .filter(child => child.userData.resident)
+    .map(child => [child.userData.resident.id, child]));
+  for (const [id, species] of [['tea-host', 'fox'], ['fruit-seller', 'rabbit']]) {
+    const resident = people[id];
+    assert.equal(resident.userData.resident.species, species);
+    assert.equal(resident.userData.head.name, species + '-resident-head');
+    assert.equal(resident.userData.tail.name, species + '-resident-tail');
+    assert.ok(resident.userData.legs.every(leg => leg.getObjectByName('skinned-robe-panel')));
+  }
+  assert.equal(people['paper-seller'].userData.tail, undefined);
+});
+
 test('land animals render articulated models and follow nearby players', () => {
   const system = createEcosystem('world');
   const camera = new THREE.OrthographicCamera(-8, 8, 6, -6, .1, 60);

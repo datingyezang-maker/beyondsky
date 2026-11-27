@@ -1,5 +1,7 @@
 import * as THREE from './vendor/three.module.js';
 import { RoundedBoxGeometry } from './vendor/addons/geometries/RoundedBoxGeometry.js';
+import { addAnimalHead, animalCoats } from './animal-resident.js';
+
 export const CHIBI_MOUTH = Object.freeze({ x: 0, y: -.18, z: .355 });
 
 export function createChibiGeometry() {
@@ -24,6 +26,7 @@ export function createChibiGeometry() {
   return {
     oval: new THREE.SphereGeometry(.5, 12, 8),
     soft: new RoundedBoxGeometry(1, 1, 1, 2, .31),
+    ear: new THREE.ConeGeometry(.5, 1, 7),
     cloth, skirt
   };
 }
@@ -31,7 +34,8 @@ export function createChibiGeometry() {
 export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
   const root = new THREE.Group();
   const color = value => new THREE.Color(value);
-  const skin = color(a.skin || '#f7d6bd');
+  const animal = Object.hasOwn(animalCoats, a.species) ? animalCoats[a.species] : null;
+  const skin = color(animal?.fur ?? (a.skin || '#f7d6bd'));
   const hair = color(a.hair || '#504237');
   const cloth = color(a.outfit || '#709d99');
   const cream = color('#f7ead5'), ink = color('#282825'), rose = color('#e29b83');
@@ -102,39 +106,55 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
   head.position.y = 1.91;
   head.scale.set(.66, .76, .75);
   root.add(head);
-  piece(head, hairShade, 0, .059, -.143, .965, .774, .663, 'oval');
-  piece(head, skin, 0, -.062, .038, .887, .697, .647, 'oval');
-  piece(head, hair, -.02, .218, -.08, .96, .47, .753, 'oval', -.06);
-  piece(head, hair, -.242, .133, .17, .446, .265, .414, 'oval', .57);
-  piece(head, hair, .048, .199, .153, .485, .24, .42, 'oval', .48);
-  piece(head, hair, .266, .122, .147, .34, .234, .366, 'oval', -.56);
-  piece(head, hairLight, -.201, .276, .251, .354, .084, .146, 'oval', .36);
-  piece(head, hairLight, .12, .309, .235, .217, .071, .143, 'oval', -.13);
-  for (const side of [-1, 1]) {
-    piece(head, skin, side * .432, -.125, .033, .158, .213, .201, 'oval');
-    if (a.style !== 'short') {
-      const long = a.style === 'long';
-      piece(head, hairShade, side * .36, long ? -.27 : -.056, -.14, .245, long ? .92 : .51, .485, 'oval', side * .13);
+  let tail;
+  if (animal) {
+    head.name = `${a.species}-resident-head`;
+    addAnimalHead(piece, head, a.species, animal, color);
+    tail = new THREE.Group();
+    tail.name = `${a.species}-resident-tail`;
+    tail.position.set(0, .88, -.19);
+    root.add(tail);
+    if (a.species === 'fox') {
+      piece(tail, skin, 0, .06, -.30, .30, .29, .65, 'oval');
+      piece(tail, color(animal.cream), 0, .075, -.58, .23, .23, .30, 'oval');
+    } else {
+      piece(tail, color(animal.cream), 0, 0, -.115, .24, .24, .28, 'oval');
     }
-    piece(head, ink, side * .157, -.036, .343, .069, .074, .026, 'oval');
-    piece(head, cream, side * .157 - .015, -.018, .357, .020, .021, .010, 'oval');
-    piece(head, rose, side * .27, -.128, .288, .069, .028, .017, 'oval');
-  }
-  piece(head, skin, 0, -.105, .357, .084, .111, .074, 'oval');
-  piece(head, color('#9c5549'), CHIBI_MOUTH.x, CHIBI_MOUTH.y, CHIBI_MOUTH.z, .069, .020, .016, 'oval');
-  if (a.accessory === 'glasses') {
+  } else {
+    piece(head, hairShade, 0, .059, -.143, .965, .774, .663, 'oval');
+    piece(head, skin, 0, -.062, .038, .887, .697, .647, 'oval');
+    piece(head, hair, -.02, .218, -.08, .96, .47, .753, 'oval', -.06);
+    piece(head, hair, -.242, .133, .17, .446, .265, .414, 'oval', .57);
+    piece(head, hair, .048, .199, .153, .485, .24, .42, 'oval', .48);
+    piece(head, hair, .266, .122, .147, .34, .234, .366, 'oval', -.56);
+    piece(head, hairLight, -.201, .276, .251, .354, .084, .146, 'oval', .36);
+    piece(head, hairLight, .12, .309, .235, .217, .071, .143, 'oval', -.13);
     for (const side of [-1, 1]) {
-      for (const y of [-.116, .046]) piece(head, ink, side * .159, y, .386, .236, .03, .032, 'soft');
-      for (const offset of [-.102, .102]) piece(head, ink, side * .159 + offset, -.035, .386, .031, .141, .033, 'soft');
-      piece(head, ink, side * .309, -.018, .302, .11, .031, .14, 'soft');
+      piece(head, skin, side * .432, -.125, .033, .158, .213, .201, 'oval');
+      if (a.style !== 'short') {
+        const long = a.style === 'long';
+        piece(head, hairShade, side * .36, long ? -.27 : -.056, -.14, .245, long ? .92 : .51, .485, 'oval', side * .13);
+      }
+      piece(head, ink, side * .157, -.036, .343, .069, .074, .026, 'oval');
+      piece(head, cream, side * .157 - .015, -.018, .357, .020, .021, .010, 'oval');
+      piece(head, rose, side * .27, -.128, .288, .069, .028, .017, 'oval');
     }
-    piece(head, ink, 0, -.031, .388, .105, .028, .03, 'soft');
-  }
-  if (a.accessory === 'flower') {
-    for (const [x, y] of [[-.051, 0], [.051, 0], [0, -.052], [0, .052]]) {
-      piece(head, color('#edafbf'), .319 + x, .245 + y, .307, .087, .086, .054, 'oval');
+    piece(head, skin, 0, -.105, .357, .084, .111, .074, 'oval');
+    piece(head, color('#9c5549'), CHIBI_MOUTH.x, CHIBI_MOUTH.y, CHIBI_MOUTH.z, .069, .020, .016, 'oval');
+    if (a.accessory === 'glasses') {
+      for (const side of [-1, 1]) {
+        for (const y of [-.116, .046]) piece(head, ink, side * .159, y, .386, .236, .03, .032, 'soft');
+        for (const offset of [-.102, .102]) piece(head, ink, side * .159 + offset, -.035, .386, .031, .141, .033, 'soft');
+        piece(head, ink, side * .309, -.018, .302, .11, .031, .14, 'soft');
+      }
+      piece(head, ink, 0, -.031, .388, .105, .028, .03, 'soft');
     }
-    piece(head, color('#edc16a'), .319, .245, .341, .064, .064, .028, 'soft');
+    if (a.accessory === 'flower') {
+      for (const [x, y] of [[-.051, 0], [.051, 0], [0, -.052], [0, .052]]) {
+        piece(head, color('#edafbf'), .319 + x, .245 + y, .307, .087, .086, .054, 'oval');
+      }
+      piece(head, color('#edc16a'), .319, .245, .341, .064, .064, .028, 'soft');
+    }
   }
 
   const material = new THREE.MeshLambertMaterial();
@@ -153,12 +173,12 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
       group.add(mesh);
     }
   }
-  root.userData = { arms, legs, knees, head, coffeeCup, appearance: JSON.stringify(a) };
+  root.userData = { arms, legs, knees, head, tail, coffeeCup, appearance: JSON.stringify(a) };
   return root;
 }
 
 export function poseCharacter(model, action, walking, time, seated = action === 'sit') {
-  const { arms, legs, knees, coffeeCup } = model.userData;
+  const { arms, legs, knees, tail, coffeeCup } = model.userData;
   legs.forEach((leg, index) => {
     const stride = Math.sin(time * 9 + index * Math.PI);
     leg.rotation.x = seated ? -Math.PI / 2 : walking ? stride * .55 : 0;
@@ -167,6 +187,7 @@ export function poseCharacter(model, action, walking, time, seated = action === 
   arms.forEach((arm, index) => {
     arm.rotation.set(walking ? Math.sin(time * 9 + index * Math.PI) * -.4 : 0, 0, 0);
   });
+  if (tail) tail.rotation.set(seated ? -.9 : .15, Math.sin(time * 3.6) * (walking ? .33 : .12), 0);
   const gestureArm = arms[1];
   coffeeCup.visible = !walking && action === 'tea';
   if (action === 'wave') {
