@@ -146,5 +146,6 @@ Blender 5.3 后台只读追加 `CH-raccoon` 和 `CH-hedgehog`。独立工程 `ar
 - [刺猬依赖](./art-review/overgrown-hedgehog-dependencies.json)记录 26 个对象及 11 张打包图片，包含身体、眼睛、毛发、刺与帽子。检出 18 个几何节点组。
 - [基线 GLB 校验](./art-review/overgrown-baseline-exports.json)记录浣熊 155,488,800 字节、3,059,483 三角面、2 张嵌入图片，刺猬 90,819,816 字节、1,636,171 三角面、3 张嵌入图片。两者均无蒙皮和动画，原始着色节点和部分图像未被导出。基线位于 runtime/asset-preview，只用于比对。
 - 两个角色集合保留顶点组，但未含 Armature、Action 或网格 Shape Keys。浣熊身体 22,497 个顶点中有 5,896 个含非零 `DEF-*` 权重，身体毛发网格的 1,144,297 个顶点全部含非零 `DEF-*` 权重。关于页已登记 Blender Foundation 署名与许可。
+- [全源文件骨骼权重检查](./art-review/overgrown-rig-weights.json)证实，浣熊有 232 个实际使用的 `DEF-*` 权重组，刺猬有 203 个。源文件中的相机骨架与另一套 167 骨骼骨架均无任何同名权重组。刺猬身体 22,629 个顶点中有 6,046 个使用原权重，身体毛发网格的 200,401 个顶点均有原权重。后续绑定需利用源权重分布补建变形骨架，并检查未加权的身体顶点。
 - Cycles 用源工程材质和中性布光完成 [浣熊](./art-review/overgrown-source/raccoon.png) 与 [刺猬](./art-review/overgrown-source/hedgehog.png) 近景，保留开屏姿态。Eevee 试渲在解码 OpenEXR 时内存分配失败。后续需与浏览器内的正式角色作同机位比较。`npm test` 通过 44 项，MySQL 集成跳过。
 - 浣熊身体源着色引用 `raccoon-base_color`、`raccoon-normal`、`raccoon-shading_id`，虹膜单独使用 `raccoon-eyes`。背包源色来自着色节点，`satchel-shading_id` 提供分区，`satchel-normal` 提供法线。毛发着色还依赖 `surface_normal`、`spline_parameter`、`spline_uv` 等属性，单独套身体 PNG 会丢失毛发细节。
