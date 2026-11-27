@@ -10,7 +10,7 @@
 | DONE | 第一阶段首批资源清理与本地验证 | 移除两张无用旧图，构建与语法检查通过，44 项测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md) |
 | DONE | 首批清理同步至 GitHub 开发分支 | `072e764` 已推送至 `origin/codex/overgrown-3d-world` |
 | DOING | 主世界春季正午手绘街区样板 | 茶楼、桃花、原版玩家与居民、铺地、三维草竹及新屋瓦和摊位已实拍，远景与整体美术仍待验收 |
-| DOING | 第二批图片用途核查及清理 | 核对旧画廊、街区预览和废弃平面素材的使用及验收记录 |
+| DONE | 第二批图片用途核查及清理 | 移除 121 张图片，保留运行资源与现有验收链接。截图输出位置已实拍验证，46 项自动测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md#第二批图片清理) |
 | TODO | 前端、后端、模型、源素材、测试与部署目录整理 | 按启动入口逐步迁移 |
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
@@ -67,7 +67,7 @@
 
 ## 本阶段路径变更
 
-原 public/assets/gongbi 内的非石板 WebP 已迁至 art-source/reference-images/gongbi。public/painted-street.js 的调用路径已删除。art-review 的历史截图继续保留。
+原 `public/assets/gongbi` 的 30 张非石板 WebP 在贴片渲染退役后迁出，第二批清理从当前分支删除了这些旧素材及两批历史截图。`art-review` 继续保存正式验收所需的截图和测量记录。
 
 下一轮优先改善河岸与道路，再做植被网格。当前秋季截图仍可见粗糙路缘、旧角色和块状枝叶。浏览器已生成 12 张截图，Edge 暂时占用了一个测试配置目录。
 

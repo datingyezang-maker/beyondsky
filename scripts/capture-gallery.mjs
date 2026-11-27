@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url';
 import { once } from 'node:events';
 
 const root = process.env.BEYOND_CAPTURE_PUBLIC || fileURLToPath(new URL('../public/', import.meta.url));
-const output = path.resolve(process.argv[2] || 'art-review');
+const output = path.resolve(process.argv.slice(2).find(arg => !arg.startsWith('--')) ?? 'runtime/art-review');
 const browser = process.env.BROWSER_EXE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const characterGlb = process.argv.find(arg => arg.startsWith('--character-glb='))?.slice(16);
 const characterSpecies = process.argv.find(arg => arg.startsWith('--character-species='))?.split('=')[1] ?? 'raccoon';
