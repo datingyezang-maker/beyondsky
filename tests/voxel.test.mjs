@@ -76,15 +76,16 @@ test('voxel landscape uses instanced geometry, softly filtered textures and inte
   const a = pixelTexture(['#709d99', '#a4b87a'], 42), b = pixelTexture(['#709d99', '#a4b87a'], 42);
   assert.deepEqual(a.image.data, b.image.data); assert.ok(a.image.data.some(v => v > 0 && v < 255));
 });
-test('avatar options preserve jointed limbs, a round chibi head and a batched pixel face', () => {
+test('avatar options preserve jointed limbs, scaled facial features, outfit drape and accessories', () => {
   for (const style of ['short', 'bob', 'long']) for (const accessory of ['none', 'glasses', 'flower']) {
     const avatar = createCharacter({ style, accessory, outfit: '#709d99' }); assert.equal(avatar.userData.arms.length, 2); assert.equal(avatar.userData.legs.length, 2);
     let batches = 0;
     avatar.traverseVisible(node => { if (node.isInstancedMesh) batches++; });
-    assert.equal(batches, 7);
+    assert.ok(batches >= 8 && batches <= 12);
     const head = avatar.userData.head;
     assert.ok(head.children.some(mesh => mesh.geometry.type === 'SphereGeometry'));
-    assert.ok(head.children.some(mesh => mesh.geometry.type === 'BoxGeometry'));
+    assert.ok(head.scale.x < .7);
+    assert.ok(avatar.userData.legs.every(leg => leg.children.some(mesh => mesh.geometry.type === 'CylinderGeometry')));
     avatar.traverse(n => { if (n.isMesh) assert.ok([...n.geometry.attributes.position.array].every(Number.isFinite)); });
   }
 });

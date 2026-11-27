@@ -3,10 +3,18 @@ import { RoundedBoxGeometry } from './vendor/addons/geometries/RoundedBoxGeometr
 export const CHIBI_MOUTH = Object.freeze({ x: 0, y: -.18, z: .355 });
 
 export function createChibiGeometry() {
+  const cloth = new THREE.CylinderGeometry(.37, .5, 1, 12, 4);
+  const points = cloth.getAttribute('position');
+  for (let i = 0; i < points.count; i++) {
+    const x = points.getX(i), y = points.getY(i), z = points.getZ(i);
+    const taper = 1 + .09 * Math.cos(Math.atan2(z, x) * 6) * (.5 - y);
+    points.setXYZ(i, x * taper, y, z * taper);
+  }
+  cloth.computeVertexNormals();
   return {
     oval: new THREE.SphereGeometry(.5, 12, 8),
     soft: new RoundedBoxGeometry(1, 1, 1, 2, .31),
-    pixel: new THREE.BoxGeometry()
+    cloth
   };
 }
 
@@ -18,6 +26,7 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
   const cloth = color(a.outfit || '#709d99');
   const cream = color('#f7ead5'), ink = color('#282825'), rose = color('#e29b83');
   const clothShade = cloth.clone().lerp(ink, .28);
+  const lining = cloth.clone().lerp(cream, .23);
   const hairShade = hair.clone().lerp(ink, .23);
   const hairLight = hair.clone().lerp(cream, .42);
   const parts = new Map();
@@ -33,17 +42,18 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
     leg.position.set(side * .158, .84, 0);
     root.add(leg);
     legs.push(leg);
-    piece(leg, color('#39474d'), 0, -.29, 0, .292, .59, .33);
-    piece(leg, color('#614a3e'), 0, -.747, .068, .313, .185, .43);
-    piece(leg, color('#ad7751'), 0, -.713, .119, .281, .113, .306);
+    piece(leg, color('#363c3b'), 0, -.42, 0, .182, .56, .215);
+    piece(leg, cloth, side * .015, -.277, .019, .344, .587, .392, 'cloth');
+    piece(leg, color('#614a3e'), 0, -.747, .068, .257, .148, .39);
+    piece(leg, color('#ad7751'), 0, -.713, .119, .228, .075, .282);
 
     const arm = new THREE.Group();
-    arm.position.set(side * .409, 1.54, 0);
+    arm.position.set(side * .366, 1.54, 0);
     root.add(arm);
     arms.push(arm);
-    piece(arm, cloth, side * .008, -.195, 0, .265, .463, .335, 'soft', side * .12);
-    piece(arm, clothShade, side * .012, -.386, .003, .245, .12, .315);
-    piece(arm, skin, side * .01, -.497, .024, .225, .208, .273);
+    piece(arm, cloth, side * .008, -.195, 0, .355, .47, .405, 'cloth', side * .12);
+    piece(arm, lining, side * .012, -.414, .005, .285, .058, .343);
+    piece(arm, skin, side * .01, -.497, .024, .165, .175, .207);
   }
   const coffeeCup = new THREE.Group();
   coffeeCup.position.set(-.11, -.53, .08);
@@ -53,14 +63,18 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
   piece(coffeeCup, color('#ad7646'), 0, .075, 0, .25, .11, .25);
   piece(coffeeCup, cream, 0, .232, 0, .27, .04, .27);
   piece(coffeeCup, color('#603b25'), 0, .251, 0, .20, .012, .20);
-  piece(root, clothShade, 0, .88, 0, .64, .27, .47);
-  piece(root, cloth, 0, 1.17, 0, .722, .734, .473);
-  piece(root, cream, 0, .922, .212, .598, .075, .053);
-  piece(root, cream, 0, 1.466, .198, .246, .16, .068);
+  piece(root, clothShade, 0, .88, 0, .645, .27, .454, 'cloth');
+  piece(root, cloth, 0, 1.19, 0, .713, .69, .462);
+  piece(root, clothShade, 0, .969, 0, .663, .112, .482);
+  piece(root, lining, 0, .968, .241, .104, .093, .043);
+  piece(root, cream, -.071, 1.407, .225, .062, .33, .045, 'soft', .57);
+  piece(root, cream, .088, 1.362, .226, .063, .41, .045, 'soft', -.58);
+  piece(root, clothShade, .095, 1.15, .239, .04, .262, .032, 'soft', .40);
   piece(root, skin, 0, 1.55, 0, .29, .21, .29);
 
   const head = new THREE.Group();
-  head.position.y = 1.96;
+  head.position.y = 1.91;
+  head.scale.set(.66, .76, .75);
   root.add(head);
   piece(head, hairShade, 0, .059, -.143, .965, .774, .663, 'oval');
   piece(head, skin, 0, -.062, .038, .887, .697, .647, 'oval');
@@ -76,27 +90,28 @@ export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
       const long = a.style === 'long';
       piece(head, hairShade, side * .36, long ? -.27 : -.056, -.14, .245, long ? .92 : .51, .485, 'oval', side * .13);
     }
-    piece(head, ink, side * .157, -.04, .343, .076, .102, .032, 'pixel');
-    piece(head, cream, side * .157 - .015, -.019, .362, .023, .028, .009, 'pixel');
-    piece(head, rose, side * .27, -.144, .288, .083, .042, .017, 'pixel');
+    piece(head, ink, side * .157, -.036, .343, .069, .074, .026, 'oval');
+    piece(head, cream, side * .157 - .015, -.018, .357, .020, .021, .010, 'oval');
+    piece(head, rose, side * .27, -.128, .288, .069, .028, .017, 'oval');
   }
-  piece(head, color('#9c5549'), CHIBI_MOUTH.x, CHIBI_MOUTH.y, CHIBI_MOUTH.z, .076, .022, .014, 'pixel');
+  piece(head, skin, 0, -.105, .357, .084, .111, .074, 'oval');
+  piece(head, color('#9c5549'), CHIBI_MOUTH.x, CHIBI_MOUTH.y, CHIBI_MOUTH.z, .069, .020, .016, 'oval');
   if (a.accessory === 'glasses') {
     for (const side of [-1, 1]) {
-      for (const y of [-.116, .046]) piece(head, ink, side * .159, y, .386, .236, .03, .032, 'pixel');
-      for (const offset of [-.102, .102]) piece(head, ink, side * .159 + offset, -.035, .386, .031, .141, .033, 'pixel');
-      piece(head, ink, side * .309, -.018, .302, .11, .031, .14, 'pixel');
+      for (const y of [-.116, .046]) piece(head, ink, side * .159, y, .386, .236, .03, .032, 'soft');
+      for (const offset of [-.102, .102]) piece(head, ink, side * .159 + offset, -.035, .386, .031, .141, .033, 'soft');
+      piece(head, ink, side * .309, -.018, .302, .11, .031, .14, 'soft');
     }
-    piece(head, ink, 0, -.031, .388, .105, .028, .03, 'pixel');
+    piece(head, ink, 0, -.031, .388, .105, .028, .03, 'soft');
   }
   if (a.accessory === 'flower') {
     for (const [x, y] of [[-.051, 0], [.051, 0], [0, -.052], [0, .052]]) {
       piece(head, color('#edafbf'), .319 + x, .245 + y, .307, .087, .086, .054, 'oval');
     }
-    piece(head, color('#edc16a'), .319, .245, .341, .064, .064, .028, 'pixel');
+    piece(head, color('#edc16a'), .319, .245, .341, .064, .064, .028, 'soft');
   }
 
-  const material = new THREE.MeshLambertMaterial({ flatShading: true });
+  const material = new THREE.MeshLambertMaterial();
   const matrix = new THREE.Matrix4(), rotation = new THREE.Quaternion(), position = new THREE.Vector3();
   const size = new THREE.Vector3(), axis = new THREE.Vector3(0, 0, 1);
   for (const [group, batches] of parts) {

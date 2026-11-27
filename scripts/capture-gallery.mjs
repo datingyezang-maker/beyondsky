@@ -33,6 +33,7 @@ const view=q.get('view');
 const world=await initWorld({container:document.querySelector('main'),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove'||view==='insect-flight',calmTrial:view==='calm-trial',initialQuality:'high'});
 if(q.has('street')) world.sync([{id:'preview-player',...toNetwork(-28,-13),action:'idle',avatar:{style:'short',outfit:'#527a85'}}],'preview-player');
 if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
+else if(view==='character') world.frameAt(-28,1.5,-13,.27);
 else if(q.has('street')) world.frameAt(-29,4.8,-18,.65); else if(view==='wish-grove'){world.setWishCount(32);world.frameAt(0,6.8,-3,.98);}
 else if(view==='ridge-overview') world.overview();
 else if(view==='insect-flight') world.frameAt(4,1,-6,.45);
