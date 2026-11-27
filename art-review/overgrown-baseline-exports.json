@@ -1,0 +1,35 @@
+{
+  "raccoon": {
+    "file": "runtime/asset-preview/overgrown-raccoon-baseline.glb",
+    "bytes": 155488800,
+    "meshes": 32,
+    "triangles": 3059483,
+    "materials": 13,
+    "images": [
+      "satchel-normal",
+      "raccoon-base_color"
+    ],
+    "primitivesWithUV": 41,
+    "primitivesWithNormals": 47,
+    "primitivesWithVertexColor": 31,
+    "skins": 0,
+    "animations": 0
+  },
+  "hedgehog": {
+    "file": "runtime/asset-preview/overgrown-hedgehog-baseline.glb",
+    "bytes": 90819816,
+    "meshes": 20,
+    "triangles": 1636171,
+    "materials": 22,
+    "images": [
+      "hedgehog-base_color",
+      "oversized_knit-normal.exr",
+      "oversized_knit-height"
+    ],
+    "primitivesWithUV": 34,
+    "primitivesWithNormals": 35,
+    "primitivesWithVertexColor": 26,
+    "skins": 0,
+    "animations": 0
+  }
+}

@@ -19,7 +19,7 @@ def main():
     if args.output.exists():
         parser.error("output already exists")
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    if collection.name not in bpy.context.scene.collection.children_recursive:
+    if collection not in bpy.context.scene.collection.children_recursive:
         bpy.context.scene.collection.children.link(collection)
         bpy.context.view_layer.update()
     status = bpy.ops.export_scene.gltf(
