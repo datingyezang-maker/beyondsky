@@ -17,7 +17,7 @@ import { GLTFLoader } from '/vendor/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from '/capture-draco/DRACOLoader.js';
 const draco = new DRACOLoader().setDecoderPath('/capture-draco/');
 const started = performance.now();
-const { scene: character } = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/capture-character.glb');
+const { scene: character, animations } = await new GLTFLoader().setDRACOLoader(draco).loadAsync('/capture-character.glb');
 const assetLoadMs = performance.now() - started;
 draco.dispose();
 const scene = new THREE.Scene();
@@ -35,7 +35,8 @@ forward.multiplyScalar(.5).sub(center).setY(0).normalize();
 const up = new THREE.Vector3(0, 1, 0);
 const side = new THREE.Vector3().crossVectors(up, forward);
 const height = new THREE.Box3().setFromObject(body).getSize(new THREE.Vector3()).y;
-const angle = Number(new URLSearchParams(location.search).get('angle')) * Math.PI / 180;
+const query = new URLSearchParams(location.search);
+const angle = Number(query.get('angle')) * Math.PI / 180;
 const direction = forward.clone().multiplyScalar(Math.cos(angle)).addScaledVector(side, Math.sin(angle));
 const aspect = innerWidth / innerHeight;
 const d = height * .8;
@@ -54,8 +55,43 @@ renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.15;
 document.body.append(renderer.domElement);
+const actions = Object.fromEntries(animations.map(clip => [clip.name, clip.duration]));
+const skinned = [];
+character.traverse(object => { if (object.isSkinnedMesh) skinned.push(object); });
+let movement, bodyFloor;
+if (query.has('clip')) {
+  const clipName = query.get('clip');
+  const clip = THREE.AnimationClip.findByName(animations, clipName);
+  if (!clip || !skinned.length) throw Error('Missing skinned animation ' + clipName);
+  const mixer = new THREE.AnimationMixer(character);
+  const action = mixer.clipAction(clip).setLoop(THREE.LoopOnce, 0);
+  action.clampWhenFinished = true;
+  action.play();
+  const sample = fraction => {
+    mixer.setTime(clip.duration * fraction);
+    character.updateMatrixWorld(true);
+    return skinned.flatMap(mesh => {
+      const count = mesh.geometry.attributes.position.count;
+      return Array.from({length: Math.min(count, 24)}, (_, i) => mesh.getVertexPosition(Math.floor(i * count / 24), new THREE.Vector3()));
+    });
+  };
+  const from = sample(0);
+  const to = sample(Number(query.get('fraction')));
+  movement = Math.max(...to.map((p, i) => p.distanceTo(from[i])));
+  if (!Number.isFinite(movement) || movement < .001) throw Error(clipName + ' did not deform sampled skinned surfaces');
+  bodyFloor = Infinity;
+  const vertex = new THREE.Vector3();
+  body.traverse(mesh => {
+    if (!mesh.isSkinnedMesh) return;
+    for (let i = 0; i < mesh.geometry.attributes.position.count; i++) {
+      mesh.getVertexPosition(i, vertex).applyMatrix4(mesh.matrixWorld);
+      bodyFloor = Math.min(bodyFloor, vertex.y);
+    }
+  });
+  if (!Number.isFinite(bodyFloor)) throw Error(clipName + ' has no finite skinned body positions');
+}
 renderer.render(scene, camera);
-window.characterPreviewStats = {assetLoadMs, ...renderer.info.render};
+window.characterPreviewStats = {assetLoadMs, ...renderer.info.render, actions, skinnedMeshes:skinned.length, movement, bodyFloor};
 window.ready = true;
 </script>`;
 const page = `<!doctype html><meta name="viewport" content="width=device-width, initial-scale=1"><style>*{margin:0}main{height:100vh}canvas{width:100%;height:100%;display:block}.landmark-layer,button{display:none}</style><main></main><script type="module">
@@ -162,19 +198,29 @@ try {
   await mkdir(output,{recursive:true});
   if (characterGlb) {
     const views = [];
-    for (const angle of [17.4, 90, 180, 270]) {
-      await call('Page.navigate', {url:'http://127.0.0.1:'+server.address().port+'/?angle='+angle});
+    const animate = process.argv.includes('--animate-character');
+    const shots = animate ? [
+      {angle:17.4, clip:'Idle', fraction:.24}, {angle:17.4, clip:'Walk', fraction:.25},
+      {angle:90, clip:'Walk', fraction:.75}, {angle:17.4, clip:'Run', fraction:.25},
+      {angle:17.4, clip:'Turn', fraction:.25}, {angle:17.4, clip:'Sit', fraction:.73},
+      {angle:17.4, clip:'StandUp', fraction:.72}, {angle:17.4, clip:'Greeting', fraction:.45},
+      {angle:17.4, clip:'Talk', fraction:.16},
+    ] : [17.4, 90, 180, 270].map(angle => ({angle}));
+    for (const shot of shots) {
+      const query = '?' + new URLSearchParams(Object.entries(shot)).toString();
+      await call('Page.navigate', {url:'http://127.0.0.1:'+server.address().port+'/'+query});
       let ready = false;
       for (let attempt = 0; attempt < 120 && !ready; attempt++) {
         await delay(250);
-        const {result} = await call('Runtime.evaluate', {expression:`window.ready === true && location.search === '?angle=${angle}'`});
+        const {result} = await call('Runtime.evaluate', {expression:`window.ready === true && location.search === ${JSON.stringify(query)}`});
         ready = result.value;
       }
-      if (!ready) throw Error('Character preview did not render at ' + angle + ' degrees');
+      if (!ready) throw Error('Character preview did not render ' + query);
       const {result} = await call('Runtime.evaluate', {expression:'window.characterPreviewStats',returnByValue:true});
-      views.push({angle, ...result.value});
+      views.push({...shot, ...result.value});
       const {data} = await call('Page.captureScreenshot', {format:'png'});
-      await writeFile(path.join(output, 'raccoon-' + angle + '.png'), Buffer.from(data, 'base64'));
+      const name = shot.clip ? shot.clip.toLowerCase() + '-' + shot.angle : shot.angle;
+      await writeFile(path.join(output, 'raccoon-' + name + '.png'), Buffer.from(data, 'base64'));
     }
     await writeFile(path.join(output, 'preview-results.json'), JSON.stringify({asset:path.basename(characterGlb), views}, null, 2) + '\n');
   }

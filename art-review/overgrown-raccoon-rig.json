@@ -1,0 +1,174 @@
+{
+  "source": "overgrown-raccoon-game-groom.blend",
+  "output": "overgrown-raccoon-grounded.blend",
+  "meshes": {
+    "GEO-raccoon-body": {
+      "vertices": 22497,
+      "mapped_source": 5896,
+      "transferred": 16601,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-ears": {
+      "vertices": 372,
+      "mapped_source": 372,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-eye.L": {
+      "vertices": 578,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-raccoon-eye.R": {
+      "vertices": 578,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-raccoon-highlight.L": {
+      "vertices": 64,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-raccoon-highlight.R": {
+      "vertices": 64,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-raccoon-teeth_lower": {
+      "vertices": 200,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Jaw"
+    },
+    "GEO-raccoon-teeth_upper": {
+      "vertices": 558,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-raccoon-tongue": {
+      "vertices": 186,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Jaw"
+    },
+    "GEO-raccoon-satchel_body": {
+      "vertices": 386,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-satchel1": {
+      "vertices": 388,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-satchel_lid": {
+      "vertices": 248,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-knobbie": {
+      "vertices": 48,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-satchel_strappie": {
+      "vertices": 134,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-backknob": {
+      "vertices": 48,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-metal_ring": {
+      "vertices": 224,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-satchel_strap": {
+      "vertices": 272,
+      "mapped_source": 272,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-satchel_knot": {
+      "vertices": 96,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Bag"
+    },
+    "GEO-raccoon-tufts1": {
+      "vertices": 512,
+      "mapped_source": 16,
+      "transferred": 496,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-tufts2": {
+      "vertices": 224,
+      "mapped_source": 0,
+      "transferred": 224,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-tufts3": {
+      "vertices": 50,
+      "mapped_source": 0,
+      "transferred": 50,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-tufts4": {
+      "vertices": 128,
+      "mapped_source": 0,
+      "transferred": 128,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-fur_body": {
+      "vertices": 286128,
+      "mapped_source": 286128,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-fur_ears": {
+      "vertices": 36144,
+      "mapped_source": 36144,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-fur_paws": {
+      "vertices": 163872,
+      "mapped_source": 163872,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-raccoon-fur_face": {
+      "vertices": 51768,
+      "mapped_source": 51768,
+      "transferred": 0,
+      "rigid_bone": null
+    }
+  },
+  "bones": 22,
+  "sole_samples": 1133,
+  "actions_frames": {
+    "Idle": 60,
+    "Walk": 32,
+    "Run": 24,
+    "Turn": 27,
+    "Sit": 60,
+    "StandUp": 30,
+    "Greeting": 48,
+    "Talk": 45
+  }
+}

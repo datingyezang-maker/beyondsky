@@ -10,7 +10,8 @@
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
 | DONE | 从官方 OVERGROWN 原始工程提取浣熊与刺猬 | 独立工程、对象依赖报告、源文件校验值及基线 GLB 校验 |
 | DONE | 浣熊原着色颜色烘焙与浏览器 GLB 四视角试验 | 保留原始三维毛束和源法线，嵌入眼睛与法线贴图，验证 Draco 解码 |
-| DOING | 浣熊原版毛发色调、毛束密度和源网格补绑 | 浏览器近景偏暗，毛束边缘较硬。已测得肩肘腕、髋膝脚及尾巴权重中心 |
+| DONE | 浣熊源网格补绑与八个动作的独立浏览器验证 | 22 根骨骼，26 个蒙皮网格，八个动作均实际带动顶点 |
+| DOING | 浣熊原版毛发色调、毛束密度和游戏动作适配 | 浏览器近景偏暗，毛束边缘较硬。待验证场景中动作切换、落脚和性能 |
 | TODO | 刺猬原版毛发、刺、帽子材质转换及源网格补绑 | 依赖、非零权重和原版参考已核对 |
 | TODO | 官方角色正式接入玩家与全场景 NPC | 等待正式 GLB 和动作，复用角色选择及联机同步 |
 | TODO | OVERGROWN 环境资源的提取、减面与材质适配 | 角色和环境各自维护来源及校验 |
@@ -154,3 +155,6 @@ Blender 5.3 后台只读追加 `CH-raccoon` 和 `CH-hedgehog`。独立工程 `ar
 - `tools/blender/prepare_overgrown_raccoon.py` 从独立源工程生成派生工程，在分区内保留 7,471 束原本的三维毛束，用 Cycles 烘焙源水粉材质的基础色，写入原始毛发法线。原版四组共 27,444 束，脸和耳的保留比例高于身体和四肢。[烘焙报告](./art-review/overgrown-raccoon-groom.json)
 - 试验 GLB `runtime/asset-preview/overgrown-raccoon-refined.glb` 共 8,107,312 字节、862,453 三角面。嵌入原始虹膜、身体颜色、身体法线及背包法线。使用 `npm run assets:build -- <派生工程> CH-raccoon <导出.glb> --draco --webp` 导出。Edge 通过 `node scripts/capture-gallery.mjs <截图目录> --character-glb=<导出.glb>` 实际解码，四角度每帧记录 41 次绘制与 860,149 个已提交三角面。隔离预览结果不用于判定游戏帧率。[浏览器四视角及数据](./art-review/overgrown-raccoon-webgl)
 - 在中性布光下，[Blender 原版背面](./art-review/overgrown-source/raccoon-rear.png)与[浏览器背面](./art-review/overgrown-raccoon-webgl/raccoon-180.png)均可看到尾巴和背包，浏览器仍偏暗且毛束轮廓更硬。正式模型需要继续改善近景并创建 NPC 用 LOD，随后验收蒙皮、动作和实际游戏替换。
+- `tools/blender/rig_overgrown_raccoon.py` 从浣熊源顶点权重的分布估计关节中心，构建 22 根骨骼。从同一原版身体的 5,896 个加权顶点补齐其余 16,601 个身体顶点。保留的毛束映射各自的源权重，眼睛、牙齿及背包组件共用对应骨骼。导出以脚底为原点，按 1,133 个原身体脚底样本计算动作关键帧的接地高度。原工程 SHA-256 复查一致。[补绑报告](./art-review/overgrown-raccoon-rig.json)
+- `runtime/asset-preview/overgrown-raccoon-grounded.glb` 为试验文件，8,438,476 字节、860,149 三角面、26 个蒙皮网格、1 套骨骼蒙皮。`assets:validate` 使用 `--require-animation` 逐个确认 Idle、Walk、Run、Turn、Sit、StandUp、Greeting 和 Talk，并校验蒙皮关节和权重属性。场景中的移动、碰撞、座位高度和多人动作联动仍待实测。
+- Edge 通过 `node scripts/capture-gallery.mjs art-review/overgrown-raccoon-motion --character-glb=runtime/asset-preview/overgrown-raccoon-grounded.glb --animate-character` 逐个播放动作并测量实际顶点位置。九张视图都检测到蒙皮变形。非跑步采样姿势的身体最低点距根原点约 0.0035–0.0038 模型单位，跑步腾空采样约 0.0356。左肘原毛束改为跟随前臂骨骼，侧视确认贴回肘部。[动作截图及数据](./art-review/overgrown-raccoon-motion)
