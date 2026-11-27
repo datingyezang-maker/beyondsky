@@ -291,9 +291,9 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
     targetLight.intensity = (next.snow ? 1.8 : 2.6) * light.intensity;
     targetLight.position.set(...light.position);
     targetLight.fill = light.fill;
-    const mist = next.id === 'spring' && next.phase.id === 'morning';
-    targetLight.near = mist ? 24 : next.rain ? 40 : 48;
-    targetLight.far = mist ? 108 : next.rain ? 138 : 155;
+    const mist = next.id === 'spring' ? light.morningMist : 0;
+    targetLight.near = THREE.MathUtils.lerp(next.rain ? 40 : 48, 24, mist);
+    targetLight.far = THREE.MathUtils.lerp(next.rain ? 138 : 155, 108, mist);
     if (initializing) { blendDaylight(1); renderer.shadowMap.needsUpdate = true; }
     else lightSettles = performance.now() + 4400;
   }

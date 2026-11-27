@@ -9,7 +9,7 @@
 | DONE | 三份文档归档及 README 链接更新 | c202467，本地 HTTP 启动验证 |
 | DONE | 第一阶段首批资源清理与本地验证 | 移除两张无用旧图，构建与语法检查通过，44 项测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md) |
 | DONE | 首批清理同步至 GitHub 开发分支 | `072e764` 已推送至 `origin/codex/overgrown-3d-world` |
-| DOING | 主世界春季正午手绘街区样板 | 已核对春季正午基线。茶楼立面、植被与晨雾时段判定优先 |
+| DOING | 主世界春季正午手绘街区样板 | 茶楼立面、桃花、原版浣熊与日光已实拍。地面、草地和近远景层次仍需深化 |
 | TODO | 前端、后端、模型、源素材、测试与部署目录整理 | 按启动入口逐步迁移 |
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |
@@ -145,6 +145,13 @@
 ## 玩家物种外观
 
 角色编辑器可选人形、狐狸和兔子，实时预览和静态头像均更新。动物外形保留衣色选择，人形专属选项切回人形后恢复。物种随原外观 JSON 存储，旧角色及无效物种默认人形；没有新增数据库列。隔离测试账号从真实编辑器创建兔子并进入主世界，账号测试覆盖狐狸在第二客户端可见、重启后保留，以及无效物种回退。[编辑器和游戏实拍](./art-review/player-species-3d)已保存。MySQL 集成及全身角色资产验收继续待做。
+
+## 第一阶段春季街区样板
+
+- 主世界忘忧阁茶楼新增有柱脚、梁和椽支撑的街面雨檐，补齐格窗、门槛和木牌。移除该处旧的悬空装饰块。细节合入现有木构批次，入口坐标和路径测试保留。旁侧桃树按春季显示真实三维花瓣，并按距离减量。
+- 春雾按北京时间日光曲线渐入渐出，已修正季节时间分段在正午预览中误触发晨雾的情况。原版角色沿用纹理和顶点色，材质额外接收少量随场景变化的天空及地面补光。
+- Edge 同机位采集春季 [改造前](./art-review/phase-one-market/before-spring-noon.png)、[清晨](./art-review/phase-one-market/gallery-spring-06.png)、[正午](./art-review/phase-one-market/gallery-spring-12.png) 和 [夜晚](./art-review/phase-one-market/gallery-spring-21.png)。改造前使用当时的预览角色，改造后等待官方浣熊 GLB 加载。照片用于样板迭代，草地、铺地过渡和远景仍未验收。
+- 同机 Edge 每组采集 120 帧，桌面正午 P95 为 16.8 ms，移动视口正午 P95 为 16.7 ms。该记录用于同机比较，普通手机实机、完整首载传输量与多人性能仍待验证。[桌面指标](./art-review/phase-one-market/performance-spring-12.json) · [移动视口指标](./art-review/phase-one-market/mobile/performance-spring-12.json)。`npm test` 45 项通过，MySQL 集成跳过。
 
 ## Blender Studio 原版角色接入
 

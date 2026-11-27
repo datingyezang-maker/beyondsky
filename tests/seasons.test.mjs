@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {seasonAt} from '../public/seasons.js';
+import {daylightAt} from '../public/daylight.js';
 import {createApp} from '../server.mjs';
 import {once} from 'node:events';
 
@@ -28,6 +29,16 @@ test('each Beijing season starts three two-hour phases on exact boundaries', () 
   const nextDay = seasonAt(dayStart + 24 * hour);
   assert.equal(nextDay.phase.id, 'morning');
   assert.equal(nextDay.phase.range, '00:00–02:00');
+});
+
+test('morning mist follows the continuous solar clock independently of season subdivisions', () => {
+  const time = hour => Date.parse(`2026-11-28T${hour}:00+08:00`);
+  assert.equal(seasonAt(time('12:00')).phase.id, 'morning');
+  assert.equal(daylightAt(time('12:00')).morningMist, 0);
+  assert.equal(daylightAt(time('00:45')).morningMist, 0);
+  assert.equal(daylightAt(time('06:00')).morningMist, 1);
+  assert.ok(daylightAt(time('07:15')).morningMist > 0 && daylightAt(time('07:15')).morningMist < 1);
+  assert.equal(daylightAt(time('08:00')).morningMist, 0);
 });
 
 test('world clock endpoint uses server time and is available before entering a room',async()=>{

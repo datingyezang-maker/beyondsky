@@ -7,9 +7,10 @@ const palettes = {
   autumn: ['#9f6937', '#bf863e', '#d5a64f'],
 };
 
-export function addStreetTree(root, { x, z, height }, groundY) {
+export function addStreetTree(root, { x, z, height, kind }, groundY) {
+  const peach = kind === 'peach';
   const tree = new THREE.Group();
-  tree.name = 'market-ginkgo';
+  tree.name = peach ? 'market-peach' : 'market-ginkgo';
   tree.position.set(x, groundY, z);
   tree.scale.setScalar(height);
   const branch = (points, radius, endRadius) => ({
@@ -34,7 +35,7 @@ export function addStreetTree(root, { x, z, height }, groundY) {
   wood.castShadow = wood.receiveShadow = true;
   const foliage = new THREE.InstancedMesh(createLeafSpray(),
     new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }), clusters.length * 20);
-  foliage.name = 'ginkgo-leaves';
+  foliage.name = peach ? 'peach-leaves' : 'ginkgo-leaves';
   foliage.castShadow = foliage.receiveShadow = true;
   const spray = new THREE.Object3D(), color = new THREE.Color();
   clusters.forEach((center, cluster) => {
@@ -51,11 +52,40 @@ export function addStreetTree(root, { x, z, height }, groundY) {
   });
   foliage.computeBoundingSphere();
   tree.add(wood, foliage);
+  let flowers;
+  if (peach) {
+    const petal = new THREE.SphereGeometry(.5, 5, 3);
+    const sprays = 8;
+    flowers = new THREE.InstancedMesh(petal, new THREE.MeshLambertMaterial(), clusters.length * sprays * 5);
+    flowers.name = 'market-peach-blossoms';
+    flowers.receiveShadow = true;
+    const pink = ['#e7a7b4', '#f4bec9', '#fce1d9'].map(hex => new THREE.Color(hex));
+    for (let i = 0; i < sprays; i++) for (const [branch, center] of clusters.entries()) {
+      const angle = i * 2.4 + branch;
+      const spread = .17 * Math.sqrt((i + .45) / sprays);
+      const x = center.x + Math.cos(angle) * spread;
+      const y = center.y + Math.sin(angle * 1.7) * .067;
+      const z = center.z + Math.sin(angle) * spread;
+      for (let p = 0; p < 5; p++) {
+        const orbit = p * Math.PI * 2 / 5 + angle;
+        spray.position.set(x + Math.cos(orbit) * .009, y + Math.sin(orbit * .8) * .004, z + Math.sin(orbit) * .009);
+        spray.rotation.set(Math.sin(angle) * .68, -orbit, 0);
+        spray.scale.set(.029, .011, .019);
+        spray.updateMatrix();
+        const index = (i * clusters.length + branch) * 5 + p;
+        flowers.setMatrixAt(index, spray.matrix);
+        flowers.setColorAt(index, pink[(i + branch + (p % 2)) % pink.length]);
+      }
+    }
+    flowers.computeBoundingSphere();
+    tree.add(flowers);
+  }
   root.add(tree);
 
   function setSeason({ id }) {
     const palette = palettes[id];
     foliage.visible = Boolean(palette);
+    if (flowers) flowers.visible = id === 'spring';
     if (!palette) return;
     for (let i = 0; i < foliage.instanceMatrix.count; i++) {
       foliage.setColorAt(i, color.set(palette[(i + Math.floor(i / clusters.length)) % palette.length]));
@@ -65,7 +95,9 @@ export function addStreetTree(root, { x, z, height }, groundY) {
 
   function updateDetail(camera, quality) {
     const distance = camera.distanceToSquared(tree.position);
-    foliage.count = clusters.length * (quality === 'low' || distance > 52 ** 2 ? 8 : 20);
+    const distant = quality === 'low' || distance > 52 ** 2;
+    foliage.count = clusters.length * (distant ? 8 : 20);
+    if (flowers) flowers.count = distant ? flowers.instanceMatrix.count / 2 : flowers.instanceMatrix.count;
   }
   return { setSeason, updateDetail };
 }

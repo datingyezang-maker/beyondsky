@@ -129,6 +129,8 @@ test('market models occupy the existing street obstacles and change tree detail'
   assert.ok(max.y - min.y > .5, 'the fabric has a pitched ridge and hanging valance');
   assert.ok(cloth.castShadow);
   const leaves = world.root.getObjectByName('ginkgo-leaves');
+  const blossoms = world.root.getObjectByName('market-peach-blossoms');
+  assert.equal(blossoms.visible, false);
   const count = leaves.count;
   world.updateDetail(new THREE.Vector3(100, 30, 100), 'high');
   assert.ok(leaves.count < count);
@@ -136,6 +138,7 @@ test('market models occupy the existing street obstacles and change tree detail'
   assert.equal(leaves.visible, false);
   world.setSeason(seasonById('spring'));
   assert.equal(leaves.visible, true);
+  assert.equal(blossoms.visible, true);
 });
 
 test('all scenes have running ecology and shared resident timelines', () => {

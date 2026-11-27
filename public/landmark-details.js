@@ -7,7 +7,7 @@ export function addLandmarkDetails(put) {
     put(material, x + dx, y, z + dz, width, height, depth);
   };
   for (const { kind, type, x, z } of LANDMARKS) {
-    if (['house', 'library', 'post', 'home', 'pavilion'].includes(kind)) {
+    if (['library', 'post', 'home', 'pavilion'].includes(kind)) {
       for (const side of [-1, 1]) {
         for (let step = 0; step < 3; step++) {
           local(type, 'roof', side * (5.6 + step * .3), 3.92 + step * .22, 4.35, .72, .22, .65);
@@ -16,18 +16,6 @@ export function addLandmarkDetails(put) {
         local(type, 'glow', side * 2.2, 2.9, 4.1, .38, .52, .38);
       }
       local(type, 'stone', 0, .06, 4.2, 3.4, .12, 1.6);
-    }
-    if (kind === 'house') {
-      for (const side of [-1, 1]) {
-        local(type, 'slate', side * 3.35, 1.75, 3.68, 1.6, 1.55, .12);
-        for (let rail = -1; rail <= 1; rail++) local(type, 'wood', side * 3.35 + rail * .42, 1.75, 3.77, .08, 1.55, .05);
-      }
-      local(type, 'wood', 0, 3.55, 4.65, 8.8, .15, 1.75);
-      for (const side of [-1, 1]) {
-        local(type, 'trunk', side * 4.12, 1.68, 5.16, .23, 3.36, .23);
-        local(type, 'glow', side * 3.07, 1.75, 3.74, 1.28, 1.13, .045);
-        for (const frame of [-.43, 0, .43]) local(type, 'slate', side * 3.07 + frame, 1.75, 3.79, .045, 1.14, .03);
-      }
     }
     if (kind === 'post') {
       local(type, 'lacquer', 0, 3.12, 4.35, 7.6, .42, 1.65);

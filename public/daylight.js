@@ -25,5 +25,6 @@ export function daylightAt(timestamp) {
   return { sky: color(1), fog: color(2), sun: color(3), discColor: color(3),
     position, disc: [position[0], altitude * .62, -94], tint: .68 + .28 * Math.max(0,-Math.sin(angle)),
     intensity: THREE.MathUtils.lerp(a[4], b[4], t), fill: THREE.MathUtils.lerp(a[5], b[5], t),
+    morningMist: THREE.MathUtils.smoothstep(hour, 4.75, 5.75) * (1 - THREE.MathUtils.smoothstep(hour, 6.65, 8)),
     night: hour >= 18 || hour < 6 };
 }

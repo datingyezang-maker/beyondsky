@@ -119,7 +119,7 @@ const monitor=q.has('profile') ? {
   }
 } : undefined;
 const view=q.get('view');
-const capturePlayer={id:'preview-player',...toNetwork(-28,-13),action:'idle',avatar:{style:'short',outfit:'#527a85'}};
+const capturePlayer={id:'preview-player',...toNetwork(-28,-13),action:'idle',avatar:{style:'short',outfit:'#527a85',species:q.has('raccoon')?'raccoon':'human'}};
 const world=await initWorld({container:document.querySelector('main'),onMove:(x,y)=>world.sync([{...capturePlayer,x,y}],capturePlayer.id),initialTime,initialSeason,monitor,compact:q.has('mobile'),breakHall:view==='break-hall',wishGrove:view==='wish-grove'||view==='insect-flight',calmTrial:view==='calm-trial',initialQuality:'high'});
 if(q.has('street')) world.sync([capturePlayer],capturePlayer.id);
 if(q.has('bridge')) world.frameAt(riverX(-16),.55,-16,.58);
@@ -135,6 +135,12 @@ else if(view==='calm-trial') world.frameAt(0,2,-26,1);
 else if(view){const l=LANDMARKS.find(l=>l.type===view);world.frameAt(l.x,3.2,l.z,.62);}
 else world.frameAt(35,3,-1,.38);
 await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+if (q.has('street') && q.has('raccoon')) {
+  while (!document.querySelector('canvas[data-player-model=overgrown-raccoon]')) await new Promise(requestAnimationFrame);
+  await new Promise(requestAnimationFrame);
+  samples.length = 0;
+  last = undefined;
+}
 if(view==='character-walk'){
   world.travel('listen');
   await new Promise(resolve=>setTimeout(resolve,390));
@@ -326,14 +332,17 @@ try {
   const matrix=process.argv.includes('--matrix');
   const venues=process.argv.includes('--venues');
   const selectedView = process.argv.find(arg => arg.startsWith('--view='))?.slice(7);
-  const seasons = matrix || process.argv.includes('--seasons') ? ['spring','summer','autumn','winter'] : ['autumn'];
+  const seasonNames = ['spring','summer','autumn','winter'];
+  const requestedSeason = process.argv.find(arg => arg.startsWith('--season='))?.slice(9);
+  if (requestedSeason && !seasonNames.includes(requestedSeason)) throw Error('Invalid capture season');
+  const seasons = matrix || process.argv.includes('--seasons') ? seasonNames : [requestedSeason ?? 'autumn'];
   const views=selectedView ? [selectedView] : venues?['listen','library','home','letter','calm','mood','release','wish','break','wish-grove','calm-trial','break-hall']:[''];
   const requestedHours = process.argv.find(arg => arg.startsWith('--hours='))?.slice(8).split(',');
   if (requestedHours?.some(hour => !/^(?:[01]\d|2[0-3])$/.test(hour))) throw Error('Invalid capture hours');
   const hours = requestedHours ?? (matrix ? ['06','09','12','15','18','21','02']
     : venues || selectedView ? ['15'] : ['14','21']);
   for(const view of live || characterGlb ? [] : views) for(const season of seasons) for(const hour of hours) {
-    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'');
+    const query='?'+(mobile?'mobile=1&':'')+(process.argv.includes('--soak')?'soak=1&':'')+'view='+view+'&season='+season+'&hour='+hour+(process.argv.includes('--profile')?'&profile=1':'')+(process.argv.includes('--street')?'&street=1':'')+(process.argv.includes('--bridge')?'&bridge=1':'')+(process.argv.includes('--official-raccoon')?'&raccoon=1':'');
     await call('Page.navigate',{url:'http://127.0.0.1:'+server.address().port+'/'+query});
     let ready=false;
     for(let i=0;i<(process.argv.includes('--soak')?1200:200) && !ready;i++){await delay(300);ready=(await call('Runtime.evaluate',{expression:'window.ready===true && location.search==='+JSON.stringify(query)})).result.value;}

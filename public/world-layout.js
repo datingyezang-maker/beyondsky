@@ -49,7 +49,7 @@ export const STREET_PROPS = [
   { kind: 'stationer', x: -21, z: -24, width: 5.4, depth: 3.7 },
   { kind: 'market-stall', x: -38, z: -14, width: 3.4, depth: 2.3 },
   { kind: 'ginkgo', x: -38, z: -24, width: .65, depth: .65, height: 10.8 },
-  { kind: 'ginkgo', x: -22, z: -30, width: .65, depth: .65, height: 13.7 }
+  { kind: 'peach', x: -22, z: -30, width: .65, depth: .65, height: 11.9 }
 ];
 for (const center of BRIDGES) for (const side of [-1, 1]) {
   OBSTACLES.push(solidProp(riverX(center), center + side * BRIDGE_RAIL_OFFSET, 13.83, .53, .14));

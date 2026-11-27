@@ -1,4 +1,4 @@
-import { addReadingGallery, addTeaHouse, firedTileTexture } from './song-gallery.js';
+import { addReadingGallery, addTeaHouse, firedTileTexture, paintedTimberTexture } from './song-gallery.js';
 import * as THREE from './vendor/three.module.js';
 import { buildBridgeRailings } from './bridge-railings.js';
 import { buildLanternPools } from './lantern-light.js';
@@ -16,7 +16,7 @@ import { createCanopyGeometry, createEaveGeometry } from './garden-forms.js';
 export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   const root = new THREE.Group(), batches = new Map(), water = [], clouds = [], summerPlants = [], snowCaps = [];
   root.matrixAutoUpdate = false;
-  const put = (kind,x,y,z,w=1,h=1,d=1,turn=0) => { if(!batches.has(kind))batches.set(kind,[]); batches.get(kind).push({x,y,z,w,h,d,turn}); };
+  const put = (kind,x,y,z,w=1,h=1,d=1,turn=0,tint) => { if(!batches.has(kind))batches.set(kind,[]); batches.get(kind).push({x,y,z,w,h,d,turn,tint}); };
   const materials = {}, fixed = { dirt:['#987352','#a78058','#866247','#b48b62'], stone:['#acbba8','#bdc9b5','#9eaf9a','#d1d7bf'], darkstone:['#637b74','#728b7f','#566f68','#879d8b'], wood:['#a18055','#ad8e60','#8c6d48','#bb9968'], trunk:['#795b40','#896a47','#634d39','#9c7c53'], wall:['#ede5cc','#e5ddc1','#f4edd9','#d9d4b8'], sand:['#d5c59d','#e1d1ac','#cab990','#ebdbb8'] };
   const texturePatterns = { roof: 'tile', eaves: 'tile', wood: 'wood', trunk: 'wood', grass: 'moss', pathSurface: 'setts', leaf: 'canopy', pink: 'canopy' };
   const texture = (kind, colors) => pixelTexture(colors, kind.length * 123, texturePatterns[kind]);
@@ -32,11 +32,13 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   const rotation = new THREE.Quaternion();
   const axis = new THREE.Vector3(0, 1, 0);
   const size = new THREE.Vector3();
+  const color = new THREE.Color();
   function batch(material, pieces, castsShadow = false, shape = geometry) {
     const mesh = new THREE.InstancedMesh(shape, material, pieces.length);
-    pieces.forEach(({ x, y, z, w, h, d, turn = 0 }, index) => {
+    pieces.forEach(({ x, y, z, w, h, d, turn = 0, tint }, index) => {
       matrix.compose(position.set(x, y, z), rotation.setFromAxisAngle(axis, turn), size.set(w, h, d));
       mesh.setMatrixAt(index, matrix);
+      if (tint) mesh.setColorAt(index, color.set(tint));
     });
     mesh.castShadow = castsShadow;
     mesh.receiveShadow = castsShadow;
@@ -158,7 +160,7 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   const streetTrees = [];
   for (const prop of STREET_PROPS) {
     const y = terrainHeight(prop.x, prop.z);
-    if (prop.kind === 'ginkgo') streetTrees.push(addStreetTree(root, prop, y));
+    if (prop.kind === 'ginkgo' || prop.kind === 'peach') streetTrees.push(addStreetTree(root, prop, y));
     else addStreetShop(root, put, prop, y);
   }
   for (const { x, z, height, pink } of COURTYARD_TREES) tree(x, z, height, pink);
@@ -218,7 +220,9 @@ export function buildLargeLandscape(initialSeason = seasonAt(), flagstones) {
   for (const [kind, list] of batches) {
     const textureKind = ({ pink: 'blossom', eaves: 'roof' }[kind] ?? kind);
     const colors = kind === 'snow' ? ['#f4f6ef'] : fixed[textureKind] || initialSeason[textureKind];
-    const material = kind === 'glow' ? glow : new THREE.MeshLambertMaterial({ map: kind === 'eaves' ? firedTileTexture(initialSeason.snow) : texture(kind, colors), flatShading: kind !== 'eaves' && kind !== 'ridge', vertexColors: kind === 'ridge' });
+    const map = kind === 'eaves' ? firedTileTexture(initialSeason.snow)
+      : kind === 'wood' ? paintedTimberTexture() : kind === 'glow' ? null : texture(kind, colors);
+    const material = kind === 'glow' ? glow : new THREE.MeshLambertMaterial({ map, flatShading: kind !== 'eaves' && kind !== 'ridge', vertexColors: kind === 'ridge' });
     if (['bamboo', 'leaf', 'maple'].includes(kind)) material.onBeforeCompile = shader => {
       shader.uniforms.breeze = breeze;
       shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nuniform float breeze;')

@@ -38,6 +38,28 @@ export function firedTileTexture(snow) {
   return map;
 }
 
+export function paintedTimberTexture() {
+  const width = 192, height = 128;
+  const data = new Uint8Array(width * height * 4);
+  const base = [167, 119, 80];
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+    const u = x / width, v = y / height;
+    const band = v + Math.sin(u * 7 + v * 4) * .015 + Math.sin(u * 17 - v * 7) * .004;
+    const fleck = Math.sin(u * 47 + v * 401) * Math.sin(u * 11 + v * 73);
+    const value = 5 * Math.sin(band * 121) + 3 * Math.sin(band * 289) + 2 * fleck;
+    const offset = (y * width + x) * 4;
+    for (let c = 0; c < 3; c++) data[offset + c] = base[c] + value;
+    data[offset + 3] = 255;
+  }
+  const map = new THREE.DataTexture(data, width, height);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.magFilter = THREE.LinearFilter;
+  map.minFilter = THREE.LinearMipmapLinearFilter;
+  map.generateMipmaps = true;
+  map.needsUpdate = true;
+  return map;
+}
+
 export function addReadingGallery(put, roof, { x, z }) {
   const piece = (material, dx, y, dz, w, h, d) => put(material, x + dx, y, z + dz, w, h, d);
   piece('stone', 0, .18, 0, 10.8, .36, 7.8);
@@ -69,8 +91,10 @@ export function addReadingGallery(put, roof, { x, z }) {
   roof(x, 6.63, z, 12.3, 9.3);
 }
 export function addTeaHouse(put, roof, { x, z }) {
-  const piece = (material, dx, y, dz, width, height, depth) =>
-    put(material, x + dx, y, z + dz, width, height, depth);
+  const piece = (material, dx, y, dz, width, height, depth) => {
+    const beam = material === 'trunk';
+    put(beam ? 'wood' : material, x + dx, y, z + dz, width, height, depth, 0, beam ? '#b58e77' : undefined);
+  };
 
   piece('stone', 0, .16, 0, 10.8, .32, 7.8);
   for (const deck of [.38, 3.43]) {
@@ -120,6 +144,25 @@ export function addTeaHouse(put, roof, { x, z }) {
     piece('wood', 4.07, top - .09, 3.05 - step * .25, 1.12, .18, .31);
     if (step % 3 === 0) piece('trunk', 3.51, top + .35, 3.05 - step * .25, .1, .71, .1);
   }
-  piece('lacquer', 0, 3.06, 3.64, 1.66, .45, .12);
+  // The street-facing canopy and its rafters sit on the same four posts as the entrance.
+  piece('wood', 0, 3.36, 4.1, 10.35, .14, 1.51);
+  piece('trunk', 0, 3.25, 4.82, 10.38, .16, .16);
+  for (let rafter = -13; rafter <= 13; rafter++) piece('trunk', rafter * .37, 3.29, 4.09, .065, .11, 1.62);
+  for (const dx of [-4.85, -1.65, 1.65, 4.85]) {
+    piece('trunk', dx, 1.68, 4.73, .18, 3.31, .18);
+    piece('stone', dx, .17, 4.73, .32, .34, .32);
+    piece('trunk', dx, 3.04, 4.55, .34, .18, .63);
+  }
+  for (const dx of [-3.28, 3.28]) {
+    piece('trunk', dx, 1.61, 3.55, 2.68, 2.13, .12);
+    piece('sand', dx, 1.92, 3.62, 2.41, 1.34, .045);
+    for (let slat = -5; slat <= 5; slat++) piece('trunk', dx + slat * .207, 1.92, 3.66, .043, 1.36, .07);
+    for (const y of [1.55, 1.92, 2.31]) piece('wood', dx, y, 3.67, 2.48, .052, .075);
+    piece('wood', dx, .87, 3.67, 2.41, .55, .085);
+  }
+  piece('wood', 0, 3.09, 4.89, 1.8, .55, .14);
+  piece('lacquer', 0, 3.09, 4.97, 1.62, .41, .035);
+  piece('stone', 0, .12, 4.11, 3.22, .24, 1.08);
+  piece('stone', 0, .245, 3.92, 3.07, .19, .71);
   roof(x, 6.44, z, 12.35, 9.35);
 }

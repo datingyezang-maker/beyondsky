@@ -6,6 +6,17 @@ import { clone } from './vendor/addons/utils/SkeletonUtils.js';
 const heights = {raccoon:2.3, hedgehog:1.85};
 const characters = new Map();
 
+function softenCharacterShadows(shader) {
+  // Carry a little diffuse sky and ground light into the baked, dense groom.
+  shader.fragmentShader = shader.fragmentShader.replace('#include <opaque_fragment>', `
+    #if NUM_HEMI_LIGHTS > 0
+      vec3 reflectedFill = mix(hemisphereLights[0].groundColor, hemisphereLights[0].skyColor, 0.56);
+      outgoingLight += diffuseColor.rgb * reflectedFill * 0.24;
+    #endif
+    #include <opaque_fragment>
+  `);
+}
+
 export function hasOvergrownCharacter(species) {
   return Object.hasOwn(heights, species);
 }
@@ -34,7 +45,11 @@ export async function createOvergrownCharacter(species) {
   const materials = new Map();
   figure.traverse(mesh => {
     if (!mesh.isMesh) return;
-    if (!materials.has(mesh.material)) materials.set(mesh.material, mesh.material.clone());
+    if (!materials.has(mesh.material)) {
+      const material = mesh.material.clone();
+      if (material.isMeshStandardMaterial) material.onBeforeCompile = softenCharacterShadows;
+      materials.set(mesh.material, material);
+    }
     mesh.material = materials.get(mesh.material);
     mesh.frustumCulled = false;
   });
