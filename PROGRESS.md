@@ -8,8 +8,8 @@
 |---|---|---|
 | DONE | 三份文档归档及 README 链接更新 | c202467，本地 HTTP 启动验证 |
 | DONE | 第一阶段首批资源清理与本地验证 | 移除两张无用旧图，构建与语法检查通过，44 项测试通过，MySQL 集成跳过。[清理记录](./docs/architecture/phase-one-cleanup.md) |
-| DOING | 首批清理同步至 GitHub 开发分支 | `origin/codex/overgrown-3d-world` 尚未创建 |
-| TODO | 主世界春季正午手绘街区样板 | 前置为清理和启动验证，样板通过后再扩展全图 |
+| DONE | 首批清理同步至 GitHub 开发分支 | `072e764` 已推送至 `origin/codex/overgrown-3d-world` |
+| DOING | 主世界春季正午手绘街区样板 | 已核对春季正午基线。茶楼立面、植被与晨雾时段判定优先 |
 | TODO | 前端、后端、模型、源素材、测试与部署目录整理 | 按启动入口逐步迁移 |
 | DONE | 移除废弃贴片实现并迁出 30 张 WebP | 静态引用检查、语法检查及 36 项自动测试通过。石板继续运行时加载 |
 | DONE | 扫描本机 OVERGROWN 开屏工程与 GLB 导出试验 | c202467，JSON 清单及桥体校验 |

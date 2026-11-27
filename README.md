@@ -1,5 +1,7 @@
 # 天外天 · 山间世界
 
+当前开发分支集中重构主世界。客户端入口和正式资源在 `public/`，后端入口为 `server.mjs`，Blender 工具在 `tools/blender/`，本地源工程与视觉参考在 `art-source/`，实拍验收在 `art-review/`。[第一阶段计划](./PLANS.md) · [资源清理记录](./docs/architecture/phase-one-cleanup.md) · [旧版像素风文档](./docs/archive/像素3D版本说明.md)
+
 0.7.0 新增 96×72 大地图、八个实体模块地标、自动前往入口与北京时间每六小时一季的环境循环。按 M 打开八境图，详情见 [四季与大地图说明](./docs/gameplay/四季与大地图说明.md)。
 
 现已接入本地 MySQL 存储，目标库 `BeyondSky`。启动前在 `.env` 配置数据库密码，执行 `npm.cmd run db:init`；旧账号可执行 `npm.cmd run db:migrate-json` 迁移。详见 [MySQL配置说明](./docs/deployment/MySQL配置说明.md)。
