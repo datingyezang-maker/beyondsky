@@ -8,6 +8,7 @@ node_modules/
 public/vendor/
 data/
 .test-data/
+__pycache__/
 
 # Raw Blender sources and working archives
 *.blend

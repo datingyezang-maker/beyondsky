@@ -232,8 +232,8 @@ test('home and login preload the same cacheable landscape', async () => {
   await once(server, 'listening');
   const base = `http://127.0.0.1:${server.address().port}`;
   try {
-    const [home, login, settings, script, original] = await Promise.all(
-      ['/', '/login', '/settings', '/portal.js', '/assets/mountain-gate-pixel.png'].map(path => fetch(base + path))
+    const [home, login, settings, script] = await Promise.all(
+      ['/', '/login', '/settings', '/portal.js'].map(path => fetch(base + path))
     );
     const preload = home.headers.get('link');
     assert.match(preload, /^<\/assets\/mountain-gate-pixel-v\d+\.jpg>; rel=preload; as=image/);
@@ -245,7 +245,7 @@ test('home and login preload the same cacheable landscape', async () => {
     assert.equal(image.status, 200);
     assert.equal(image.headers.get('content-type'), 'image/jpeg');
     assert.equal(image.headers.get('cache-control'), 'public, max-age=31536000, immutable');
-    assert.ok(Number(image.headers.get('content-length')) < Number(original.headers.get('content-length')) / 4);
+    assert.ok(Number(image.headers.get('content-length')) <= 224 * 1024, 'portal preload stays within its image byte budget');
   } finally {
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
