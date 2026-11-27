@@ -1,4 +1,4 @@
-"""Bind the original OVERGROWN raccoon to a game skeleton derived from its source weights."""
+"""Bind an OVERGROWN character to a game skeleton derived from its source weights."""
 import argparse
 from collections import defaultdict
 import json
@@ -12,8 +12,7 @@ from mathutils.kdtree import KDTree
 
 
 UP = Vector((0, 0, 1))
-PREFIX = "GEO-raccoon-"
-RIG = "Raccoon_"
+PART_PREFIXES = {"raccoon": "GEO-raccoon-", "hedgehog": "GEO-hhog-"}
 
 
 def source_joints(body):
@@ -30,9 +29,11 @@ def source_joints(body):
     return {name: total / weights[name] for name, total in sums.items()}
 
 
-def build_skeleton(collection, j, forward):
-    armature = bpy.data.armatures.new("OVERGROWN raccoon game bones")
-    rig = bpy.data.objects.new("OVERGROWN_raccoon_rig", armature)
+def build_skeleton(collection, j, forward, species):
+    armature = bpy.data.armatures.new(f"OVERGROWN {species} game bones")
+    rig = bpy.data.objects.new(f"OVERGROWN_{species}_rig", armature)
+    rig["bone_prefix"] = species.capitalize() + "_"
+    prefix = rig["bone_prefix"]
     collection.objects.link(rig)
     rig.show_in_front = True
     bpy.context.view_layer.objects.active = rig
@@ -40,21 +41,22 @@ def build_skeleton(collection, j, forward):
     bpy.ops.object.mode_set(mode="EDIT")
 
     def bone(name, head, tail, parent=None):
-        edit = armature.edit_bones.new(RIG + name)
+        edit = armature.edit_bones.new(prefix + name)
         edit.head, edit.tail = head, tail
         if parent:
-            edit.parent = armature.edit_bones[RIG + parent]
+            edit.parent = armature.edit_bones[prefix + parent]
 
     bone("Hips", j["Hips"], j["Spine"])
     bone("Spine", j["Spine"], j["Chest"], "Hips")
     bone("Chest", j["Chest"], j["Neck"], "Spine")
     bone("Head", j["Head_Base"], j["Head"], "Chest")
     bone("Jaw", j["Jaw"] - forward * .025, j["Jaw_Front"], "Head")
-    bone("Bag", j["Hips"] + Vector((-.09, -.06, .12)), j["Hips"] + Vector((-.1, -.07, .06)), "Hips")
-    tail = ("Tail_Root", "Tail1", "Tail2", "Tail3")
-    for i, group in enumerate(tail[:-1]):
-        bone(group, j[group], j[tail[i + 1]], tail[i - 1] if i else "Hips")
-    bone("Tail3", j["Tail3"], j["Tail3"] + (j["Tail3"] - j["Tail2"]) * .5, "Tail2")
+    if species == "raccoon":
+        bone("Bag", j["Hips"] + Vector((-.09, -.06, .12)), j["Hips"] + Vector((-.1, -.07, .06)), "Hips")
+        tail = ("Tail_Root", "Tail1", "Tail2", "Tail3")
+        for i, group in enumerate(tail[:-1]):
+            bone(group, j[group], j[tail[i + 1]], tail[i - 1] if i else "Hips")
+        bone("Tail3", j["Tail3"], j["Tail3"] + (j["Tail3"] - j["Tail2"]) * .5, "Tail2")
 
     for side in (".L", ".R"):
         shoulder = j["Shoulder" + side].lerp(j["UpperArm_1" + side], .48)
@@ -128,15 +130,18 @@ def transfer_weights(point, samples):
     return merged
 
 
-def bind_mesh(obj, rig, samples):
-    name = obj.name.removeprefix(PREFIX)
+def bind_mesh(obj, rig, samples, part_prefix):
+    name = obj.name.removeprefix(part_prefix)
+    prefix = rig["bone_prefix"]
     rigid = None
-    if name.startswith(("eye.", "highlight.", "teeth_upper")):
+    if name.startswith(("eye.", "highlight.", "eye_highlight.", "teeth_upper", "hat")):
         rigid = "Head"
     elif name.startswith(("teeth_lower", "tongue")):
         rigid = "Jaw"
     elif name != "satchel_strap" and (name.startswith("satchel") or name in ("backknob", "knobbie", "metal_ring")):
         rigid = "Bag"
+    elif name.startswith(("fur_spikes", "spikes_")):
+        rigid = "Spine"
     groups = {}
     original, transferred = 0, 0
     for vertex, weights in source_weights(obj):
@@ -153,7 +158,7 @@ def bind_mesh(obj, rig, samples):
             raise RuntimeError(f"Missing skin weight on {obj.name} vertex {vertex.index}")
         for bone, weight in influences:
             if bone not in groups:
-                groups[bone] = obj.vertex_groups.new(name=RIG + bone)
+                groups[bone] = obj.vertex_groups.new(name=prefix + bone)
             groups[bone].add([vertex.index], weight / total, "REPLACE")
     modifier = obj.modifiers.new("OVERGROWN game deformation", "ARMATURE")
     modifier.object = rig
@@ -163,10 +168,10 @@ def bind_mesh(obj, rig, samples):
     return {"vertices": len(obj.data.vertices), "mapped_source": original, "transferred": transferred, "rigid_bone": rigid}
 
 
-def sole_samples(body):
+def sole_samples(body, prefix):
     vertices = [(body.matrix_world @ v.co, v) for v in body.data.vertices]
     sole = min(point.z for point, _ in vertices)
-    groups = {g.index: g.name for g in body.vertex_groups if g.name.startswith(RIG)}
+    groups = {g.index: g.name for g in body.vertex_groups if g.name.startswith(prefix)}
     return [
         (point, [(groups[item.group], item.weight) for item in vertex.groups if item.group in groups])
         for point, vertex in vertices if point.z <= sole + .04
@@ -175,6 +180,7 @@ def sole_samples(body):
 
 def animate(rig, side, forward, contacts):
     bones = rig.pose.bones
+    prefix = rig["bone_prefix"]
     axes = {name: bone.bone.matrix_local.to_3x3().inverted() for name, bone in bones.items()}
     rest = {name: bone.bone.matrix_local.copy() for name, bone in bones.items()}
     inverse_rest = {name: matrix.inverted() for name, matrix in rest.items()}
@@ -193,8 +199,9 @@ def animate(rig, side, forward, contacts):
         return min(sum(weight * (deformation[name] @ point).z for name, weight in weights) for point, weights in contacts)
 
     def rotate(name, axis, angle):
-        bone = bones[RIG + name]
-        bone.rotation_quaternion @= Quaternion(axes[bone.name] @ axis, radians(angle))
+        bone = bones.get(prefix + name)
+        if bone:
+            bone.rotation_quaternion @= Quaternion(axes[bone.name] @ axis, radians(angle))
 
     def pose(action, phase):
         for bone in bones:
@@ -241,7 +248,7 @@ def animate(rig, side, forward, contacts):
         elif action == "Talk":
             rotate("Jaw", side, 9 * abs(sin(phase * 4 * pi)))
             rotate("Head", side, 5 * step)
-        root = bones[RIG + "Hips"]
+        root = bones[prefix + "Hips"]
         root.location = axes[root.name] @ (UP * motion)
         lift = .035 * step * step if action == "Run" else 0
         root.location += axes[root.name] @ (UP * (rest_floor + lift - grounded_height()))
@@ -255,12 +262,12 @@ def animate(rig, side, forward, contacts):
             pose(name, (frame - 1) / duration)
             for bone in bones:
                 bone.keyframe_insert(data_path="rotation_quaternion", frame=frame, group=bone.name)
-            bones[RIG + "Hips"].keyframe_insert(data_path="location", frame=frame, group=RIG + "Hips")
+            bones[prefix + "Hips"].keyframe_insert(data_path="location", frame=frame, group=prefix + "Hips")
         if duration % 2:
             pose(name, 1)
             for bone in bones:
                 bone.keyframe_insert(data_path="rotation_quaternion", frame=duration + 1, group=bone.name)
-            bones[RIG + "Hips"].keyframe_insert(data_path="location", frame=duration + 1, group=RIG + "Hips")
+            bones[prefix + "Hips"].keyframe_insert(data_path="location", frame=duration + 1, group=prefix + "Hips")
         data.action = None
         track = data.nla_tracks.new()
         track.name = name
@@ -272,13 +279,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("report", type=Path)
+    parser.add_argument("--species", choices=PART_PREFIXES, default="raccoon")
     args = parser.parse_args(sys.argv[sys.argv.index("--") + 1:])
     source = Path(bpy.data.filepath).resolve()
     output = args.output.resolve()
     if output == source or output.exists() or output.suffix != ".blend":
         parser.error("choose a new derived .blend output")
-    collection = bpy.data.collections["CH-raccoon"]
-    body = bpy.data.objects[PREFIX + "body"]
+    part_prefix = PART_PREFIXES[args.species]
+    collection = bpy.data.collections["CH-" + args.species]
+    body = bpy.data.objects[part_prefix + "body"]
     bpy.context.view_layer.update()
     joints = source_joints(body)
     forward = joints["Jaw_Front"] - joints["Head_Base"]
@@ -286,7 +295,7 @@ def main():
     forward.normalize()
     side = UP.cross(forward)
     bpy.ops.object.select_all(action="DESELECT")
-    rig = build_skeleton(collection, joints, forward)
+    rig = build_skeleton(collection, joints, forward, args.species)
     samples = sample_body(body)
     report = {"source": source.name, "output": output.name, "meshes": {}, "bones": len(rig.data.bones)}
     feet = []
@@ -294,17 +303,17 @@ def main():
     for obj in render_objects:
         if obj == rig:
             continue
-        if obj.type != "MESH" or obj.hide_render or not obj.name.startswith(PREFIX) or "_curve." in obj.name:
+        if obj.type != "MESH" or obj.hide_render or not obj.name.startswith(part_prefix) or "_curve." in obj.name:
             for owner in list(obj.users_collection):
                 if owner == collection or owner in collection.children_recursive:
                     owner.objects.unlink(obj)
             continue
-        if obj.name in (PREFIX + "body", PREFIX + "fur_paws"):
+        if obj.name in (part_prefix + "body", part_prefix + "fur_paws"):
             feet.extend((obj.matrix_world @ Vector(point)).z for point in obj.bound_box)
-        report["meshes"][obj.name] = bind_mesh(obj, rig, samples)
+        report["meshes"][obj.name] = bind_mesh(obj, rig, samples, part_prefix)
     heading = -pi / 2 - atan2(forward.y, forward.x)
     center = Vector((joints["Hips"].x, joints["Hips"].y, min(feet)))
-    contacts = sole_samples(body)
+    contacts = sole_samples(body, rig["bone_prefix"])
     rig.matrix_world = Matrix.Rotation(heading, 4, "Z") @ Matrix.Translation(-center)
     report["sole_samples"] = len(contacts)
     report["actions_frames"] = animate(rig, side, forward, contacts)

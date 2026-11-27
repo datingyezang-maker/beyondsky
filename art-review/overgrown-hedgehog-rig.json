@@ -1,0 +1,126 @@
+{
+  "source": "overgrown-hedgehog-game-groom.blend",
+  "output": "overgrown-hedgehog-grounded.blend",
+  "meshes": {
+    "GEO-hhog-fur_body": {
+      "vertices": 66816,
+      "mapped_source": 66816,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-hhog-fur_body-guides": {
+      "vertices": 1530,
+      "mapped_source": 0,
+      "transferred": 1530,
+      "rigid_bone": null
+    },
+    "GEO-hhog-fur_spikes-guides": {
+      "vertices": 850,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Spine"
+    },
+    "GEO-hhog-fur_spikes": {
+      "vertices": 166080,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Spine"
+    },
+    "GEO-hhog-hat_fuzz": {
+      "vertices": 35928,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-fur_paws": {
+      "vertices": 100368,
+      "mapped_source": 100368,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-hhog-fur_face": {
+      "vertices": 63936,
+      "mapped_source": 63936,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-hhog-hat_spikes": {
+      "vertices": 0,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-ears": {
+      "vertices": 0,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": null
+    },
+    "GEO-hhog-tongue": {
+      "vertices": 162,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Jaw"
+    },
+    "GEO-hhog-teeth_upper": {
+      "vertices": 456,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-teeth_lower": {
+      "vertices": 392,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Jaw"
+    },
+    "GEO-hhog-eye.L": {
+      "vertices": 610,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-eye_highlight.L": {
+      "vertices": 64,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-eye.R": {
+      "vertices": 610,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-body": {
+      "vertices": 22629,
+      "mapped_source": 6046,
+      "transferred": 16583,
+      "rigid_bone": null
+    },
+    "GEO-hhog-eye_highlight.R": {
+      "vertices": 64,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    },
+    "GEO-hhog-hat": {
+      "vertices": 45218,
+      "mapped_source": 0,
+      "transferred": 0,
+      "rigid_bone": "Head"
+    }
+  },
+  "bones": 17,
+  "sole_samples": 1240,
+  "actions_frames": {
+    "Idle": 60,
+    "Walk": 32,
+    "Run": 24,
+    "Turn": 27,
+    "Sit": 60,
+    "StandUp": 30,
+    "Greeting": 48,
+    "Talk": 45
+  }
+}

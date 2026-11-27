@@ -1,0 +1,45 @@
+{
+  "source": "overgrown-hedgehog.blend",
+  "output": "overgrown-hedgehog-game-groom.blend",
+  "groom": {
+    "GEO-hhog-fur_body": {
+      "source_strands": 4175,
+      "retained_strands": 1392,
+      "color_min": 0.0,
+      "color_max": 0.49102088809013367,
+      "source_normals": 66816
+    },
+    "GEO-hhog-fur_face": {
+      "source_strands": 1775,
+      "retained_strands": 888,
+      "color_min": 0.0,
+      "color_max": 0.49102088809013367,
+      "source_normals": 63936
+    },
+    "GEO-hhog-fur_paws": {
+      "source_strands": 4182,
+      "retained_strands": 1394,
+      "color_min": 0.0,
+      "color_max": 0.2345505952835083,
+      "source_normals": 100368
+    },
+    "GEO-hhog-fur_spikes": {
+      "source_strands": 7680,
+      "retained_strands": 3841,
+      "color_min": 0.0,
+      "color_max": 0.17464745044708252,
+      "source_normals": 166080
+    },
+    "GEO-hhog-hat": {
+      "vertices": 45218,
+      "color_min": 0.002731743035838008,
+      "color_max": 0.3185468316078186
+    },
+    "GEO-hhog-hat_fuzz": {
+      "vertices": 35928,
+      "color_min": 0.0,
+      "color_max": 0.3185468316078186,
+      "source_normals": 35928
+    }
+  }
+}

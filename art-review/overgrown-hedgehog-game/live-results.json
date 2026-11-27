@@ -1,0 +1,14 @@
+{
+  "registration": true,
+  "character": true,
+  "webglEntries": [
+    "world",
+    "wish",
+    "break",
+    "calm"
+  ],
+  "playerModel": "overgrown-hedgehog",
+  "walkingDetected": true,
+  "seasonPreview": true,
+  "immersive": true
+}

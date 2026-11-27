@@ -12,9 +12,10 @@
 | DONE | 浣熊原着色颜色烘焙与浏览器 GLB 四视角试验 | 保留原始三维毛束和源法线，嵌入眼睛与法线贴图，验证 Draco 解码 |
 | DONE | 浣熊源网格补绑与八个动作的独立浏览器验证 | 22 根骨骼，26 个蒙皮网格，八个动作均实际带动顶点 |
 | DOING | 浣熊原版毛发色调、毛束密度和游戏动作适配 | 浏览器近景偏暗，毛束边缘较硬。待验证场景中动作切换、落脚和性能 |
-| TODO | 刺猬原版毛发、刺、帽子材质转换及源网格补绑 | 依赖、非零权重和原版参考已核对 |
+| DONE | 刺猬原版毛发、刺、帽子转换、补绑与浏览器动作验证 | 原版着色烘焙，17 根骨骼，八个动作及四视角 WebGL 实拍 |
 | DONE | 原版浣熊接入共用玩家渲染入口 | 角色编辑默认选择浣熊，四种实机入口加载同一 GLB，主世界键盘行走和日夜近景 |
-| TODO | 官方角色接入全场景 NPC 与刺猬玩家选项 | 玩家浣熊已接入。待刺猬材质、骨骼及 NPC 用细节层级 |
+| DONE | 原版刺猬接入共用玩家渲染入口 | 可在角色编辑选择，四种实机入口及键盘行走验证 |
+| TODO | 官方角色接入全场景 NPC | 两个玩家模型可运行。待验证 NPC 细节层级和远距离动画预算 |
 | TODO | OVERGROWN 环境资源的提取、减面与材质适配 | 角色和环境各自维护来源及校验 |
 | TODO | 批量增量导出、贴图与 LOD、模型索引、授权校验 | Three.js 与 Babylon.js 同资产实测 |
 | DONE | 主世界四桥实时石拱和坡面法线 | 3f8b2ce，日夜截图及 GLB 回归 |
@@ -161,3 +162,5 @@ Blender 5.3 后台只读追加 `CH-raccoon` 和 `CH-hedgehog`。独立工程 `ar
 - Edge 通过 `node scripts/capture-gallery.mjs art-review/overgrown-raccoon-motion --character-glb=runtime/asset-preview/overgrown-raccoon-grounded.glb --animate-character` 逐个播放动作并测量实际顶点位置。九张视图都检测到蒙皮变形。非跑步采样姿势的身体最低点距根原点约 0.0035–0.0038 模型单位，跑步腾空采样约 0.0356。左肘原毛束改为跟随前臂骨骼，侧视确认贴回肘部。[动作截图及数据](./art-review/overgrown-raccoon-motion)
 - `public/assets/models/overgrown-raccoon.glb` 已通过共用玩家加载器接入。新建角色默认选浣熊，现有角色可在外观页切换，原外观 JSON 存储角色选择。运行时共用几何与纹理，每位玩家各自持有骨架和动作播放器。Draco 解码和模型文件均由本地服务器提供。
 - 隔离账号的 Edge 实机验证覆盖主世界、许愿树庭院、商K·摸鱼厅与静心堂试玩。主世界按键触发行走并保存同机位日夜近景。账号回归检验另一个玩家可见浣熊外形标识，重启后可读。实际画面里的浣熊仍偏暗，游戏中端到端的多人画面、移动端性能、喝咖啡专用动作、NPC LOD 和全场景验收仍待继续。[四入口与日夜实拍](./art-review/overgrown-raccoon-game)
+- 从刺猬源工程保留 3,841 束三维背刺和 3,674 束身体、脸与四肢毛发，原针织帽和帽绒保留完整网格。烘焙源基础色，导出身体颜色、虹膜和针织法线贴图。共用工具按刺猬源权重补建 17 根骨骼，14 个蒙皮网格，8 个动作。正式 GLB 10,008,984 字节、761,149 个三角面。[烘焙](./art-review/overgrown-hedgehog-groom.json) · [骨架](./art-review/overgrown-hedgehog-rig.json) · [浏览器动作](./art-review/overgrown-hedgehog-motion/preview-results.json)
+- 刺猬可在角色编辑选择，已通过隔离 Edge 的主世界、许愿树庭院、商K·摸鱼厅、静心堂试玩出场和主世界键盘行走验证。静心堂试玩保留游客身份，登录后可沿用已选原版角色。刺猬游戏画面仍比 Blender 近景更暗。[原版背面](./art-review/overgrown-source/hedgehog-rear.png) · [GLB 四视角](./art-review/overgrown-hedgehog-webgl) · [四入口与日夜实拍](./art-review/overgrown-hedgehog-game)

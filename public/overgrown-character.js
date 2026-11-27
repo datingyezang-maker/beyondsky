@@ -3,24 +3,30 @@ import { GLTFLoader } from './vendor/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from './vendor/addons/loaders/DRACOLoader.js';
 import { clone } from './vendor/addons/utils/SkeletonUtils.js';
 
-const modelURL = new URL('./assets/models/overgrown-raccoon.glb', import.meta.url).href;
-let raccoon;
+const heights = {raccoon:2.3, hedgehog:1.85};
+const characters = new Map();
 
-function loadRaccoon() {
-  if (!raccoon) {
+export function hasOvergrownCharacter(species) {
+  return Object.hasOwn(heights, species);
+}
+
+function loadCharacter(species) {
+  if (!characters.has(species)) {
+    const modelURL = new URL(`./assets/models/overgrown-${species}.glb`, import.meta.url).href;
     const draco = new DRACOLoader().setDecoderPath(new URL('./vendor/draco/', import.meta.url).href);
     const promise = new GLTFLoader().setDRACOLoader(draco).loadAsync(modelURL).then(({scene, animations}) => {
       const bounds = new THREE.Box3().setFromObject(scene);
-      return {scene, animations, scale: 2.3 / (bounds.max.y - bounds.min.y)};
+      return {scene, animations, scale: heights[species] / (bounds.max.y - bounds.min.y)};
     }).finally(() => draco.dispose());
-    raccoon = promise;
-    promise.catch(() => { if (raccoon === promise) raccoon = undefined; });
+    characters.set(species, promise);
+    promise.catch(() => { if (characters.get(species) === promise) characters.delete(species); });
   }
-  return raccoon;
+  return characters.get(species);
 }
 
-export async function createOvergrownRaccoon() {
-  const {scene, animations, scale} = await loadRaccoon();
+export async function createOvergrownCharacter(species) {
+  if (!hasOvergrownCharacter(species)) throw new Error('Unknown OVERGROWN character: ' + species);
+  const {scene, animations, scale} = await loadCharacter(species);
   const model = new THREE.Group();
   const figure = clone(scene);
   figure.scale.setScalar(scale);

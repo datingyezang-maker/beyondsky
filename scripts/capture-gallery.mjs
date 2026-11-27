@@ -10,6 +10,9 @@ const root = process.env.BEYOND_CAPTURE_PUBLIC || fileURLToPath(new URL('../publ
 const output = path.resolve(process.argv[2] || 'art-review');
 const browser = process.env.BROWSER_EXE || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 const characterGlb = process.argv.find(arg => arg.startsWith('--character-glb='))?.slice(16);
+const characterSpecies = process.argv.find(arg => arg.startsWith('--character-species='))?.split('=')[1] ?? 'raccoon';
+const characterPrefix = {raccoon:'GEO-raccoon-', hedgehog:'GEO-hhog-'}[characterSpecies];
+if (typeof characterPrefix !== 'string') throw Error('Unknown character species ' + characterSpecies);
 const threeAddons = new URL('../node_modules/three/examples/jsm/', import.meta.url);
 const characterPage = `<!doctype html><style>*{margin:0}canvas{display:block;width:100vw;height:100vh}</style><script type="module">
 import * as THREE from '/vendor/three.module.js';
@@ -24,11 +27,12 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x454944);
 scene.add(character);
 character.updateMatrixWorld(true);
-const body = character.getObjectByName('GEO-raccoon-body');
+const prefix = ${JSON.stringify(characterPrefix)};
+const body = character.getObjectByName(prefix + 'body');
 const center = new THREE.Box3().setFromObject(body).getCenter(new THREE.Vector3());
 const forward = new THREE.Vector3();
 for (const side of ['L', 'R']) {
-  const eye = character.getObjectByName(THREE.PropertyBinding.sanitizeNodeName('GEO-raccoon-eye.' + side));
+  const eye = character.getObjectByName(THREE.PropertyBinding.sanitizeNodeName(prefix + 'eye.' + side));
   forward.add(new THREE.Box3().setFromObject(eye).getCenter(new THREE.Vector3()));
 }
 forward.multiplyScalar(.5).sub(center).setY(0).normalize();
@@ -220,17 +224,18 @@ try {
       views.push({...shot, ...result.value});
       const {data} = await call('Page.captureScreenshot', {format:'png'});
       const name = shot.clip ? shot.clip.toLowerCase() + '-' + shot.angle : shot.angle;
-      await writeFile(path.join(output, 'raccoon-' + name + '.png'), Buffer.from(data, 'base64'));
+      await writeFile(path.join(output, characterSpecies + '-' + name + '.png'), Buffer.from(data, 'base64'));
     }
     await writeFile(path.join(output, 'preview-results.json'), JSON.stringify({asset:path.basename(characterGlb), views}, null, 2) + '\n');
   }
   if (live) {
-    const official = process.argv.includes('--official-raccoon');
+    const official = ['raccoon', 'hedgehog'].find(species => process.argv.includes('--official-' + species));
+    const playerModel = official && 'overgrown-' + official;
     const base='http://127.0.0.1:'+server.address().port;
     const registration = await fetch(base+'/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:'street_review',password:'Local-art-review-only-2026'})});
     if(!registration.ok) throw Error('Test registration failed: '+registration.status);
     const cookie=registration.headers.get('set-cookie').split(';')[0];
-    const role=await fetch(base+'/api/characters',{method:'POST',headers:{'Content-Type':'application/json',cookie},body:JSON.stringify({name:'溪亭',avatar:{style:'short',outfit:'#527a85',...(official ? {species:'raccoon'} : {})}})});
+    const role=await fetch(base+'/api/characters',{method:'POST',headers:{'Content-Type':'application/json',cookie},body:JSON.stringify({name:'溪亭',avatar:{style:'short',outfit:'#527a85',...(official ? {species:official} : {})}})});
     if(!role.ok) throw Error('Test character failed: '+role.status);
     const split=cookie.indexOf('=');
     await call('Network.setCookie',{url:base,name:cookie.slice(0,split),value:cookie.slice(split+1)});
@@ -272,7 +277,7 @@ try {
       await call('Page.navigate',{url:base+'/play.html'+suffix});
       let ready=false;
       const readyExpression = "document.body.classList.contains('is-3d') && location.search==="+JSON.stringify(suffix)
-        + (official ? " && Boolean(document.querySelector('canvas[data-player-model=overgrown-raccoon][data-player-pose=Idle]'))" : '');
+        + (official ? ` && Boolean(document.querySelector('canvas[data-player-model=${playerModel}][data-player-pose=Idle]'))` : '');
       for(let i=0;i<120&&!ready;i++){await delay(250);ready=await evaluate(readyExpression);}
       if(!ready) throw Error('Game entry failed for '+venue);
       if(venue==='world'){
@@ -301,7 +306,7 @@ try {
             await call('Input.dispatchKeyEvent', {type:'keyUp',key,code:keyCode,windowsVirtualKeyCode:code});
             if (walkingDetected) break;
           }
-          if (!walkingDetected) throw Error('Keyboard input did not activate the official raccoon walking animation');
+          if (!walkingDetected) throw Error('Keyboard input did not activate the official walking animation');
           await evaluate("document.querySelector('#locate-player').click(); document.querySelector('#portrait-button').click()");
           await delay(450);
         }
@@ -316,7 +321,7 @@ try {
       }
       passed.push(venue);
     }
-    await writeFile(path.join(output,'live-results.json'),JSON.stringify({registration:true,character:true,webglEntries:passed,...(editSpecies ? { editorSpecies: 'rabbit' } : {}),...(official ? {playerModel:'overgrown-raccoon',walkingDetected} : {}),seasonPreview:true,immersive:true},null,2));
+    await writeFile(path.join(output,'live-results.json'),JSON.stringify({registration:true,character:true,webglEntries:passed,...(editSpecies ? { editorSpecies: 'rabbit' } : {}),...(official ? {playerModel,walkingDetected} : {}),seasonPreview:true,immersive:true},null,2));
   }
   const matrix=process.argv.includes('--matrix');
   const venues=process.argv.includes('--venues');

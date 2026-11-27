@@ -3,8 +3,10 @@ export const animalCoats = {
   rabbit: { fur: '#c8b7a4', cream: '#eee1cc', ear: '#a59280', lining: '#b9878b' },
 };
 
+export const overgrownSpecies = ['raccoon', 'hedgehog'];
+
 export function normalizeAvatarSpecies(value) {
-  return typeof value === 'string' && (value === 'raccoon' || Object.hasOwn(animalCoats, value)) ? value : 'human';
+  return typeof value === 'string' && (overgrownSpecies.includes(value) || Object.hasOwn(animalCoats, value)) ? value : 'human';
 }
 
 export function addAnimalHead(piece, head, species, coat, color) {

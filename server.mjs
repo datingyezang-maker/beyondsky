@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
-import { normalizeAvatarSpecies } from './public/animal-resident.js';
+import { normalizeAvatarSpecies, overgrownSpecies } from './public/animal-resident.js';
 import { accountStore } from './accounts.mjs';
 import { createMysqlRepository, loadLocalEnv, databaseError } from './database.mjs';
 import { seasonAt } from './public/seasons.js';
@@ -219,7 +219,9 @@ export function createApp({ dataDir = path.resolve('data'), allowGuests = false,
         const trial = data.trial === 'calm';
         const breakHall = !trial && data.venue === 'break';
         const wishGrove = !trial && data.venue === 'wish';
-        const user = trial ? null : await accounts.current(req);
+        const account = accounts.current(req);
+        const signedIn = await (trial ? account.catch(() => null) : account);
+        const user = trial ? null : signedIn;
         if (!user && !allowGuests && !trial) fail('请先登录天外天', 401);
         const character = user?.characters.find(c => c.id === (data.characterId || user.activeCharacterId));
         if (user && !character) fail('请先创建并选择角色', 409);
@@ -244,7 +246,13 @@ export function createApp({ dataDir = path.resolve('data'), allowGuests = false,
           }
         }
         const guestName = trial ? (activeRoom.people.size ? '同游来客' : '山间来客') : '山间来客';
-        const p = { id: randomUUID(), token: randomBytes(24).toString('hex'), accountId: user?.id, characterId: character?.id, name: character?.name || (trial ? guestName : String(data.name || guestName).trim().slice(0, 12) || guestName), room: roomName, roomKey, trial, breakHall, seatId: null, seatedAt: null, avatar: appearance(character?.avatar || (trial ? { species: 'raccoon', outfit: activeRoom.people.size ? '#a37978' : '#709d99' } : data.avatar)), ...spawn, action: 'idle', lastAction: 0, stream: null,
+        let guestAvatar = data.avatar;
+        if (trial) {
+          // The private trial can reuse the selected model while keeping its guest identity.
+          const selected = signedIn?.characters.find(role => role.id === signedIn.activeCharacterId)?.avatar?.species;
+          guestAvatar = { species: overgrownSpecies.includes(selected) ? selected : 'raccoon', outfit: activeRoom.people.size ? '#a37978' : '#709d99' };
+        }
+        const p = { id: randomUUID(), token: randomBytes(24).toString('hex'), accountId: user?.id, characterId: character?.id, name: character?.name || (trial ? guestName : String(data.name || guestName).trim().slice(0, 12) || guestName), room: roomName, roomKey, trial, breakHall, seatId: null, seatedAt: null, avatar: appearance(character?.avatar || guestAvatar), ...spawn, action: 'idle', lastAction: 0, stream: null,
           sync: { cursor: 0, events: [], timer: null, connected: false, wake: null } };
         p.wishGrove = wishGrove;
         p.activity = { username: user?.username ?? null, device: deviceType(req.headers, data.touchScreen), joinedAt: Date.now() };

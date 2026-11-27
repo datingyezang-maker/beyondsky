@@ -28,7 +28,10 @@ test('accounts persist; roles belong to users; sessions, settings and password r
     assert.equal(joined.body.self.avatar.species, 'raccoon');
     const bobRole = await call('/api/characters', { name: 'Bob', avatar: { species: ['rabbit'] } }, bob.cookie);
     assert.equal(bobRole.body.character.avatar.species, 'human');
+    const hedgehog = await call('/api/characters/' + bobRole.body.character.id, { avatar: { species: 'hedgehog' } }, bob.cookie);
+    assert.equal(hedgehog.body.character.avatar.species, 'hedgehog');
     const bobJoined = await call('/api/join', {}, bob.cookie);
+    assert.equal(bobJoined.body.self.avatar.species, 'hedgehog');
     assert.equal(bobJoined.body.people.find(person => person.name === 'Alice').avatar.species, 'raccoon');
     await call('/api/leave', {}, bob.cookie, { Authorization: 'Bearer ' + bobJoined.body.token });
     assert.equal((await call('/api/action', { type: 'emote', action: 'wave' }, bob.cookie, { Authorization: 'Bearer ' + joined.body.token })).status, 401);

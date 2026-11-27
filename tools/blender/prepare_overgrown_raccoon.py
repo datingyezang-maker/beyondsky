@@ -13,7 +13,7 @@ FUR_SHADER = "Fur Hedgehog-mesh"
 BAKED_COLOR = "Overgrown groom color"
 
 
-def fur_islands(mesh):
+def fur_islands(mesh, strand_sizes=(72,)):
     edges = np.empty((len(mesh.edges), 2), dtype=np.int32)
     mesh.edges.foreach_get("vertices", edges.ravel())
     first, second = edges.T.copy()
@@ -27,14 +27,14 @@ def fur_islands(mesh):
             break
         labels = joined
     roots, components, sizes = np.unique(labels, return_inverse=True, return_counts=True)
-    if set(sizes) != {1, 72}:
+    if not set(sizes).issubset({1, *strand_sizes}):
         raise ValueError(f"Unexpected strand topology in {mesh.name}: {np.unique(sizes)}")
     return roots, components, sizes
 
 
-def retain_strands(obj, stride):
+def retain_strands(obj, stride, strand_sizes=(72,)):
     mesh = obj.data
-    roots, components, sizes = fur_islands(mesh)
+    roots, components, sizes = fur_islands(mesh, strand_sizes)
     co = np.empty((len(mesh.vertices), 3), dtype=np.float32)
     mesh.vertices.foreach_get("co", co.ravel())
     # Sort roots in coarse spatial cells to spread the retained strands across the groom.
@@ -78,7 +78,7 @@ def material_output(tree, shader):
     tree.links.new(shader, output.inputs["Surface"])
 
 
-def bake_groom_color(obj, bake_material):
+def bake_groom_color(obj, bake_material, source_name=FUR_SHADER, *, allow_uniform=False):
     mesh = obj.data
     # The baked result uses an explicit glTF-compatible color attribute.
     color = mesh.color_attributes.new(BAKED_COLOR, "BYTE_COLOR", "CORNER")
@@ -86,7 +86,7 @@ def bake_groom_color(obj, bake_material):
     mesh.color_attributes.render_color_index = mesh.color_attributes.find(color.name)
     slots = [slot.material for slot in obj.material_slots]
     for slot in obj.material_slots:
-        if slot.material and slot.material.name == FUR_SHADER:
+        if slot.material and slot.material.name == source_name:
             slot.material = bake_material
 
     bpy.ops.object.select_all(action="DESELECT")
@@ -99,7 +99,7 @@ def bake_groom_color(obj, bake_material):
         slot.material = material
     values = np.empty((len(color.data), 4), dtype=np.float32)
     color.data.foreach_get("color", values.ravel())
-    if np.std(values[:, :3]) < 0.005:
+    if values[:, :3].max() <= 0 or (not allow_uniform and np.std(values[:, :3]) < 0.005):
         raise RuntimeError(f"The original groom color did not bake on {obj.name}")
     return {"color_min": float(values[:, :3].min()), "color_max": float(values[:, :3].max())}
 
@@ -118,10 +118,10 @@ def retain_groom_normals(obj):
     return int(np.count_nonzero(valid))
 
 
-def groom_bake_material(source):
+def groom_bake_material(source, surface_node="Group"):
     material = source.copy()
     tree = material.node_tree
-    group = next(node for node in tree.nodes if node.type == "GROUP" and "Result" in node.inputs and "BSDF" in node.outputs)
+    group = tree.nodes[surface_node]
     group.node_tree = group.node_tree.copy()
     surface = group.node_tree
     gouache = surface.nodes["SH-gouache_shader"]
@@ -136,6 +136,8 @@ def groom_bake_material(source):
         group_tree.links.new(socket or gouache.outputs[BAKED_COLOR], output.inputs[BAKED_COLOR])
     emission = tree.nodes.new("ShaderNodeEmission")
     tree.links.new(group.outputs[BAKED_COLOR], emission.inputs["Color"])
+    for output in [node for node in tree.nodes if node.type == "OUTPUT_MATERIAL"]:
+        tree.nodes.remove(output)
     material_output(tree, emission.outputs[0])
     return material
 

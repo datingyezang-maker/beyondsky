@@ -2,7 +2,7 @@ import { daylightAt } from './daylight.js';
 import * as THREE from './vendor/three.module.js';
 import { OrbitControls } from './vendor/addons/controls/OrbitControls.js';
 import { createChibiCharacter as createCharacter, createChibiGeometry, poseCharacter } from './chibi-character.js';
-import { createOvergrownRaccoon } from './overgrown-character.js';
+import { createOvergrownCharacter, hasOvergrownCharacter } from './overgrown-character.js';
 import { toWorld, toNetwork, walkable, findPath, nearestWalkable, canMoveStraight, advanceRoute, WALK_SPEED } from './navigation.js';
 import { WORLD, LANDMARKS, mainGroundHeight, terrainHeight } from './world-layout.js';
 import { islandContains } from './mountain-terrain.js';
@@ -826,9 +826,10 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
       actor = { model, avatar, setSilhouette, shadow: addContactShadow(model), path: [],
         target, action: person.action, seat, poseHeight: .04, floor: interior ? 0 : mainGroundHeight(target) };
       actors.set(person.id, actor);
-      if (avatar?.species === 'raccoon') {
+      if (hasOvergrownCharacter(avatar?.species)) {
         const entry = actor;
-        void createOvergrownRaccoon().then(figure => {
+        const species = avatar.species;
+        void createOvergrownCharacter(species).then(figure => {
           if (disposed || actors.get(person.id) !== entry) { figure.dispose(); return; }
           const current = entry.model;
           figure.model.position.copy(current.position);
@@ -841,8 +842,8 @@ export async function initWorld({ container, onMove, onPerson, onWildlife, onRea
           entry.figure = figure;
           entry.poseHeight = 0;
           entry.setSilhouette = sceneryVisibility && person.id === selfId ? addOccludedAvatarSilhouette(figure.model) : null;
-          if (person.id === selfId) renderer.domElement.dataset.playerModel = 'overgrown-raccoon';
-        }).catch(error => console.warn('OVERGROWN raccoon asset failed', error));
+          if (person.id === selfId) renderer.domElement.dataset.playerModel = 'overgrown-' + species;
+        }).catch(error => console.warn('OVERGROWN character asset failed', error));
       }
     } else if (Math.hypot(actor.target.x - target.x, actor.target.z - target.z) > .00001 || actor.seat !== seat) {
       const start = actor.model.position;
@@ -916,13 +917,13 @@ export function createPortrait(container, appearance) {
   container.classList.add('has-portrait'); container.prepend(renderer.domElement); const controls = new OrbitControls(camera, renderer.domElement); controls.target.set(0, 1.1, 0); controls.enablePan = false; controls.enableZoom = false; controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1;
   const observer = new ResizeObserver(() => { const w = container.clientWidth, h = Math.max(200, container.clientHeight - 28); camera.aspect = w / h; camera.updateProjectionMatrix(); renderer.setDrawingBufferSize(w, h, .86); }); observer.observe(container);
   let active = true, frameId, last = performance.now(), figure;
-  if (appearance?.species === 'raccoon') {
-    void createOvergrownRaccoon().then(loaded => {
+  if (hasOvergrownCharacter(appearance?.species)) {
+    void createOvergrownCharacter(appearance.species).then(loaded => {
       if (!active) { loaded.dispose(); return; }
       figure = loaded;
       scene.remove(model);
       scene.add(figure.model);
-    }).catch(error => console.warn('OVERGROWN raccoon portrait failed', error));
+    }).catch(error => console.warn('OVERGROWN character portrait failed', error));
   }
   function draw(now) {
     frameId = requestAnimationFrame(draw);
