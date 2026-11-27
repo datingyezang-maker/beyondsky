@@ -1,9 +1,10 @@
+import { normalizeAvatarSpecies } from './animal-resident.js';
 import { avatarIcon } from './avatar-icon.js';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
 const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let user = null, mode = 'login', previewDispose, photoURL, toastTimer, editorEpoch = 0;
 const adminRequested = new URLSearchParams(location.search).get('next') === 'admin';
-const defaults = { hair: '#504237', outfit: '#709d99', skin: '#f7d6bd', style: 'bob', accessory: 'none' };
+const defaults = { species: 'human', hair: '#504237', outfit: '#709d99', skin: '#f7d6bd', style: 'bob', accessory: 'none' };
 async function request(route, data) { const r = await fetch(route, { method: data === undefined ? 'GET' : 'POST', headers: data === undefined ? {} : {'Content-Type':'application/json'}, body: data === undefined ? undefined : JSON.stringify(data), signal: AbortSignal.timeout(12000) }); const result = await r.json(); if (!r.ok) { if (r.status === 401 && !['/api/login','/api/register'].includes(route)) location.replace('/login'); throw Error(result.error || '操作暂时未能完成'); } return result; }
 function toast(message) { $('#portal-toast').textContent = message; $('#portal-toast').hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#portal-toast').hidden = true, 4000); }
 function activeCharacter() { return user.characters.find(c => c.id === user.activeCharacterId) || user.characters[0]; }
@@ -56,11 +57,24 @@ function characters() {
 function editCharacter(character, trigger) {
   const epoch = ++editorEpoch;
   previewDispose?.();previewDispose=null;if(photoURL){URL.revokeObjectURL(photoURL);photoURL=null;}
-  const a=structuredClone(character?.avatar||defaults), editor=$('#character-editor');
-  editor.innerHTML=`<section class="editor"><div class="panel-heading"><h2 class="editor-title">${character?'调整角色 · '+esc(character.name):'创建一位山间来客'}</h2><button class="panel-close" id="editor-close" type="button" aria-label="关闭角色编辑">×</button></div><form id="character-form"><div class="editor-layout"><div class="editor-preview" id="editor-preview">${avatarIcon(a,'角色预览')}</div><div><label class="field"><span>角色名字</span><input id="character-name" maxlength="12" required placeholder="怎么称呼山间的你？" value="${esc(character?.name||'')}"></label><label class="field"><span>发型</span><select id="character-style"><option value="short">清爽短发</option><option value="bob">轻盈齐发</option><option value="long">柔软长发</option></select></label>${[['hair','发色'],['outfit','衣裳颜色'],['skin','肤色']].map(([k,n])=>`<label class="field"><span>${n}</span><div class="color-row"><input type="color" id="color-${k}" value="${a[k]}" aria-label="${n}"><div class="swatches">${(k==='hair'?['#393446','#654b3e','#a3876a','#d9d5c4']:k==='skin'?['#f7d6bd','#e9bd9b','#cf9c78','#795642']:['#709d99','#a5b77d','#c58d91','#8d92b5']).map(c=>`<button type="button" class="swatch" data-color="${k}" data-value="${c}" style="--color:${c}" aria-label="${n} ${c}"></button>`).join('')}</div></div></label>`).join('')}<label class="field"><span>小配饰</span><select id="character-accessory"><option value="none">自然</option><option value="glasses">眼镜</option><option value="flower">小花</option></select></label><label class="field photo-upload"><span>可选：用全身照参考衣裳配色</span><input type="file" id="character-photo" accept="image/png,image/jpeg,image/webp"><small>仅本机预览与取色，最大 8 MB；尚未接入 AI 生成人物。</small></label><div class="upload-note" id="photo-note"></div></div></div><div class="form-error" id="character-error" role="alert"></div><div class="editor-actions"><button type="button" class="secondary" id="editor-cancel">取消</button><button class="primary" id="character-save">${character?'保存角色':'创建角色'}</button></div></form></section>`;
+  const a={...defaults,...character?.avatar}, editor=$('#character-editor');
+  a.species = normalizeAvatarSpecies(a.species);
+  editor.innerHTML=`<section class="editor"><div class="panel-heading"><h2 class="editor-title">${character?'调整角色 · '+esc(character.name):'创建一位山间来客'}</h2><button class="panel-close" id="editor-close" type="button" aria-label="关闭角色编辑">×</button></div><form id="character-form"><div class="editor-layout"><div class="editor-preview" id="editor-preview">${avatarIcon(a,'角色预览')}</div><div><label class="field"><span>角色名字</span><input id="character-name" maxlength="12" required placeholder="怎么称呼山间的你？" value="${esc(character?.name||'')}"></label><label class="field"><span>外形</span><select id="character-species"><option value="human">人形</option><option value="fox">狐狸</option><option value="rabbit">兔子</option></select></label><label class="field"><span>发型</span><select id="character-style"><option value="short">清爽短发</option><option value="bob">轻盈齐发</option><option value="long">柔软长发</option></select></label>${[['hair','发色'],['outfit','衣裳颜色'],['skin','肤色']].map(([k,n])=>`<label class="field"><span>${n}</span><div class="color-row"><input type="color" id="color-${k}" value="${a[k]}" aria-label="${n}"><div class="swatches">${(k==='hair'?['#393446','#654b3e','#a3876a','#d9d5c4']:k==='skin'?['#f7d6bd','#e9bd9b','#cf9c78','#795642']:['#709d99','#a5b77d','#c58d91','#8d92b5']).map(c=>`<button type="button" class="swatch" data-color="${k}" data-value="${c}" style="--color:${c}" aria-label="${n} ${c}"></button>`).join('')}</div></div></label>`).join('')}<label class="field"><span>小配饰</span><select id="character-accessory"><option value="none">自然</option><option value="glasses">眼镜</option><option value="flower">小花</option></select></label><label class="field photo-upload"><span>可选：用全身照参考衣裳配色</span><input type="file" id="character-photo" accept="image/png,image/jpeg,image/webp"><small>仅本机预览与取色，最大 8 MB；尚未接入 AI 生成人物。</small></label><div class="upload-note" id="photo-note"></div></div></div><div class="form-error" id="character-error" role="alert"></div><div class="editor-actions"><button type="button" class="secondary" id="editor-cancel">取消</button><button class="primary" id="character-save">${character?'保存角色':'创建角色'}</button></div></form></section>`;
+  $('#character-species').value = a.species;
   $('#character-style').value=a.style;$('#character-accessory').value=a.accessory;
+  const humanFields = ['character-style','color-hair','color-skin','character-accessory']
+    .map(id => $('#' + id).closest('.field'));
+  const updateAppearanceFields = () => {
+    for (const field of humanFields) field.style.display = a.species === 'human' ? '' : 'none';
+  };
+  updateAppearanceFields();
   let factory=null; const refresh=()=>{previewDispose?.();previewDispose=null;const p=$('#editor-preview');p.innerHTML=avatarIcon(a,'角色预览');if(factory)try{previewDispose=factory(p,a);}catch{p.classList.remove('has-portrait');}};
 
+  $('#character-species').onchange = event => {
+    a.species = normalizeAvatarSpecies(event.target.value);
+    updateAppearanceFields();
+    refresh();
+  };
   for(const k of ['hair','outfit','skin'])$('#color-'+k).oninput=e=>{a[k]=e.target.value;refresh();};
   $$('[data-color]').forEach(b=>b.onclick=()=>{a[b.dataset.color]=b.dataset.value;$('#color-'+b.dataset.color).value=b.dataset.value;refresh();});
   $('#character-style').onchange=e=>{a.style=e.target.value;refresh();};$('#character-accessory').onchange=e=>{a.accessory=e.target.value;refresh();};

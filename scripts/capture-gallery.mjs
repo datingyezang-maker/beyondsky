@@ -99,13 +99,45 @@ try {
     const split=cookie.indexOf('=');
     await call('Network.setCookie',{url:base,name:cookie.slice(0,split),value:cookie.slice(split+1)});
     const evaluate=async expression=>(await call('Runtime.evaluate',{expression,returnByValue:true})).result.value;
+    const editSpecies = process.argv.includes('--edit-species');
+    if (editSpecies) {
+      await call('Page.navigate',{url:base+'/characters?new=1'});
+      let ready = false;
+      for (let i = 0; i < 120 && !ready; i++) {
+        await delay(250);
+        ready = await evaluate("Boolean(document.querySelector('#character-species'))");
+      }
+      if (!ready) throw Error('Character editor did not open');
+      await evaluate(`(() => {
+        const species = document.querySelector('#character-species');
+        species.value = 'rabbit';
+        species.dispatchEvent(new Event('change', { bubbles: true }));
+        document.querySelector('#character-name').value = '兔子旅人';
+      })()`);
+      if (!await evaluate("getComputedStyle(document.querySelector('#character-style').closest('.field')).display === 'none'"))
+        throw Error('Human-only controls were not hidden');
+      await delay(800);
+      const {data} = await call('Page.captureScreenshot',{format:'png'});
+      await writeFile(path.join(output,'character-editor-rabbit.png'),Buffer.from(data,'base64'));
+      await evaluate("document.querySelector('#character-form').requestSubmit()");
+      let saved = false;
+      for (let i = 0; i < 120 && !saved; i++) {
+        await delay(250);
+        const account = await fetch(base+'/api/account',{headers:{cookie}});
+        const result = await account.json();
+        saved = result.user?.characters.some(role => role.id === result.user.activeCharacterId && role.avatar.species === 'rabbit');
+      }
+      if (!saved) throw Error('Rabbit appearance was not persisted by the editor');
+    }
     const passed=[];
-    for (const [venue,suffix] of [['world',''],['wish','?venue=wish'],['break','?venue=break'],['calm','?trial=calm']]) {
+    const liveVenues = editSpecies ? [['world','']] : [['world',''],['wish','?venue=wish'],['break','?venue=break'],['calm','?trial=calm']];
+    for (const [venue,suffix] of liveVenues) {
       await call('Page.navigate',{url:base+'/play.html'+suffix});
       let ready=false;
       for(let i=0;i<120&&!ready;i++){await delay(250);ready=await evaluate("document.body.classList.contains('is-3d') && location.search==="+JSON.stringify(suffix));}
       if(!ready) throw Error('Game entry failed for '+venue);
       if(venue==='world'){
+        if (editSpecies) await evaluate("document.querySelector('#visit-dismiss')?.click()");
         await call('Input.dispatchKeyEvent',{type:'keyDown',key:'F8',code:'F8',windowsVirtualKeyCode:119});
         await call('Input.dispatchKeyEvent',{type:'keyUp',key:'F8',code:'F8',windowsVirtualKeyCode:119});
         await evaluate("document.querySelector('#ecology-dev').open=true; for(const [id,value] of [['ecology-season','autumn'],['ecology-hour','15']]){const el=document.getElementById(id);el.value=value;el.dispatchEvent(new Event('change'));}document.querySelector('#preview-teahouse').click()");
@@ -113,12 +145,16 @@ try {
         if(!await evaluate("document.querySelector('#season-title').textContent.includes('秋')")) throw Error('Season preview did not apply');
         await evaluate("document.querySelector('#immersive-view').click()");
         if(!await evaluate("document.body.classList.contains('immersive')")) throw Error('Immersive mode failed');
+        if (editSpecies) {
+          await evaluate("document.querySelector('#visit-dismiss')?.click(); document.querySelector('#portrait-button').click()");
+          await delay(500);
+        }
       }
       const {data}=await call('Page.captureScreenshot',{format:'png'});
       await writeFile(path.join(output,'play-'+venue+'.png'),Buffer.from(data,'base64'));
       passed.push(venue);
     }
-    await writeFile(path.join(output,'live-results.json'),JSON.stringify({registration:true,character:true,webglEntries:passed,seasonPreview:true,immersive:true},null,2));
+    await writeFile(path.join(output,'live-results.json'),JSON.stringify({registration:true,character:true,webglEntries:passed,...(editSpecies ? { editorSpecies: 'rabbit' } : {}),seasonPreview:true,immersive:true},null,2));
   }
   const matrix=process.argv.includes('--matrix');
   const venues=process.argv.includes('--venues');

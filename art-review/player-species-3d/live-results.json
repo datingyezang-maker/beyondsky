@@ -1,0 +1,10 @@
+{
+  "registration": true,
+  "character": true,
+  "webglEntries": [
+    "world"
+  ],
+  "editorSpecies": "rabbit",
+  "seasonPreview": true,
+  "immersive": true
+}

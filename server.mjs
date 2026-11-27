@@ -6,6 +6,7 @@ import path from 'node:path';
 import { createHash, randomBytes, randomUUID } from 'node:crypto';
 import { promisify } from 'node:util';
 import { gzip } from 'node:zlib';
+import { normalizeAvatarSpecies } from './public/animal-resident.js';
 import { accountStore } from './accounts.mjs';
 import { createMysqlRepository, loadLocalEnv, databaseError } from './database.mjs';
 import { seasonAt } from './public/seasons.js';
@@ -63,7 +64,7 @@ async function body(req) {
 }
 function appearance(input = {}) {
   const color = (v, fallback) => /^#[0-9a-f]{6}$/i.test(v) ? v : fallback;
-  return { hair: color(input.hair, '#393446'), outfit: color(input.outfit, '#709d99'), skin: color(input.skin, '#f7d6bd'), style: ['short', 'bob', 'long'].includes(input.style) ? input.style : 'bob', accessory: ['none', 'glasses', 'flower'].includes(input.accessory) ? input.accessory : 'none' };
+  return { species: normalizeAvatarSpecies(input.species), hair: color(input.hair, '#393446'), outfit: color(input.outfit, '#709d99'), skin: color(input.skin, '#f7d6bd'), style: ['short', 'bob', 'long'].includes(input.style) ? input.style : 'bob', accessory: ['none', 'glasses', 'flower'].includes(input.accessory) ? input.accessory : 'none' };
 }
 function acceptsGzip(header = '') {
   let wildcard = false;

@@ -1,3 +1,4 @@
+import { normalizeAvatarSpecies } from './animal-resident.js';
 import { avatarIcon } from './avatar-icon.js';
 import { toWorld, toNetwork, walkable, canMoveStraight } from './navigation.js';
 import { WORLD, LANDMARKS } from './world-layout.js';
@@ -15,7 +16,7 @@ let dataNamespace = 'sky:unassigned:';
 const storage = { get(key, fallback) { try { return JSON.parse(localStorage.getItem(dataNamespace + key)) ?? fallback; } catch { return fallback; } }, set(key, value) { try { localStorage.setItem(dataNamespace + key, JSON.stringify(value)); return true; } catch { toast('设备存储空间不足，本次内容未能保存'); return false; } } };
 const defaultAvatar = { hair: '#464445', outfit: '#71958b', skin: '#f7d6bd', style: 'bob', accessory: 'flower' };
 const validColor = (v, fallback) => /^#[0-9a-f]{6}$/i.test(v) ? v : fallback;
-function sanitizeAvatar(v = {}) { return { hair: validColor(v.hair, defaultAvatar.hair), outfit: validColor(v.outfit, defaultAvatar.outfit), skin: validColor(v.skin, defaultAvatar.skin), style: ['short', 'bob', 'long'].includes(v.style) ? v.style : 'bob', accessory: ['none', 'glasses', 'flower'].includes(v.accessory) ? v.accessory : 'none' }; }
+function sanitizeAvatar(v = {}) { return { species: normalizeAvatarSpecies(v.species), hair: validColor(v.hair, defaultAvatar.hair), outfit: validColor(v.outfit, defaultAvatar.outfit), skin: validColor(v.skin, defaultAvatar.skin), style: ['short', 'bob', 'long'].includes(v.style) ? v.style : 'bob', accessory: ['none', 'glasses', 'flower'].includes(v.accessory) ? v.accessory : 'none' }; }
 let profile = storage.get('profile', { name: '', avatar: defaultAvatar });
 profile.avatar = sanitizeAvatar(profile.avatar);
 let draft = structuredClone(profile.avatar);

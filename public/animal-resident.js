@@ -3,6 +3,10 @@ export const animalCoats = {
   rabbit: { fur: '#c8b7a4', cream: '#eee1cc', ear: '#a59280', lining: '#b9878b' },
 };
 
+export function normalizeAvatarSpecies(value) {
+  return typeof value === 'string' && Object.hasOwn(animalCoats, value) ? value : 'human';
+}
+
 export function addAnimalHead(piece, head, species, coat, color) {
   const fox = species === 'fox';
   const fur = color(coat.fur), cheek = color(coat.cream), ear = color(coat.ear);

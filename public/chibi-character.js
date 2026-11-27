@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { RoundedBoxGeometry } from './vendor/addons/geometries/RoundedBoxGeometry.js';
-import { addAnimalHead, animalCoats } from './animal-resident.js';
+import { addAnimalHead, animalCoats, normalizeAvatarSpecies } from './animal-resident.js';
 
 export const CHIBI_MOUTH = Object.freeze({ x: 0, y: -.18, z: .355 });
 
@@ -34,7 +34,7 @@ export function createChibiGeometry() {
 export function createChibiCharacter(a = {}, shapes = createChibiGeometry()) {
   const root = new THREE.Group();
   const color = value => new THREE.Color(value);
-  const animal = Object.hasOwn(animalCoats, a.species) ? animalCoats[a.species] : null;
+  const animal = animalCoats[normalizeAvatarSpecies(a.species)];
   const skin = color(animal?.fur ?? (a.skin || '#f7d6bd'));
   const hair = color(a.hair || '#504237');
   const cloth = color(a.outfit || '#709d99');
